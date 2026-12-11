@@ -1,7 +1,7 @@
 # 01 — LH Nautical — Performance Estratégica, Operacional & Faturamento (`01-lh-nautical`)
 
 > **Dashboard ao vivo:** Teste a vitrine interativa em [https://habini86.github.io](https://habini86.github.io) (ou acesse diretamente o relatório no [Power BI Service](https://app.powerbi.com/view?r=eyJrIjoiMmEzYjNiYzAtNDJmOS00NTE3LWE2MDctY2Q0OGQzYmQ3MDA4IiwidCI6ImJmYWNkMWU0LWM1M2EtNGEzNS04NTlmLTVhZjdmNDkwZjc2OSJ9&pageName=73cdb22a7d08270352b1)).
-> **Documentação HTML do Modelo:** [./docs/model-doc.html](https://habini86.github.io/projects/01-lh-nautical/docs/model-doc.html)
+> **Documentação HTML do Modelo (PT/EN):** [https://habini86.github.io/projects/01-lh-nautical/docs/model-doc.html](https://habini86.github.io/projects/01-lh-nautical/docs/model-doc.html)
 
 Documentação técnica e executiva estruturada para auditoria rápida por Tech Leads, Gestores de BI e Recrutadores.
 
@@ -199,3 +199,14 @@ O relatório possui **3 visões analíticas** com fundos dedicados em `./docs/`:
 2. No **Power BI Desktop**, habilite em *Arquivo > Opções > Recursos de visualização* as opções **Salvar projeto do Power BI (.pbip)**, **TMDL** e **PBIR**.
 3. Abra `./projects/01-lh-nautical/powerbi/lh_nautical.pbip`.
 4. Para atualizar os dados localmente, ajuste o parâmetro `CaminhoPasta` no Power Query para apontar para o diretório local `./projects/01-lh-nautical/data/raw`.
+
+---
+
+## 5. Padrões de UX/UI & Integração na Vitrine
+
+Este case serve de referência prática para os padrões de UX/UI e acessibilidade do portfólio:
+
+- **Catálogo Dinâmico & Salto Direto (`#catalogo-projetos` → `#active-project`):** O card do projeto exibe categoria, título e os 2 KPIs principais (`R$ 1,13 Bi` e `R$ 302,42 Mi`), com botão **Ver detalhes** que carrega dinamicamente o case e rola até os detalhes sem rolagem manual excessiva.
+- **Dobra Superior & KPIs Acima da Dobra:** Ao selecionar o case, os 4 KPIs executivos (`R$ 1,13 Bi`, `R$ 302,42 Mi`, `26,82%`, `49 Mil`) e os links discretos de auditoria (`.pbip`, `README`, `Dados Raw`, `Documentação HTML`) aparecem imediatamente antes dos 3 cards STAR concisos.
+- **Palco 16:9 com Facade Executiva (`web.dev`):** O `<iframe>` do Power BI permanece suspenso até o clique no CTA único (`bg-amber-500` — **Carregar Dashboard Interativo**), exibindo antes do carregamento as 4 pílulas de KPI reais, aplicando `preconnect` sob demanda e oferecendo **Abrir Relatório em Tela Cheia** em destaque no mobile (`< 640px`).
+- **Documentação HTML Bilíngue (`./docs/model-doc.html` + `./docs/model-doc.js`):** Tradução completa `PT / EN` sincronizada via `localStorage` (`habini86_bi_lang`), contraste WCAG AA (`slate-300`/`slate-400` sobre `slate-950`) e zero overflow horizontal no mobile.

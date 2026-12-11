@@ -21,11 +21,14 @@ document.addEventListener('alpine:init', () => {
   Alpine.data('portfolioApp', () => ({
     lang: getSavedLang(),
     activeProjectIndex: 0,
+    currentView: 'home',
     isIframeLoaded: false,
     hasPreconnected: false,
 
     init() {
       this.syncDocumentLang();
+      this.syncViewFromHash();
+      window.addEventListener('hashchange', () => this.syncViewFromHash());
       this.refreshIcons();
     },
 
@@ -118,11 +121,104 @@ document.addEventListener('alpine:init', () => {
         : (project.title[this.lang] || project.title.pt || project.slug || '');
     },
 
+    projectCategory(project) {
+      if (!project || !project.category) return '';
+      return typeof project.category === 'string'
+        ? project.category
+        : (project.category[this.lang] || project.category.pt || '');
+    },
+
+    projectPreviewKpis(project) {
+      const kpis = project && project.kpis;
+      if (!Array.isArray(kpis)) return [];
+      return kpis.slice(0, 2).map((item) => ({
+        value: typeof item.value === 'string' ? item.value : (item.value && (item.value[this.lang] || item.value.pt)) || '',
+        label: typeof item.label === 'string' ? item.label : (item.label && (item.label[this.lang] || item.label.pt)) || '',
+        accent: item.accent || 'slate'
+      }));
+    },
+
+    get catalogCountLabel() {
+      if (this.projects.length === 1) {
+        return this.t.catalogCountSingular || '1 case disponível';
+      }
+      return `${this.projects.length} ${this.t.catalogCountPlural || 'cases disponíveis'}`;
+    },
+
     selectProject(index) {
       if (index === this.activeProjectIndex) return;
       if (index < 0 || index >= this.projects.length) return;
       this.activeProjectIndex = index;
       this.isIframeLoaded = false;
+      this.hasPreconnected = false;
+      this.refreshIcons();
+    },
+
+    selectAndScrollToProject(index) {
+      if (index < 0 || index >= this.projects.length) return;
+      if (index !== this.activeProjectIndex) {
+        this.activeProjectIndex = index;
+        this.isIframeLoaded = false;
+        this.hasPreconnected = false;
+        this.refreshIcons();
+      }
+      this.$nextTick(() => {
+        const target = document.getElementById('active-project');
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    },
+
+    scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+
+    syncViewFromHash() {
+      const hash = window.location.hash || '';
+      if (hash.startsWith('#case/')) {
+        const slug = decodeURIComponent(hash.slice(6));
+        const idx = this.projects.findIndex((p) => p.slug === slug || p.id === slug);
+        if (idx !== -1) {
+          this.activeProjectIndex = idx;
+          this.currentView = 'project';
+          this.isIframeLoaded = false;
+          this.hasPreconnected = false;
+          this.refreshIcons();
+          return;
+        }
+      }
+      this.currentView = 'home';
+      this.isIframeLoaded = false;
+      this.refreshIcons();
+    },
+
+    openProject(index) {
+      if (index < 0 || index >= this.projects.length) return;
+      const project = this.projects[index];
+      this.activeProjectIndex = index;
+      this.currentView = 'project';
+      this.isIframeLoaded = false;
+      this.hasPreconnected = false;
+      const targetHash = `#case/${encodeURIComponent(project.slug || project.id)}`;
+      if (window.location.hash !== targetHash) {
+        window.location.hash = targetHash;
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      this.refreshIcons();
+    },
+
+    goHome() {
+      this.currentView = 'home';
+      this.isIframeLoaded = false;
+      if (window.location.hash) {
+        try {
+          window.history.pushState(null, '', window.location.pathname + window.location.search);
+        } catch (_) {
+          window.location.hash = '';
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       this.refreshIcons();
     },
 

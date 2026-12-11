@@ -11,176 +11,120 @@
   <link rel="stylesheet" href="../../../assets/css/style.css" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="../../../assets/js/tailwind.config.js"></script>
+  <script defer src="https://unpkg.com/lucide@1.89.0/dist/umd/lucide.min.js"></script>
+  <script defer src="./model-doc.js"></script>
+  <script defer src="https://unpkg.com/alpinejs@3.17.6/dist/cdn.min.js"></script>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased">
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased" x-data="modelDocApp" x-cloak>
   <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-amber-500/10 text-amber-300 border border-amber-500/25">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-2 sm:gap-4">
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <span
+          class="px-2 py-0.5 rounded-md text-[11px] sm:text-xs font-mono bg-amber-500/10 text-amber-300 border border-amber-500/25 shrink-0"
+          x-text="t.docBadge"
+        >
           TMDL / DAX
         </span>
-        <h1 class="font-semibold tracking-tight text-sm sm:text-base text-slate-50">
+        <h1 class="font-semibold tracking-tight text-xs sm:text-base text-slate-50 truncate" x-text="t.headerTitle">
           LH Nautical — Modelo Semântico
         </h1>
       </div>
 
-      <div class="flex items-center gap-2 sm:gap-3">
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
         <a
           href="https://github.com/Habini86/habini86.github.io/tree/main/projects/01-lh-nautical/powerbi"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-sky-300 bg-sky-500/10 border border-sky-500/30 hover:bg-sky-500/20 transition-colors"
+          class="hidden sm:inline-flex items-center px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-300 bg-slate-900/60 border border-slate-800 hover:border-slate-700 hover:text-slate-100 transition-colors whitespace-nowrap"
+          x-text="t.repoPbipBtn"
         >
           Repositório .pbip
         </a>
         <a
           href="../../../index.html"
-          class="inline-flex items-center px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-200 bg-slate-900 border border-slate-800 hover:border-slate-700 hover:text-white transition-colors"
+          class="inline-flex items-center px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-200 bg-slate-900 border border-slate-800 hover:border-slate-700 hover:text-white transition-colors whitespace-nowrap"
+          x-text="t.backPortfolioBtn"
         >
           Voltar ao Portfólio
         </a>
+        <button
+          type="button"
+          @click="toggleLang()"
+          class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-200 bg-slate-900 border border-slate-700 hover:border-sky-400/50 hover:text-sky-300 transition-colors whitespace-nowrap"
+          :aria-label="t.langToggleAria"
+        >
+          <i data-lucide="languages" class="w-4 h-4 text-sky-400"></i>
+          <span x-text="t.langToggleLabel">EN</span>
+        </button>
       </div>
     </div>
   </header>
 
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8">
-    <section class="space-y-3 border-b border-slate-800/70 pb-6">
-      <p class="text-xs font-mono uppercase tracking-wider text-sky-400">
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+    <section class="space-y-2.5 border-b border-slate-800/70 pb-5">
+      <p class="text-xs font-mono uppercase tracking-wider text-sky-400" x-text="t.eyebrow">
         lh_nautical.SemanticModel &bull; Auditável
       </p>
-      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-50">
+      <h2 class="text-xl sm:text-3xl font-bold tracking-tight text-slate-50" x-text="t.pageTitle">
         LH Nautical — Documentação do Modelo Semântico (TMDL / DAX)
       </h2>
-      <p class="text-sm sm:text-base text-slate-400 max-w-3xl leading-relaxed">
-        Especificação técnica extraída diretamente dos arquivos TMDL e PBIR em
-        <code class="text-sky-300">projects/01-lh-nautical/powerbi/</code>, cobrindo tabelas dimensionais, fatos, chaves de relacionamento e medidas DAX de DRE, fluxo de caixa e auditoria fiscal.
+      <p class="text-sm sm:text-base text-slate-300 max-w-3xl leading-relaxed">
+        <span x-text="t.introPrefix"></span>
+        <code class="text-sky-300">projects/01-lh-nautical/powerbi/</code><span class="text-slate-300">,</span>
+        <span x-text="t.introSuffix"></span>
       </p>
     </section>
 
     <!-- Cards Resumo -->
-    <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
       <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-1">
-        <p class="text-xs font-mono uppercase tracking-wider text-slate-400">Dimensões</p>
+        <p class="text-xs font-mono uppercase tracking-wider text-slate-300" x-text="t.dimensionsLabel">Dimensões</p>
         <p class="text-2xl font-bold text-sky-400">8</p>
-        <p class="text-xs text-slate-400">Calendário, Cliente, Produto, Loja, Pedido</p>
+        <p class="text-xs text-slate-400" x-text="t.dimensionsDesc">Calendário, Cliente, Produto, Loja, Pedido</p>
       </div>
       <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-1">
-        <p class="text-xs font-mono uppercase tracking-wider text-slate-400">Tabelas Fato</p>
+        <p class="text-xs font-mono uppercase tracking-wider text-slate-300" x-text="t.factsLabel">Tabelas Fato</p>
         <p class="text-2xl font-bold text-amber-400">9</p>
-        <p class="text-xs text-slate-400">Vendas, Compras, Devoluções, NF-e, Estoque</p>
+        <p class="text-xs text-slate-400" x-text="t.factsDesc">Vendas, Compras, Devoluções, NF-e, Estoque</p>
       </div>
       <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-1">
-        <p class="text-xs font-mono uppercase tracking-wider text-slate-400">Páginas PBIR</p>
+        <p class="text-xs font-mono uppercase tracking-wider text-slate-300" x-text="t.pagesLabel">Páginas PBIR</p>
         <p class="text-2xl font-bold text-emerald-400">3</p>
-        <p class="text-xs text-slate-400">Estratégico, Operacional, Faturamento</p>
+        <p class="text-xs text-slate-400" x-text="t.pagesDesc">Estratégico, Operacional, Faturamento</p>
       </div>
       <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-1">
-        <p class="text-xs font-mono uppercase tracking-wider text-slate-400">Bases Raw</p>
-        <p class="text-2xl font-bold text-slate-100">24 CSVs</p>
-        <p class="text-xs text-slate-400">Ingestão parametrizada via Power Query M</p>
+        <p class="text-xs font-mono uppercase tracking-wider text-slate-300" x-text="t.rawLabel">Bases Raw</p>
+        <p class="text-2xl font-bold text-slate-100" x-text="t.rawCount">24 CSVs</p>
+        <p class="text-xs text-slate-400" x-text="t.rawDesc">Ingestão parametrizada via Power Query M</p>
       </div>
     </section>
 
     <!-- Tabelas e Chaves -->
     <section class="space-y-4">
-      <h3 class="text-lg font-semibold text-slate-100">
+      <h3 class="text-lg font-semibold text-slate-100" x-text="t.structureHeading">
         Estrutura Dimensional (8 Dimensões &amp; 9 Fatos)
       </h3>
       <div class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-900/50">
         <table class="w-full text-left text-xs sm:text-sm">
           <thead class="border-b border-slate-800 bg-slate-900 text-slate-300 font-mono uppercase text-xs">
             <tr>
-              <th class="px-4 py-3">Tabela</th>
-              <th class="px-4 py-3">Tipo</th>
-              <th class="px-4 py-3">Chaves de Junção (relationships.tmdl)</th>
+              <th class="px-4 py-3" x-text="t.colTable">Tabela</th>
+              <th class="px-4 py-3" x-text="t.colType">Tipo</th>
+              <th class="px-4 py-3" x-text="t.colKeys">Chaves de Junção (relationships.tmdl)</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-800/70 text-slate-300">
-            <tr>
-              <td class="px-4 py-2.5 font-mono text-sky-300">dCalendario</td>
-              <td class="px-4 py-2.5">Dimensão</td>
-              <td class="px-4 py-2.5 font-mono text-xs">Date &rarr; created_at / placed_at / paid_at / updated_at nas fatos</td>
-            </tr>
-            <tr>
-              <td class="px-4 py-2.5 font-mono text-sky-300">dCliente</td>
-              <td class="px-4 py-2.5">Dimensão</td>
-              <td class="px-4 py-2.5 font-mono text-xs">customer_id &rarr; fVendas, fDevolucoes</td>
-            </tr>
-            <tr>
-              <td class="px-4 py-2.5 font-mono text-sky-300">dProduto</td>
-              <td class="px-4 py-2.5">Dimensão</td>
-              <td class="px-4 py-2.5 font-mono text-xs">id_product_variants &rarr; product_variant_id (fVendas, fCompras, Estoque, Catálogo, dCaracteristicasProduto)</td>
-            </tr>
-            <tr>
-              <td class="px-4 py-2.5 font-mono text-sky-300">dCaracteristicasProduto</td>
-              <td class="px-4 py-2.5">Dimensão (Snowflake)</td>
-              <td class="px-4 py-2.5 font-mono text-xs">product_variant_id &rarr; dProduto.id_product_variants</td>
-            </tr>
-            <tr>
-              <td class="px-4 py-2.5 font-mono text-sky-300">dLoja</td>
-              <td class="px-4 py-2.5">Dimensão</td>
-              <td class="px-4 py-2.5 font-mono text-xs">id_locations &rarr; location_id / destination_location_id / received_at_location_id</td>
-            </tr>
-            <tr>
-              <td class="px-4 py-2.5 font-mono text-sky-300">dFuncionario</td>
-              <td class="px-4 py-2.5">Dimensão</td>
-              <td class="px-4 py-2.5 font-mono text-xs">id_employees &rarr; fVendas.salesperson_id, fCompras.buyer_id</td>
-            </tr>
-            <tr>
-              <td class="px-4 py-2.5 font-mono text-sky-300">dFornecedor</td>
-              <td class="px-4 py-2.5">Dimensão</td>
-              <td class="px-4 py-2.5 font-mono text-xs">id_suppliers &rarr; fCompras.supplier_id, fCatalogoFornecedor.supplier_id</td>
-            </tr>
-            <tr>
-              <td class="px-4 py-2.5 font-mono text-sky-300">dPedido</td>
-              <td class="px-4 py-2.5">Dimensão</td>
-              <td class="px-4 py-2.5 font-mono text-xs">order_id &rarr; fVendas, fPagamentos, fNotasFiscais, fDevolucoes</td>
-            </tr>
-            <tr>
-              <td class="px-4 py-2.5 font-mono text-amber-300">fVendas</td>
-              <td class="px-4 py-2.5">Fato</td>
-              <td class="px-4 py-2.5 font-mono text-xs">created_at, customer_id, product_variant_id, location_id, salesperson_id, order_id</td>
-            </tr>
-            <tr>
-              <td class="px-4 py-2.5 font-mono text-amber-300">fCompras</td>
-              <td class="px-4 py-2.5">Fato</td>
-              <td class="px-4 py-2.5 font-mono text-xs">created_at, product_variant_id, destination_location_id, supplier_id, buyer_id</td>
-            </tr>
-            <tr>
-              <td class="px-4 py-2.5 font-mono text-amber-300">fDevolucoes</td>
-              <td class="px-4 py-2.5">Fato</td>
-              <td class="px-4 py-2.5 font-mono text-xs">created_at, customer_id, received_at_location_id, order_id</td>
-            </tr>
-            <tr>
-              <td class="px-4 py-2.5 font-mono text-amber-300">fNotasFiscais</td>
-              <td class="px-4 py-2.5">Fato</td>
-              <td class="px-4 py-2.5 font-mono text-xs">created_at, order_id</td>
-            </tr>
-            <tr>
-              <td class="px-4 py-2.5 font-mono text-amber-300">fPagamentos</td>
-              <td class="px-4 py-2.5">Fato</td>
-              <td class="px-4 py-2.5 font-mono text-xs">created_at, order_id</td>
-            </tr>
-            <tr>
-              <td class="px-4 py-2.5 font-mono text-amber-300">fMovimentacaoEstoque</td>
-              <td class="px-4 py-2.5">Fato</td>
-              <td class="px-4 py-2.5 font-mono text-xs">created_at, product_variant_id, location_id</td>
-            </tr>
-            <tr>
-              <td class="px-4 py-2.5 font-mono text-amber-300">fPosicaoEstoque</td>
-              <td class="px-4 py-2.5">Fato</td>
-              <td class="px-4 py-2.5 font-mono text-xs">updated_at, product_variant_id, location_id</td>
-            </tr>
-            <tr>
-              <td class="px-4 py-2.5 font-mono text-amber-300">fRecebimentos</td>
-              <td class="px-4 py-2.5">Fato</td>
-              <td class="px-4 py-2.5 font-mono text-xs">created_at, received_at (inativo) &rarr; dCalendario.Date</td>
-            </tr>
-            <tr>
-              <td class="px-4 py-2.5 font-mono text-amber-300">fCatalogoFornecedor</td>
-              <td class="px-4 py-2.5">Fato</td>
-              <td class="px-4 py-2.5 font-mono text-xs">created_at, product_variant_id, supplier_id</td>
-            </tr>
+            <template x-for="row in t.tables" :key="row.name">
+              <tr>
+                <td
+                  class="px-4 py-2.5 font-mono"
+                  :class="row.isFact ? 'text-amber-300' : 'text-sky-300'"
+                  x-text="row.name"
+                ></td>
+                <td class="px-4 py-2.5" x-text="row.type"></td>
+                <td class="px-4 py-2.5 font-mono text-xs" x-text="row.keys"></td>
+              </tr>
+            </template>
           </tbody>
         </table>
       </div>
@@ -189,18 +133,22 @@
     <!-- Medidas DAX -->
     <section class="space-y-4">
       <h3 class="text-lg font-semibold text-slate-100">
-        Principais Medidas DAX (<code class="text-sky-300">_Medidas.tmdl</code>)
+        <span x-text="t.daxHeadingPrefix">Principais Medidas DAX</span> (<code class="text-sky-300">_Medidas.tmdl</code>)
       </h3>
 
       <div class="space-y-4">
         <article class="rounded-xl border border-slate-800 bg-slate-900/50 p-4 space-y-2">
-          <p class="text-xs font-mono text-amber-300">01 - DRE &amp; Margem Real &bull; Faturamento_Liquido</p>
+          <p class="text-xs font-mono text-amber-300">
+            <span x-text="t.daxFolderDre">01 - DRE &amp; Margem Real</span> &bull; Faturamento_Liquido
+          </p>
           <pre class="overflow-x-auto rounded-lg bg-slate-950 p-3 text-xs font-mono text-slate-200 border border-slate-800"><code>Faturamento_Liquido =
     [Faturamento_Bruto] - [Impostos_Vendas] - [Total_Devolucoes]</code></pre>
         </article>
 
         <article class="rounded-xl border border-slate-800 bg-slate-900/50 p-4 space-y-2">
-          <p class="text-xs font-mono text-amber-300">01 - DRE &amp; Margem Real &bull; Margem Lucro (%)</p>
+          <p class="text-xs font-mono text-amber-300">
+            <span x-text="t.daxFolderDre">01 - DRE &amp; Margem Real</span> &bull; Margem Lucro (%)
+          </p>
           <pre class="overflow-x-auto rounded-lg bg-slate-950 p-3 text-xs font-mono text-slate-200 border border-slate-800"><code>Margem Lucro (%) =
 VAR vFatLiquido = [Faturamento_Liquido]
 VAR vLucroLiquido = [Lucro_Liquido_Real]
@@ -213,7 +161,9 @@ IF(
         </article>
 
         <article class="rounded-xl border border-slate-800 bg-slate-900/50 p-4 space-y-2">
-          <p class="text-xs font-mono text-sky-300">02 - Prazos Médios Ponderados (Fluxo de Caixa) &bull; PMR_Dias</p>
+          <p class="text-xs font-mono text-sky-300">
+            <span x-text="t.daxFolderCashflow">02 - Prazos Médios Ponderados (Fluxo de Caixa)</span> &bull; PMR_Dias
+          </p>
           <pre class="overflow-x-auto rounded-lg bg-slate-950 p-3 text-xs font-mono text-slate-200 border border-slate-800"><code>PMR_Dias =
 VAR TabPag =
     FILTER(
@@ -238,7 +188,9 @@ DIVIDE(
         </article>
 
         <article class="rounded-xl border border-slate-800 bg-slate-900/50 p-4 space-y-2">
-          <p class="text-xs font-mono text-emerald-300">04 - Curva de Pareto (Devoluções) &bull; Pareto_Acumulado_Devolucoes_%</p>
+          <p class="text-xs font-mono text-emerald-300">
+            <span x-text="t.daxFolderPareto">04 - Curva de Pareto (Devoluções)</span> &bull; Pareto_Acumulado_Devolucoes_%
+          </p>
           <pre class="overflow-x-auto rounded-lg bg-slate-950 p-3 text-xs font-mono text-slate-200 border border-slate-800"><code>Pareto_Acumulado_Devolucoes_% =
 VAR ValorAtual = [Valor_Devolucao_Produto]
 
@@ -266,7 +218,9 @@ IF(
         </article>
 
         <article class="rounded-xl border border-slate-800 bg-slate-900/50 p-4 space-y-2">
-          <p class="text-xs font-mono text-sky-300">05 - Dashboard &bull; Pedidos_Pendentes_NFe</p>
+          <p class="text-xs font-mono text-sky-300">
+            <span x-text="t.daxFolderDashboard">05 - Dashboard</span> &bull; Pedidos_Pendentes_NFe
+          </p>
           <pre class="overflow-x-auto rounded-lg bg-slate-950 p-3 text-xs font-mono text-slate-200 border border-slate-800"><code>Pedidos_Pendentes_NFe =
 VAR vPedidosPagos =
     CALCULATETABLE(
@@ -284,7 +238,7 @@ COUNTROWS(vPedidosSemNF)</code></pre>
     </section>
   </main>
 
-  <footer class="border-t border-slate-800/80 py-6 text-center text-xs text-slate-500">
+  <footer class="border-t border-slate-800/80 py-5 px-4 text-center text-xs text-slate-400" x-text="t.footerText">
     LH Nautical &bull; Documentação gerada a partir do modelo TMDL versionado em GitHub Pages
   </footer>
 </body>

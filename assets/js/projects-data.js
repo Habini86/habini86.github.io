@@ -31,7 +31,7 @@ window.PORTFOLIO_CONFIG = {
   profile: {
     username: 'Habini86',
     githubUrl: 'https://github.com/Habini86',
-    linkedinUrl: '#'
+    linkedinUrl: 'https://www.linkedin.com/in/vinicius-zerbini/'
   },
 
   i18n: {
@@ -48,6 +48,14 @@ window.PORTFOLIO_CONFIG = {
       heroSubtitle:
         'Cada case combina visualização interativa no Power BI com modelagem Star Schema, medidas DAX em TMDL e bases versionadas em código aberto.',
       selectorLabel: 'Selecionar Case',
+      catalogLabel: 'Projetos do Portfólio',
+      catalogCountSingular: '1 case disponível',
+      catalogCountPlural: 'cases disponíveis',
+      projectActiveBadge: 'Selecionado',
+      goToProjectBtn: 'Abrir case',
+      backToCatalogBtn: 'Todos os projetos',
+      backToProjectsBtn: 'Voltar aos projetos',
+      backToTopBtn: 'Voltar ao início',
       auditPbipBtn: 'Auditar Projeto .pbip',
       auditDataBtn: 'Dados Raw',
       auditReadmeBtn: 'README Técnico',
@@ -82,6 +90,14 @@ window.PORTFOLIO_CONFIG = {
       heroSubtitle:
         'Each case combines interactive Power BI storytelling with Star Schema modeling, TMDL DAX measures, and open-source versioned datasets.',
       selectorLabel: 'Select Case',
+      catalogLabel: 'Portfolio Projects',
+      catalogCountSingular: '1 case available',
+      catalogCountPlural: 'cases available',
+      projectActiveBadge: 'Active',
+      goToProjectBtn: 'Open case',
+      backToCatalogBtn: 'All projects',
+      backToProjectsBtn: 'Back to projects',
+      backToTopBtn: 'Back to top',
       auditPbipBtn: 'Audit .pbip Project',
       auditDataBtn: 'Raw Data',
       auditReadmeBtn: 'Technical README',
