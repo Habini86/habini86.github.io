@@ -49,8 +49,6 @@
           :href="profile.githubUrl"
           :aria-label="t.navGithub"
           :title="t.navGithub"
-          target="_blank"
-          rel="noopener noreferrer"
           class="inline-flex items-center gap-1.5 p-2 sm:px-3 sm:py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-300 bg-slate-900 border border-slate-800 hover:border-slate-700 hover:text-white transition-colors whitespace-nowrap"
         >
           <svg class="w-4 h-4 text-slate-300 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -64,8 +62,6 @@
           :href="profile.linkedinUrl"
           :aria-label="t.navLinkedin"
           :title="t.navLinkedin"
-          target="_blank"
-          rel="noopener noreferrer"
           class="inline-flex items-center gap-1.5 p-2 sm:px-3 sm:py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-300 bg-slate-900 border border-slate-800 hover:border-slate-700 hover:text-white transition-colors whitespace-nowrap"
         >
           <svg class="w-4 h-4 text-sky-400 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -209,8 +205,6 @@
             <a
               x-show="isValidLink(currentProject.pbipFolderUrl)"
               :href="currentProject.pbipFolderUrl"
-              target="_blank"
-              rel="noopener noreferrer"
               class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-slate-800 bg-slate-900/60 text-slate-300 hover:border-slate-700 hover:text-slate-100 transition-colors"
             >
               <i data-lucide="folder-git-2" class="w-4 h-4 text-sky-400"></i>
@@ -220,8 +214,6 @@
             <a
               x-show="isValidLink(currentProject.projectReadmeUrl)"
               :href="currentProject.projectReadmeUrl"
-              target="_blank"
-              rel="noopener noreferrer"
               class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-slate-800 bg-slate-900/60 text-slate-300 hover:border-slate-700 hover:text-slate-100 transition-colors"
             >
               <i data-lucide="file-text" class="w-4 h-4 text-slate-300"></i>
@@ -231,8 +223,6 @@
             <a
               x-show="isValidLink(currentProject.dataFolderUrl)"
               :href="currentProject.dataFolderUrl"
-              target="_blank"
-              rel="noopener noreferrer"
               class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-slate-800 bg-slate-900/60 text-slate-300 hover:border-slate-700 hover:text-slate-100 transition-colors"
             >
               <i data-lucide="file-spreadsheet" class="w-4 h-4 text-amber-400"></i>
@@ -242,8 +232,6 @@
             <a
               x-show="isValidLink(currentProject.docHtmlPath)"
               :href="currentProject.docHtmlPath"
-              target="_blank"
-              rel="noopener noreferrer"
               class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-slate-800 bg-slate-900/60 text-slate-300 hover:border-slate-700 hover:text-slate-100 transition-colors"
             >
               <i data-lucide="book-open" class="w-4 h-4 text-sky-400"></i>
@@ -311,8 +299,6 @@
               <a
                 x-show="isValidLink(currentProject.iframeUrl)"
                 :href="currentProject.iframeUrl"
-                target="_blank"
-                rel="noopener noreferrer"
                 class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-800 bg-slate-900/60 text-slate-300 hover:border-slate-700 hover:text-slate-100 transition-colors"
               >
                 <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
@@ -395,8 +381,6 @@
             </p>
             <a
               :href="currentProject.iframeUrl"
-              target="_blank"
-              rel="noopener noreferrer"
               class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold bg-sky-500/15 text-sky-300 border border-sky-400/40 hover:bg-sky-500/25 transition-colors"
             >
               <i data-lucide="external-link" class="w-4 h-4"></i>
