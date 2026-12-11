@@ -33,17 +33,12 @@
       <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
         <a
           href="https://github.com/Habini86/habini86.github.io/tree/main/projects/01-lh-nautical/powerbi"
+          target="_blank"
+          rel="noopener noreferrer"
           class="hidden sm:inline-flex items-center px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-300 bg-slate-900/60 border border-slate-800 hover:border-slate-700 hover:text-slate-100 transition-colors whitespace-nowrap"
           x-text="t.repoPbipBtn"
         >
           Repositório .pbip
-        </a>
-        <a
-          href="../../../index.html"
-          class="inline-flex items-center px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-200 bg-slate-900 border border-slate-800 hover:border-slate-700 hover:text-white transition-colors whitespace-nowrap"
-          x-text="t.backPortfolioBtn"
-        >
-          Voltar ao Portfólio
         </a>
         <button
           type="button"
@@ -58,7 +53,18 @@
     </div>
   </header>
 
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-4 sm:py-6 space-y-5">
+    <!-- Retorno alinhado à esquerda (mesmo padrão UX/UI de Voltar aos projetos) -->
+    <div class="flex items-center justify-start">
+      <a
+        href="../../../index.html#case/01-lh-nautical"
+        class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-sky-300 bg-slate-900 border border-slate-700 hover:border-sky-400/50 hover:text-sky-200 transition-colors"
+      >
+        <i data-lucide="arrow-left" class="w-4 h-4 text-sky-400"></i>
+        <span x-text="t.backPortfolioBtn">Voltar ao Portfólio</span>
+      </a>
+    </div>
+
     <section class="space-y-2.5 border-b border-slate-800/70 pb-5">
       <p class="text-xs font-mono uppercase tracking-wider text-sky-400" x-text="t.eyebrow">
         lh_nautical.SemanticModel &bull; Auditável
@@ -234,6 +240,16 @@ COUNTROWS(vPedidosSemNF)</code></pre>
         </article>
       </div>
     </section>
+
+    <div class="flex justify-start pt-1">
+      <a
+        href="../../../index.html#case/01-lh-nautical"
+        class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-slate-800 bg-slate-900/60 text-slate-300 hover:border-sky-400/50 hover:text-sky-300 transition-colors"
+      >
+        <i data-lucide="arrow-left" class="w-4 h-4 text-sky-400"></i>
+        <span x-text="t.backPortfolioBtn">Voltar ao Portfólio</span>
+      </a>
+    </div>
   </main>
 
   <footer class="border-t border-slate-800/80 py-5 px-4 text-center text-xs text-slate-400" x-text="t.footerText">
