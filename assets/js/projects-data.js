@@ -92,47 +92,48 @@ window.PORTFOLIO_CONFIG = {
 
   projects: [
     {
-      id: '01-template-bi',
-      slug: '01-template-bi',
+      id: '01-lh-nautical',
+      slug: '01-lh-nautical',
       category: {
-        pt: 'Template Executivo BI',
-        en: 'Executive BI Template'
+        pt: 'Inteligência Executiva & Multicanal',
+        en: 'Executive & Omnichannel Intelligence'
       },
-      tools: ['Power BI', 'Star Schema', 'DAX', 'Power Query M', 'Excel', 'PBIP'],
+      tools: ['Power BI', 'Star Schema', 'DAX / TMDL', 'Python', 'Power Query M', 'PBIP'],
       title: {
-        pt: '01. Template Executivo de Analytics & Governança (.pbip)',
-        en: '01. Executive Analytics & Governance Template (.pbip)'
+        pt: 'LH Nautical: Inteligência Executiva, Canais & Rentabilidade',
+        en: 'LH Nautical: Executive Intelligence, Channels & Profitability'
       },
       storytelling: {
         pt: {
           problem:
-            'Diretorias frequentemente dependem de planilhas isoladas sem histórico confiável, gerando divergência de KPIs entre áreas e retrabalho semanal de consolidação.',
+            'Falta de visão unificada C-Level entre E-commerce (29,54%) e Lojas Físicas/Armazéns (70,46%) para rastrear erosão de margem, sazonalidade mensal e performance por unidade de negócio.',
           engineering:
-            'Ingestão automatizada via Power Query M conectado ao GitHub Raw, modelagem dimensional Star Schema com dCalendario e medidas DAX versionadas em formato aberto .pbip (TMDL/PBIR).',
+            'Pipeline analítico combinando preparação em Python com modelagem Star Schema no Power BI, medidas DAX de inteligência temporal e versionamento aberto em .pbip (TMDL/PBIR).',
           impact:
-            'Padroniza a governança analítica de ponta a ponta: qualquer Tech Lead pode auditar regras de cálculo, linhagem de dados e métricas de margem ou eficiência em minutos.',
+            'Monitoramento consolidado de R$ 1,13 Bi em receita líquida e R$ 302,42 Mi de lucro (margem estável de 26,82% em 49 mil pedidos), revelando recuperação de faturamento acima da média (R$ 94,0 Mi/mês) no 4º trimestre.',
           howToTest:
-            'Substitua a URL Publish to Web em projects-data.js, carregue o palco abaixo e navegue pelos segmentadores temporais e drill-down de categorias.'
+            'Filtre por Loja, Ano e Mês no topo, compare Armazéns vs. Lojas Físicas na matriz lateral e alterne entre as visões Estratégico, Operacional e Faturamento.'
         },
         en: {
           problem:
-            'Leadership teams often rely on fragmented spreadsheets without reliable history, causing KPI discrepancies across departments and weekly manual consolidation.',
+            'Lack of a unified C-Level view across E-commerce (29.54%) and Physical Stores/Warehouses (70.46%) to track margin erosion, monthly seasonality, and business-unit performance.',
           engineering:
-            'Automated ingestion via Power Query M connected to GitHub Raw, Star Schema dimensional modeling with a dedicated calendar table, and DAX measures versioned in open .pbip (TMDL/PBIR) format.',
+            'Analytics pipeline combining Python data preparation with Star Schema modeling in Power BI, time-intelligence DAX measures, and open .pbip (TMDL/PBIR) version control.',
           impact:
-            'Standardizes end-to-end analytics governance: any Tech Lead can audit calculation rules, data lineage, and margin or efficiency metrics in minutes.',
+            'Consolidated tracking of R$ 1.13B in net revenue and R$ 302.42M in net profit (stable 26.82% margin across 49k orders), revealing above-average revenue recovery (R$ 94.0M/month) in Q4.',
           howToTest:
-            'Replace the Publish to Web URL in projects-data.js, load the stage below, and explore time slicers and category drill-downs.'
+            'Filter by Store, Year, and Month at the top, compare Warehouses vs. Physical Stores in the side matrix, and switch between the Strategic, Operational, and Billing views.'
         }
       },
-      iframeUrl: 'https://app.powerbi.com/view?r=SUBSTITUIR_PELO_LINK_PUBLISH_TO_WEB',
+      iframeUrl:
+        'https://app.powerbi.com/view?r=eyJrIjoiMmEzYjNiYzAtNDJmOS00NTE3LWE2MDctY2Q0OGQzYmQ3MDA4IiwidCI6ImJmYWNkMWU0LWM1M2EtNGEzNS04NTlmLTVhZjdmNDkwZjc2OSJ9&pageName=73cdb22a7d08270352b1',
       pbipFolderUrl:
-        'https://github.com/Habini86/habini86.github.io/tree/main/projects/01-template-bi/powerbi',
+        'https://github.com/Habini86/habini86.github.io/tree/main/projects/01-lh-nautical/powerbi',
       dataFolderUrl:
-        'https://github.com/Habini86/habini86.github.io/tree/main/projects/01-template-bi/data/raw',
+        'https://github.com/Habini86/habini86.github.io/tree/main/projects/01-lh-nautical/data/raw',
       projectReadmeUrl:
-        'https://github.com/Habini86/habini86.github.io/blob/main/projects/01-template-bi/README.md',
-      docHtmlPath: ''
+        'https://github.com/Habini86/habini86.github.io/blob/main/projects/01-lh-nautical/README.md',
+      docHtmlPath: './projects/01-lh-nautical/docs/model-doc.html'
     }
   ]
 };

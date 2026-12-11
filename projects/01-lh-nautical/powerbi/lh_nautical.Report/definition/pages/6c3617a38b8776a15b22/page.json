@@ -1,0 +1,97 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "6c3617a38b8776a15b22",
+  "displayName": "Faturamento",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'fundo_dashboard_lh_nautical_faturamento.jpg'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "fundo_dashboard_lh_nautical_fa7031034193587544.jpg"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fill'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "3c1081a3e12fdf4ace04",
+      "target": "c01ddd3ffc9613908b4b",
+      "type": "DataFilter"
+    },
+    {
+      "source": "3c1081a3e12fdf4ace04",
+      "target": "96c0174f0a032e00afd2",
+      "type": "DataFilter"
+    },
+    {
+      "source": "3c1081a3e12fdf4ace04",
+      "target": "5751e2281debef3b4b59",
+      "type": "DataFilter"
+    },
+    {
+      "source": "fd3bc14ec7c0bfc51351",
+      "target": "c01ddd3ffc9613908b4b",
+      "type": "DataFilter"
+    },
+    {
+      "source": "fd3bc14ec7c0bfc51351",
+      "target": "96c0174f0a032e00afd2",
+      "type": "DataFilter"
+    },
+    {
+      "source": "fd3bc14ec7c0bfc51351",
+      "target": "5751e2281debef3b4b59",
+      "type": "DataFilter"
+    },
+    {
+      "source": "fd3bc14ec7c0bfc51351",
+      "target": "47552d0ee97e043f5864",
+      "type": "DataFilter"
+    },
+    {
+      "source": "fd3bc14ec7c0bfc51351",
+      "target": "3c1081a3e12fdf4ace04",
+      "type": "DataFilter"
+    },
+    {
+      "source": "fd3bc14ec7c0bfc51351",
+      "target": "624c2ac6422bd695e053",
+      "type": "DataFilter"
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "73cdb22a7d08270352b1",
+  "displayName": "Estratégico",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "pageBinding": {
+    "name": "a73810e9de4eeac47568",
+    "type": "Default",
+    "parameters": [],
+    "acceptsFilterContext": "None"
+  },
+  "objects": {
+    "outspace": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "''"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "Literal": {
+                    "Value": "''"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ],
+    "background": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'fundo_dashboard_lh_nautical_estrategico.jpg'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "fundo_dashboard_lh_nautical_es28043071366152394.jpg"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fill'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "20dad1a1d9dee0279890",
+      "target": "37e029184c7c717115e0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "20dad1a1d9dee0279890",
+      "target": "98b9d308a41ee740ca2b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "20dad1a1d9dee0279890",
+      "target": "0ab57d05455b07062019",
+      "type": "NoFilter"
+    },
+    {
+      "source": "0ab57d05455b07062019",
+      "target": "873c2d41805dbb9e3de9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "20dad1a1d9dee0279890",
+      "target": "2d51ef2f1ff0b52b9c96",
+      "type": "NoFilter"
+    },
+    {
+      "source": "20dad1a1d9dee0279890",
+      "target": "876a7160a4532e23b637",
+      "type": "NoFilter"
+    },
+    {
+      "source": "20dad1a1d9dee0279890",
+      "target": "e039f3f0bb596352b5f6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "20dad1a1d9dee0279890",
+      "target": "873c2d41805dbb9e3de9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "876a7160a4532e23b637",
+      "target": "37e029184c7c717115e0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "876a7160a4532e23b637",
+      "target": "20dad1a1d9dee0279890",
+      "type": "NoFilter"
+    },
+    {
+      "source": "876a7160a4532e23b637",
+      "target": "2d51ef2f1ff0b52b9c96",
+      "type": "NoFilter"
+    },
+    {
+      "source": "876a7160a4532e23b637",
+      "target": "98b9d308a41ee740ca2b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "876a7160a4532e23b637",
+      "target": "0ab57d05455b07062019",
+      "type": "NoFilter"
+    },
+    {
+      "source": "876a7160a4532e23b637",
+      "target": "873c2d41805dbb9e3de9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "876a7160a4532e23b637",
+      "target": "e039f3f0bb596352b5f6",
+      "type": "NoFilter"
+    }
+  ]
+}

@@ -1,0 +1,189 @@
+table fCompras
+	lineageTag: f85c1662-3148-49ae-8448-3a025e6b5617
+
+	column id_purchase_order_items
+		dataType: int64
+		formatString: 0
+		lineageTag: 1fb08cae-dc7c-45b3-9803-53c638b2f060
+		summarizeBy: sum
+		sourceColumn: id_purchase_order_items
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchase_order_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 97707e76-c3d9-457f-a33d-ca78513443b1
+		summarizeBy: sum
+		sourceColumn: purchase_order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_variant_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 18bab635-6f8a-484a-8c7e-4183ff46f22e
+		summarizeBy: none
+		sourceColumn: product_variant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity_ordered
+		dataType: int64
+		formatString: 0
+		lineageTag: 51706363-f2a1-458a-bdaa-98d2a662daa8
+		summarizeBy: sum
+		sourceColumn: quantity_ordered
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_cost
+		dataType: double
+		lineageTag: 6ac038a4-ba95-4e8f-83a8-c917ebe14594
+		summarizeBy: sum
+		sourceColumn: unit_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column line_total
+		dataType: double
+		lineageTag: 2c845b15-fc5e-41fb-981b-1b95b7a61102
+		summarizeBy: sum
+		sourceColumn: line_total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column po_number
+		dataType: string
+		lineageTag: 2ca51922-dae8-46f2-b1a5-263f8a9c60de
+		summarizeBy: none
+		sourceColumn: po_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column supplier_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 683ab9c7-a447-408e-80ef-b54cf3477ec5
+		summarizeBy: none
+		sourceColumn: supplier_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column buyer_id
+		dataType: int64
+		formatString: 0
+		lineageTag: c0b53051-48f8-4756-8c03-ffac74859b42
+		summarizeBy: none
+		sourceColumn: buyer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column destination_location_id
+		dataType: int64
+		formatString: 0
+		lineageTag: fe2dc3ff-3ea8-4518-8386-2d65c9e5829c
+		summarizeBy: none
+		sourceColumn: destination_location_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: d79c298a-5606-440a-af69-a72511b0a24c
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column currency
+		dataType: string
+		lineageTag: 8a8292c1-73cf-43aa-bdc0-d9d18c1d0b74
+		summarizeBy: none
+		sourceColumn: currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column subtotal
+		dataType: double
+		lineageTag: 9a6df7cb-9190-4bf8-a227-82355dc3cc6f
+		summarizeBy: sum
+		sourceColumn: subtotal
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total
+		dataType: double
+		lineageTag: 46281f78-c908-4974-8d60-0f7ef39a349f
+		summarizeBy: sum
+		sourceColumn: total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column placed_at
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 41f37fab-2982-41d4-8053-251c82644db1
+		summarizeBy: none
+		sourceColumn: placed_at
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column expected_delivery_at
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 9b2e58ab-8d38-45be-9387-ae03effb63e1
+		summarizeBy: none
+		sourceColumn: expected_delivery_at
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column created_at
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: a94bba74-1d8d-400d-baec-e81d2460dbd1
+		summarizeBy: none
+		sourceColumn: created_at
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column updated_at
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 9a9fbcef-3b9b-4678-b813-a0d012af5d47
+		summarizeBy: none
+		sourceColumn: updated_at
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition fCompras = m
+		mode: import
+		queryGroup: Factos
+		source =
+				let
+				    #"purchase_orders Mesclados" = Table.NestedJoin(purchase_order_items, {"purchase_order_id"}, purchase_orders, {"id"}, "purchase_orders", JoinKind.LeftOuter),
+				    #"purchase_orders Expandido" = Table.ExpandTableColumn(#"purchase_orders Mesclados", "purchase_orders", {"po_number", "supplier_id", "buyer_id", "destination_location_id", "status", "currency", "subtotal", "total", "placed_at", "expected_delivery_at", "created_at", "updated_at"}, {"po_number", "supplier_id", "buyer_id", "destination_location_id", "status", "currency", "subtotal", "total", "placed_at", "expected_delivery_at", "created_at", "updated_at"}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"purchase_orders Expandido",{{"id", "id_purchase_order_items"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

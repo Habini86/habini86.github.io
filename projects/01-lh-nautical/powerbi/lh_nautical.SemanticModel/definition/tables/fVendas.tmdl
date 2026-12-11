@@ -1,0 +1,216 @@
+table fVendas
+	lineageTag: ad791e3a-0ca6-4797-a516-e13874795149
+
+	measure Medida = SUM(fVendas[line_total])
+		lineageTag: a8da76f4-498e-4c33-9e28-77786c9fb06f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column id_order_items
+		dataType: int64
+		formatString: 0
+		lineageTag: 154ab6b7-c853-409c-a79d-55021db95c34
+		summarizeBy: sum
+		sourceColumn: id_order_items
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 77ca58f3-4675-4e00-a386-dc58776341dc
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_variant_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 09ab8f1b-fe3a-47e7-9611-24246637bfc7
+		summarizeBy: none
+		sourceColumn: product_variant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 57e5179b-d9ac-4fed-92ef-2b065fcabc74
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_price
+		dataType: double
+		lineageTag: 4843e0d9-8dd6-4a3b-b6c6-7e84b22bbf23
+		summarizeBy: sum
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column icms_rate
+		dataType: double
+		lineageTag: 39b729aa-6524-46b4-bb63-602849d00653
+		summarizeBy: sum
+		sourceColumn: icms_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ipi_rate
+		dataType: double
+		lineageTag: 0d53b89c-c1a7-4abc-a411-64da78498f5a
+		summarizeBy: sum
+		sourceColumn: ipi_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column line_total
+		dataType: double
+		lineageTag: 319256d2-bad1-4dba-a599-4ced9b0eef31
+		summarizeBy: sum
+		sourceColumn: line_total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column channel
+		dataType: string
+		lineageTag: f47b8061-fa02-44c2-98bb-c989b3cd5fb7
+		summarizeBy: none
+		sourceColumn: channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 714048ac-b6ed-44d8-9ec3-004a046ac79e
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column salesperson_id
+		dataType: int64
+		formatString: 0
+		lineageTag: bcd91a5a-87d2-4db8-971d-32e5adf9bc25
+		summarizeBy: none
+		sourceColumn: salesperson_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column location_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 4e1ad6c8-5b76-4381-b062-dfdd5c744551
+		summarizeBy: none
+		sourceColumn: location_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: ecd53703-a2c8-47ac-be10-f45f429b6865
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column subtotal
+		dataType: double
+		lineageTag: d9b148ca-e141-4761-be28-d9b03a3ff0a6
+		summarizeBy: sum
+		sourceColumn: subtotal
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column discount_amount
+		dataType: double
+		lineageTag: 18ac0f8c-8fa5-40bd-b050-a72e7044a231
+		summarizeBy: sum
+		sourceColumn: discount_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total
+		dataType: double
+		lineageTag: b2d43f1d-949d-4d30-9f32-f4c0cbca0b20
+		summarizeBy: sum
+		sourceColumn: total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column placed_at
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: dd919960-8cf9-481a-a478-95bdb54a45bc
+		summarizeBy: none
+		sourceColumn: placed_at
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column created_at
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 53e37df2-1765-4b66-8358-354eda283c1d
+		summarizeBy: none
+		sourceColumn: created_at
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column updated_at
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: e0f3c0d7-631b-4570-abf7-445be4c92bb4
+		summarizeBy: none
+		sourceColumn: updated_at
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column channel_traduzido
+		dataType: string
+		lineageTag: 065fd0c5-d50d-497d-886a-c156bbc8df49
+		summarizeBy: none
+		sourceColumn: channel_traduzido
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fVendas = m
+		mode: import
+		queryGroup: Factos
+		source =
+				let
+				    #"orders Mesclados" = Table.NestedJoin(order_items, {"order_id"}, orders, {"id"}, "orders", JoinKind.LeftOuter),
+				    #"orders Expandido" = Table.ExpandTableColumn(#"orders Mesclados", "orders", {"order_number", "channel", "customer_id", "salesperson_id", "location_id", "status", "subtotal", "discount_amount", "total", "placed_at", "created_at", "updated_at"}, {"order_number", "channel", "customer_id", "salesperson_id", "location_id", "status", "subtotal", "discount_amount", "total", "placed_at", "created_at", "updated_at"}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"orders Expandido",{{"id", "id_order_items"}}),
+				    #"Coluna Condicional Adicionada" = Table.AddColumn(#"Colunas Renomeadas", "Personalizar", each if [channel] = "ecommerce" then "E-commerce" else if [channel] = "pos" then "Loja Física" else null),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Coluna Condicional Adicionada",{{"Personalizar", "channel_traduzido"}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Colunas Renomeadas1",{"order_number"})
+				in
+				    #"Colunas Removidas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

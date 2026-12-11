@@ -1,0 +1,123 @@
+table fRecebimentos
+	lineageTag: 975b68a8-21d2-4358-8fd1-d11076367237
+
+	column id_goods_receipt_items
+		dataType: int64
+		formatString: 0
+		lineageTag: 61e12aa2-ee63-4f90-bff3-f1a26da6e7c5
+		summarizeBy: sum
+		sourceColumn: id_goods_receipt_items
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column goods_receipt_id
+		dataType: int64
+		formatString: 0
+		lineageTag: b374f38b-3e1f-4308-befb-39c7b44f7267
+		summarizeBy: sum
+		sourceColumn: goods_receipt_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchase_order_item_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 560597b1-032b-4423-94e2-fd4d4647cbd2
+		summarizeBy: sum
+		sourceColumn: purchase_order_item_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity_received
+		dataType: double
+		lineageTag: 49ab5378-c15d-48b7-8a7b-172f91d7b53b
+		summarizeBy: sum
+		sourceColumn: quantity_received
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column purchase_order_id
+		dataType: int64
+		formatString: 0
+		lineageTag: c3b67af3-862c-4a89-abfd-b12b58c3642f
+		summarizeBy: sum
+		sourceColumn: purchase_order_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column received_by_employee_id
+		dataType: int64
+		formatString: 0
+		lineageTag: a69fbe11-c3c1-4f96-95ef-fca102b02a0b
+		summarizeBy: sum
+		sourceColumn: received_by_employee_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column received_at
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: f4347f1c-d89c-4b12-a140-0e579bbe7f3f
+		summarizeBy: none
+		sourceColumn: received_at
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column notes
+		dataType: string
+		lineageTag: 5049db5f-5c1a-4f89-9a5b-fea29707f338
+		summarizeBy: none
+		sourceColumn: notes
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_at
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 81f497c6-99c2-442b-a9ab-33b9ae5f1773
+		summarizeBy: none
+		sourceColumn: created_at
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition fRecebimentos = m
+		mode: import
+		queryGroup: Factos
+		source =
+				let
+				    #"goods_receipts Mesclados" = Table.NestedJoin(goods_receipt_items, {"goods_receipt_id"}, goods_receipts, {"id"}, "goods_receipts", JoinKind.LeftOuter),
+				    #"goods_receipts Expandido" = Table.ExpandTableColumn(#"goods_receipts Mesclados", "goods_receipts", {"purchase_order_id", "received_by_employee_id", "received_at", "notes", "created_at"}, {"purchase_order_id", "received_by_employee_id", "received_at", "notes", "created_at"}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"goods_receipts Expandido",{{"id", "id_goods_receipt_items"}})
+				in
+				    #"Colunas Renomeadas"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

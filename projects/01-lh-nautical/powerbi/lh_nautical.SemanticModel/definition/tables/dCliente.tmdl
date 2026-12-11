@@ -1,0 +1,206 @@
+table dCliente
+	lineageTag: c15b586c-74d0-4ebf-b3b5-c79ab3aa251d
+
+	column id_addresses
+		dataType: int64
+		formatString: 0
+		lineageTag: 47c47c7b-eb49-4d9b-9c86-0361f89959c9
+		summarizeBy: sum
+		sourceColumn: id_addresses
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 1b9eeed5-ea09-47dc-8465-1d74da29571e
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column address_type
+		dataType: string
+		lineageTag: 72e85dc1-fd2e-4030-a7f9-5cf2fad8128a
+		summarizeBy: none
+		sourceColumn: address_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column postal_code
+		dataType: string
+		lineageTag: 61a6b17c-4be4-4b7e-97c3-92ab2e06f43a
+		summarizeBy: none
+		sourceColumn: postal_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column street
+		dataType: string
+		lineageTag: a563cd80-df85-4b37-b28c-8fcc699273bd
+		summarizeBy: none
+		sourceColumn: street
+
+		annotation SummarizationSetBy = Automatic
+
+	column number
+		dataType: int64
+		formatString: 0
+		lineageTag: d472230b-edbd-4c29-aa60-75dfe0d127c3
+		summarizeBy: sum
+		sourceColumn: number
+
+		annotation SummarizationSetBy = Automatic
+
+	column complement
+		dataType: string
+		lineageTag: 84d6f9cc-a0bd-43c6-ad19-7a423075e31e
+		summarizeBy: none
+		sourceColumn: complement
+
+		annotation SummarizationSetBy = Automatic
+
+	column district
+		dataType: string
+		lineageTag: 3bbff66d-354a-4f3b-904b-9918e9a00e7a
+		summarizeBy: none
+		sourceColumn: district
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: edc7f9b4-cffb-4f4a-a416-b63611c7421b
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		lineageTag: fe678c3d-932b-447a-b33d-f6cf65f82123
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: 6a8541b6-92cb-44da-887d-50e088dcf982
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_primary
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5a6939c7-9c12-4d2b-9ace-897cfda2ca54
+		summarizeBy: none
+		sourceColumn: is_primary
+
+		annotation SummarizationSetBy = Automatic
+
+	column person_type
+		dataType: string
+		lineageTag: 2127544d-40df-4db9-b35f-df22e690e311
+		summarizeBy: none
+		sourceColumn: person_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column legal_name
+		dataType: string
+		lineageTag: c93a9a69-ba3b-4049-b8d2-4e76cf62c2a2
+		summarizeBy: none
+		sourceColumn: legal_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column trade_name
+		dataType: string
+		lineageTag: 10e1f00f-6a84-4bbb-bd85-4bfc5127ce90
+		summarizeBy: none
+		sourceColumn: trade_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column tax_id
+		dataType: string
+		lineageTag: 39a5f5a7-4f51-4903-a39c-32f7575b53c6
+		summarizeBy: none
+		sourceColumn: tax_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column state_registration
+		dataType: string
+		lineageTag: a3b120ac-394b-4a2e-b9f5-2dcb5f188262
+		summarizeBy: none
+		sourceColumn: state_registration
+
+		annotation SummarizationSetBy = Automatic
+
+	column email
+		dataType: string
+		lineageTag: 5ce83f6c-2808-45f3-a9f1-e07db34862a6
+		summarizeBy: none
+		sourceColumn: email
+
+		annotation SummarizationSetBy = Automatic
+
+	column phone
+		dataType: string
+		lineageTag: 1691b98c-91fc-4722-8eed-68f191bff592
+		summarizeBy: none
+		sourceColumn: phone
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_active
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 10bf2dae-04b5-4423-8385-e70cff8e523a
+		summarizeBy: none
+		sourceColumn: is_active
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_at
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 8575fc58-a567-440b-9276-35a94c2a4f1b
+		summarizeBy: none
+		sourceColumn: created_at
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column updated_at
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 305b9b0b-86b1-435a-b8fe-a99ab0281266
+		summarizeBy: none
+		sourceColumn: updated_at
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition dCliente = m
+		mode: import
+		queryGroup: Dimensões
+		source =
+				let
+				    #"customers Mesclados" = Table.NestedJoin(addresses, {"customer_id"}, customers, {"id"}, "customers", JoinKind.LeftOuter),
+				    #"Linhas Filtradas" = Table.SelectRows(#"customers Mesclados", each ([is_primary] = true)),
+				    #"customers Expandido" = Table.ExpandTableColumn(#"Linhas Filtradas", "customers", {"person_type", "legal_name", "trade_name", "tax_id", "state_registration", "email", "phone", "is_active", "created_at", "updated_at"}, {"person_type", "legal_name", "trade_name", "tax_id", "state_registration", "email", "phone", "is_active", "created_at", "updated_at"}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"customers Expandido",{{"id", "id_addresses"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

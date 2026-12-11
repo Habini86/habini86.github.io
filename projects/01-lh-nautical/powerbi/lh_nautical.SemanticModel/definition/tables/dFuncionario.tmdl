@@ -1,0 +1,123 @@
+table dFuncionario
+	lineageTag: d3f0bdc8-5307-4e0a-9a02-b9bf86626a1f
+
+	column id_employees
+		dataType: int64
+		formatString: 0
+		lineageTag: 617180aa-9467-4c14-837c-83105231270c
+		summarizeBy: none
+		sourceColumn: id_employees
+
+		annotation SummarizationSetBy = Automatic
+
+	column full_name
+		dataType: string
+		lineageTag: 7fb5ada8-c502-4369-aa06-bf535ce6e69d
+		summarizeBy: none
+		sourceColumn: full_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column cpf
+		dataType: string
+		lineageTag: eb4fe93a-55dc-4ee6-be34-9f1a0fbdc59a
+		summarizeBy: none
+		sourceColumn: cpf
+
+		annotation SummarizationSetBy = Automatic
+
+	column email
+		dataType: string
+		lineageTag: 5ac3260e-03fc-4b94-b91f-961710dbd1be
+		summarizeBy: none
+		sourceColumn: email
+
+		annotation SummarizationSetBy = Automatic
+
+	column role
+		dataType: string
+		lineageTag: 083e27bd-ead8-431e-90a7-5c3dd2d7de46
+		summarizeBy: none
+		sourceColumn: role
+
+		annotation SummarizationSetBy = Automatic
+
+	column primary_location_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 9b545505-70b7-49c3-9875-0651a0d5a8a0
+		summarizeBy: sum
+		sourceColumn: primary_location_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column hire_date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: afc5c561-d650-4847-be01-48ab05af1b71
+		summarizeBy: none
+		sourceColumn: hire_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column termination_date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 129bfffb-79bc-4904-a1c2-8db323d5c09b
+		summarizeBy: none
+		sourceColumn: termination_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column is_active
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5053442f-1fa5-4d11-bc6c-38f7dc251148
+		summarizeBy: none
+		sourceColumn: is_active
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_at
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 968bbcc7-97ae-41c8-afad-f2285a61f5c4
+		summarizeBy: none
+		sourceColumn: created_at
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column updated_at
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 5933dafc-d7f1-4fcd-ac47-712e6ca8f20d
+		summarizeBy: none
+		sourceColumn: updated_at
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition dFuncionario = m
+		mode: import
+		queryGroup: Dimensões
+		source =
+				let
+				    Fonte = #"00_Base_Arquivos",
+				    Tabela = Fonte{5}[Tabela],
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Tabela,{{"id", Int64.Type}, {"full_name", type text}, {"cpf", type text}, {"email", type text}, {"role", type text}, {"primary_location_id", Int64.Type}, {"hire_date", type date}, {"termination_date", type date}, {"is_active", type logical}, {"created_at", type datetime}, {"updated_at", type datetime}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado",{{"id", "id_employees"}}),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Colunas Renomeadas",{{"created_at", type date}, {"updated_at", type date}})
+				in
+				    #"Tipo Alterado1"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

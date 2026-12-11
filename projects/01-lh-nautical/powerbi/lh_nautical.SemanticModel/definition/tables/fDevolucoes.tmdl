@@ -1,0 +1,164 @@
+table fDevolucoes
+	lineageTag: fa359247-8066-4684-9041-6ac6ab4cc1af
+
+	column id_return_items
+		dataType: int64
+		formatString: 0
+		lineageTag: 831a0502-c182-47fd-869c-a7e9804b98d5
+		summarizeBy: sum
+		sourceColumn: id_return_items
+
+		annotation SummarizationSetBy = Automatic
+
+	column return_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 253c14f5-6bd9-4086-90f8-7ac8bb884d12
+		summarizeBy: sum
+		sourceColumn: return_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_item_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 31f174e2-1ee9-4713-9140-fe85e49e853d
+		summarizeBy: sum
+		sourceColumn: order_item_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: de537b12-be64-4d5c-b20d-b38d810a503f
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column action
+		dataType: string
+		lineageTag: e8b21d3d-b004-4c3f-ab25-1cf0bf8522a8
+		summarizeBy: none
+		sourceColumn: action
+
+		annotation SummarizationSetBy = Automatic
+
+	column exchange_variant_id
+		dataType: int64
+		formatString: 0
+		lineageTag: b8612dbc-b6f4-45d1-a895-a57b944b521b
+		summarizeBy: sum
+		sourceColumn: exchange_variant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_refund_amount
+		dataType: double
+		lineageTag: 42e81dd6-d9fb-42e4-8526-a9336049d72e
+		summarizeBy: sum
+		sourceColumn: unit_refund_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column return_number
+		dataType: string
+		lineageTag: b7372b29-f956-4c92-bc05-905587cb49a8
+		summarizeBy: none
+		sourceColumn: return_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 07e4ccc6-dad5-4bb4-84f4-7a834371dc89
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 835d71ea-5588-4978-ab8f-54518c61c183
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column received_at_location_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 96a91553-d41e-4c48-98df-e73ac8461539
+		summarizeBy: none
+		sourceColumn: received_at_location_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: 5fa2843b-26cd-4346-a55e-0237be3c43b7
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column reason
+		dataType: string
+		lineageTag: c2819ccf-1546-4c78-9318-7d7c3b4afe0a
+		summarizeBy: none
+		sourceColumn: reason
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_refund_amount
+		dataType: double
+		lineageTag: 387362ec-9f46-4d44-af41-0dcb8410e7cc
+		summarizeBy: sum
+		sourceColumn: total_refund_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column created_at
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 8d8ac68e-0648-446e-b2f4-f61f358ddce1
+		summarizeBy: none
+		sourceColumn: created_at
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column updated_at
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 453e2ccb-4868-4420-aa4a-203a7563aada
+		summarizeBy: none
+		sourceColumn: updated_at
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition fDevolucoes = m
+		mode: import
+		queryGroup: Factos
+		source =
+				let
+				    #"returns Mesclados" = Table.NestedJoin(return_items, {"return_id"}, returns, {"id"}, "returns", JoinKind.LeftOuter),
+				    #"returns Expandido" = Table.ExpandTableColumn(#"returns Mesclados", "returns", {"return_number", "order_id", "customer_id", "received_at_location_id", "status", "reason", "total_refund_amount", "created_at", "updated_at"}, {"return_number", "order_id", "customer_id", "received_at_location_id", "status", "reason", "total_refund_amount", "created_at", "updated_at"}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"returns Expandido",{{"id", "id_return_items"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

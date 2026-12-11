@@ -1,0 +1,116 @@
+table fPagamentos
+	lineageTag: e4f55bf2-2172-4349-8aa0-81d0fcc9347e
+
+	column id_payments
+		dataType: int64
+		formatString: 0
+		lineageTag: d18dfef6-e755-4e26-9b55-3ce0cf9943b5
+		summarizeBy: sum
+		sourceColumn: id_payments
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_id
+		dataType: int64
+		formatString: 0
+		lineageTag: ddd1525c-960b-4fe2-b1b6-36efb8de1cf5
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column method
+		dataType: string
+		lineageTag: 55717198-ffab-4cdf-a658-1658aada569c
+		summarizeBy: none
+		sourceColumn: method
+
+		annotation SummarizationSetBy = Automatic
+
+	column installments
+		dataType: int64
+		formatString: 0
+		lineageTag: 40853bc6-c096-42c3-9421-7740c93275e6
+		summarizeBy: sum
+		sourceColumn: installments
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount
+		dataType: double
+		lineageTag: 04dcd2fd-ccf1-41d3-aeee-7e2250927718
+		summarizeBy: sum
+		sourceColumn: amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column status
+		dataType: string
+		lineageTag: 1f0c2d96-208c-4086-89fa-bda56915a864
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column paid_at
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 378be520-33c3-4a15-a019-33a2aafd92ad
+		summarizeBy: none
+		sourceColumn: paid_at
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column created_at
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 674d23f2-d9ee-44f9-ba65-39dd2072cc8a
+		summarizeBy: none
+		sourceColumn: created_at
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column updated_at
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: cccc8e57-f882-4ab7-b4f1-81ca85150b2f
+		summarizeBy: none
+		sourceColumn: updated_at
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column method_traduzido
+		dataType: string
+		lineageTag: 4711f5ae-4ec5-40cc-9651-8385810bcc8d
+		summarizeBy: none
+		sourceColumn: method_traduzido
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fPagamentos = m
+		mode: import
+		queryGroup: Factos
+		source =
+				let
+				    Fonte = #"00_Base_Arquivos",
+				    Tabela = Fonte{12}[Tabela],
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Tabela,{{"id", Int64.Type}, {"order_id", Int64.Type}, {"method", type text}, {"installments", Int64.Type}, {"amount", type number}, {"status", type text}, {"paid_at", type datetime}, {"created_at", type datetime}, {"updated_at", type datetime}}, "en-US"),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado",{{"id", "id_payments"}}),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Colunas Renomeadas",{{"paid_at", type date}, {"created_at", type date}, {"updated_at", type date}}),
+				    #"Coluna Condicional Adicionada" = Table.AddColumn(#"Tipo Alterado1", "method_traduzido", each if [method] = "bank_transfer" then "Transf." else if [method] = "credit_card" then "Crédito" else if [method] = "debit_card" then "Débito" else if [method] = "cash" then "Dinheiro" else if [method] = "pix" then "PIX" else if [method] = "boleto" then "Boleto" else null),
+				    #"Tipo Alterado2" = Table.TransformColumnTypes(#"Coluna Condicional Adicionada",{{"method_traduzido", type text}})
+				in
+				    #"Tipo Alterado2"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

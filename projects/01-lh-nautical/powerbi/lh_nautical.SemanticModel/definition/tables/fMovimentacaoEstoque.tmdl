@@ -1,0 +1,121 @@
+table fMovimentacaoEstoque
+	lineageTag: a3c0ced3-4fd5-4875-8601-e1c46574b681
+
+	column id_stock_movements
+		dataType: int64
+		formatString: 0
+		lineageTag: 5d22361a-8587-4e83-964a-fe4bcb24bba5
+		summarizeBy: sum
+		sourceColumn: id_stock_movements
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_variant_id
+		dataType: int64
+		formatString: 0
+		lineageTag: d304b9e9-aaa5-4443-8456-8106978b1234
+		summarizeBy: none
+		sourceColumn: product_variant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column location_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 818d6f9a-23f2-4a12-8c04-155136a59383
+		summarizeBy: none
+		sourceColumn: location_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column movement_type
+		dataType: string
+		lineageTag: c92bce85-99d5-4b4a-969f-b8d8a944bf04
+		summarizeBy: none
+		sourceColumn: movement_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity
+		dataType: double
+		lineageTag: 7d0d16a2-d301-42b4-aa3d-9acb9e58d649
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column reference_table
+		dataType: string
+		lineageTag: 9bcc4286-b502-45b0-92ca-da88b24b7c1d
+		summarizeBy: none
+		sourceColumn: reference_table
+
+		annotation SummarizationSetBy = Automatic
+
+	column reference_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 021344dd-3e32-4f7b-9ce4-7a929fbfe8f9
+		summarizeBy: sum
+		sourceColumn: reference_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column employee_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 928c5983-92a5-4b21-99d3-526390c6c678
+		summarizeBy: sum
+		sourceColumn: employee_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column notes
+		dataType: string
+		lineageTag: 279dc62b-d69d-4959-bc06-9df79081c2db
+		summarizeBy: none
+		sourceColumn: notes
+
+		annotation SummarizationSetBy = Automatic
+
+	column occurred_at
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 47769554-2961-4033-ae44-5b92e676cfcf
+		summarizeBy: none
+		sourceColumn: occurred_at
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column created_at
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: ec6f4ee8-db57-4573-9f26-ddf6945ed424
+		summarizeBy: none
+		sourceColumn: created_at
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition fMovimentacaoEstoque = m
+		mode: import
+		queryGroup: Factos
+		source =
+				let
+				    Fonte = #"00_Base_Arquivos",
+				    Tabela = Fonte{21}[Tabela],
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Tabela,{{"id", Int64.Type}, {"product_variant_id", Int64.Type}, {"location_id", Int64.Type}, {"movement_type", type text}, {"quantity", type number}, {"reference_table", type text}, {"reference_id", Int64.Type}, {"employee_id", Int64.Type}, {"notes", type text}, {"occurred_at", type datetime}, {"created_at", type datetime}}, "en-US"),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado",{{"id", "id_stock_movements"}}),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Colunas Renomeadas",{{"occurred_at", type date}, {"created_at", type date}})
+				in
+				    #"Tipo Alterado1"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

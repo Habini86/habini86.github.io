@@ -1,0 +1,335 @@
+table _Medidas
+	lineageTag: 99e23f6c-dc97-41b3-b1a1-19a68cc6f187
+
+	measure Faturamento_Bruto = SUM(fVendas[line_total])
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: 01 - DRE & Margem Real
+		lineageTag: 490cd836-e7ab-4940-896e-40646f197137
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure Impostos_Vendas = ```
+			
+			SUMX(
+			    fVendas, 
+			    fVendas[line_total] * ((fVendas[icms_rate] + fVendas[ipi_rate]) / 100)
+			)
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: 01 - DRE & Margem Real
+		lineageTag: 1a5f5b9f-8f6d-4eee-a9ed-188a4a99194a
+
+	measure Total_Devolucoes =
+			
+			CALCULATE(
+			    SUM(fDevolucoes[total_refund_amount]),
+			    fDevolucoes[status] = "completed"
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: 01 - DRE & Margem Real
+		lineageTag: 77fe53e8-b9db-4df7-a04d-d1693333144a
+
+	measure Faturamento_Liquido =
+			
+			[Faturamento_Bruto] - [Impostos_Vendas] - [Total_Devolucoes]
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: 01 - DRE & Margem Real
+		lineageTag: 030dfa47-7207-4423-b8df-fdc479734d6c
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure CMV_Total =
+			
+			SUMX(
+			    fVendas,
+			    fVendas[quantity] * RELATED(dProduto[cost_price])
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: 01 - DRE & Margem Real
+		lineageTag: 3e8f6e6a-e899-49a2-b4ea-00839df0f11c
+
+		annotation PBI_FormatHint = {"currencyCulture":"es-US"}
+
+	measure Lucro_Liquido_Real =
+			
+			[Faturamento_Liquido] - [CMV_Total]
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: 01 - DRE & Margem Real
+		lineageTag: 6ff4dc80-396a-4e82-9840-52882472c352
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Margem Lucro (%)' =
+			
+			VAR vFatLiquido = [Faturamento_Liquido]
+			VAR vLucroLiquido = [Lucro_Liquido_Real]
+			RETURN
+			IF(
+			    ISBLANK(vFatLiquido) || vFatLiquido <= 0,
+			    0,
+			    DIVIDE(vLucroLiquido, vFatLiquido, 0)
+			)
+		formatString: #,0.00%;-#,0.00%;#,0.00%
+		displayFolder: 01 - DRE & Margem Real
+		lineageTag: bee6a9c6-40c3-41b3-ba24-ec303dac949c
+
+	measure PMR_Dias = ```
+			
+			VAR TabPag = 
+			    FILTER(
+			        fPagamentos,
+			        NOT(ISBLANK(fPagamentos[paid_at])) && fPagamentos[status] = "approved"
+			    )
+			RETURN
+			DIVIDE(
+			    SUMX(
+			        TabPag,
+			        VAR DataVenda = LOOKUPVALUE(fVendas[placed_at], fVendas[order_id], fPagamentos[order_id])
+			        RETURN
+			        IF(
+			            NOT(ISBLANK(DataVenda)),
+			            DATEDIFF(DataVenda, fPagamentos[paid_at], DAY) * fPagamentos[amount],
+			            0
+			        )
+			    ),
+			    SUMX(TabPag, fPagamentos[amount]),
+			    0
+			)
+			```
+		formatString: 0.00
+		displayFolder: 02 - Prazos Médios Ponderados (Fluxo de Caixa)
+		lineageTag: b8e63167-26f9-47ba-b0ce-c0ef9f85bb71
+
+	measure PMPF_Dias = ```
+			
+			VAR TabComp = 
+			    FILTER(
+			        fCompras,
+			        NOT(ISBLANK(fCompras[expected_delivery_at])) && 
+			        fCompras[status] IN {"received", "partially_received", "sent"}
+			    )
+			RETURN
+			DIVIDE(
+			    SUMX(
+			        TabComp,
+			        DATEDIFF(fCompras[placed_at], fCompras[expected_delivery_at], DAY) * fCompras[total]
+			    ),
+			    SUMX(TabComp, fCompras[total]),
+			    0
+			)
+			```
+		formatString: 0.00
+		displayFolder: 02 - Prazos Médios Ponderados (Fluxo de Caixa)
+		lineageTag: 27925edd-be52-42bc-bce7-30eb83823310
+
+	measure Diferenca_Fluxo_Caixa_Dias =
+			
+			[PMR_Dias] - [PMPF_Dias]
+		formatString: 0.00
+		displayFolder: 02 - Prazos Médios Ponderados (Fluxo de Caixa)
+		lineageTag: dc010e02-1e2d-493d-a27f-2f15f63a3516
+
+	measure Media_Vendas_Diaria_Real =
+			
+			DIVIDE(
+			    SUM(fVendas[quantity]),
+			    COUNTROWS(dCalendario),
+			    0
+			)
+		formatString: 0.00
+		displayFolder: 03 - Operacional POS & Auditoria ERP
+		lineageTag: ae2eb1ba-1424-46e4-af87-b049d99cc17d
+
+	measure Status_Auditoria_ERP =
+			
+			VAR TemNF = NOT(ISBLANK(LOOKUPVALUE(fNotasFiscais[nfe_number], fNotasFiscais[order_id], SELECTEDVALUE(fVendas[order_id]))))
+			VAR StatusPedido = SELECTEDVALUE(fVendas[status])
+			RETURN
+			IF(
+			    NOT(TemNF) && StatusPedido IN {"paid", "confirmed"},
+			    "🚨 PENDENTE: Emitir/Baixar NF-e",
+			    "OK - Processado"
+			)
+		displayFolder: 03 - Operacional POS & Auditoria ERP
+		lineageTag: 94e1ceb6-935e-41d1-85c8-8fd4fcf13c9a
+
+	measure Valor_Devolucao_Produto =
+			
+			CALCULATE(
+			    SUM(fDevolucoes[total_refund_amount]),
+			    fDevolucoes[status] = "completed",
+			    TREATAS(VALUES(fVendas[order_id]), fDevolucoes[order_id])
+			)
+		displayFolder: 04 - Curva de Pareto (Devoluções)
+		lineageTag: b645aa51-f3d0-4dc2-a37b-34936e1953a2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Pareto_Acumulado_Devolucoes_% = ```
+			
+			VAR ValorAtual = [Valor_Devolucao_Produto]
+			
+			RETURN
+			IF(
+			    ISBLANK(ValorAtual) || ValorAtual <= 0,
+			    BLANK(),
+			    VAR TabelaProdutos = 
+			        ADDCOLUMNS(
+			            ALLSELECTED(dProduto[name_products]),
+			            "@ValorDev", [Valor_Devolucao_Produto]
+			        )
+			    VAR TotalGeral = SUMX(TabelaProdutos, [@ValorDev])
+			    VAR Acumulado = 
+			        SUMX(
+			            FILTER(
+			                TabelaProdutos,
+			                [@ValorDev] >= ValorAtual
+			            ),
+			            [@ValorDev]
+			        )
+			    RETURN
+			    DIVIDE(Acumulado, TotalGeral, 0)
+			)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 04 - Curva de Pareto (Devoluções)
+		lineageTag: 935b3c5f-39f5-44ce-9f6b-ea3e04c891ca
+
+	measure Total_Pedidos = DISTINCTCOUNT(fVendas[order_id])
+		formatString: 0
+		displayFolder: 05 - Dashboard
+		lineageTag: e63a6652-9b6e-41a3-af09-efe86ccda383
+
+	measure Ticket_Medio = DIVIDE([Faturamento_Bruto], [Total_Pedidos], 0)
+		displayFolder: 05 - Dashboard
+		lineageTag: 036bf9c0-207a-45c0-9767-7722ceb181ca
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Qtd_Itens_Vendidos = SUM(fVendas[quantity])
+		formatString: 0
+		displayFolder: 05 - Dashboard
+		lineageTag: 77febc46-6360-46a2-aada-96f55d45ff62
+
+	measure Clientes_Ativos = DISTINCTCOUNT(fVendas[customer_id])
+		formatString: 0
+		displayFolder: 05 - Dashboard
+		lineageTag: 551e878c-b067-498d-a0fc-90b62eeb11aa
+
+	measure Status_Ciclo_Financeiro =
+			
+			VAR vCiclo = [Diferenca_Fluxo_Caixa_Dias]
+			RETURN
+			IF(
+			    ISBLANK(vCiclo),
+			    BLANK(),
+			    IF(
+			        vCiclo < 0,
+			        "Recebe " & FORMAT(ABS(vCiclo), "0") & " dias antes de pagar fornecedores",
+			        "Paga " & FORMAT(vCiclo, "0") & " dias antes de receber dos clientes"
+			    )
+			)
+		displayFolder: 05 - Dashboard
+		lineageTag: a10142ec-cd61-4cbf-b88c-edea73dc1c92
+
+	measure Cor_Ciclo_Financeiro =
+			
+			VAR vCiclo = [Diferenca_Fluxo_Caixa_Dias]
+			RETURN
+			IF(
+			    ISBLANK(vCiclo),
+			    "#CBD5E1", -- Cinza claro padrão
+			    IF(
+			        vCiclo < 0,
+			        "#4ADE80", -- Verde claro elegante (excelente contraste no fundo azul escuro)
+			        "#F87171"  -- Vermelho alerta suave (ótimo contraste no fundo escuro)
+			    )
+			)
+		displayFolder: 05 - Dashboard
+		lineageTag: 14f2e26f-dd50-4bd5-a61e-1436466586ea
+
+	measure Media_Vendas_Dia_Semana_POS = ```
+			
+			VAR DiasTotaisNoCalendario = DISTINCTCOUNT(dCalendario[Date])
+			VAR TotalVendasPOS = 
+			    CALCULATE(
+			        SUM(fVendas[line_total]),
+			        fVendas[channel] = "pos"
+			    )
+			RETURN
+			DIVIDE(TotalVendasPOS, DiasTotaisNoCalendario, 0)
+			```
+		displayFolder: 05 - Dashboard
+		lineageTag: 3b119eae-7002-4dda-b140-515b7af6dfe4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Pedidos_Pendentes_NFe = ```
+			
+			VAR vPedidosPagos = 
+			    CALCULATETABLE(
+			        VALUES(fVendas[order_id]),
+			        fVendas[status] IN {"paid", "confirmed"}
+			    )
+			VAR vPedidosComNF = 
+			    VALUES(fNotasFiscais[order_id])
+			VAR vPedidosSemNF = 
+			    EXCEPT(vPedidosPagos, vPedidosComNF)
+			RETURN
+			COUNTROWS(vPedidosSemNF)
+			```
+		formatString: 0
+		displayFolder: 05 - Dashboard
+		lineageTag: 15dabfd8-9d8b-46ef-a0fe-53207fe51ced
+
+	measure Diversidade_Categorias =
+			
+			CALCULATE(
+			    DISTINCTCOUNT(dProduto[category_id]),
+			    CROSSFILTER(fVendas[product_variant_id], dProduto[id_product_variants], Both)
+			)
+		formatString: 0
+		displayFolder: 05 - Dashboard
+		lineageTag: 02dc41b5-28df-400f-92b3-3b05fca4082d
+
+	measure Pedidos_Com_NFe = ```
+			
+			VAR vPedidosPagos = 
+			    CALCULATETABLE(
+			        VALUES(fVendas[order_id]),
+			        fVendas[status] IN {"paid", "confirmed"}
+			    )
+			VAR vPedidosComNF = 
+			    VALUES(fNotasFiscais[order_id])
+			RETURN
+			COUNTROWS(INTERSECT(vPedidosPagos, vPedidosComNF))
+			```
+		formatString: 0
+		displayFolder: 05 - Dashboard
+		lineageTag: ef3263f2-dd05-49e1-ba58-e9c95cf1b4c1
+
+	measure '% Pedidos Com NF-e' =
+			
+			VAR TotalPedidos = DISTINCTCOUNT(dPedido[order_id])
+			VAR PedidosComNF = DISTINCTCOUNT(fNotasFiscais[order_id])
+			RETURN
+			DIVIDE(PedidosComNF, TotalPedidos, 0)
+		displayFolder: 05 - Dashboard
+		lineageTag: abd679b4-84d8-4c0c-957e-887f5ef03056
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition _Medidas = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Coluna 1" = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Coluna 1", type text}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{"Coluna 1"})
+				in
+				    #"Colunas Removidas"
+
+	annotation PBI_ResultType = Table
+

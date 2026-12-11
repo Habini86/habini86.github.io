@@ -1,0 +1,257 @@
+/// Caminho da pasta onde tem contem os arquivos CSV.
+expression CaminhoPasta = "C:\BackupRede\Power\1-lh_nautical_csv" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: e579066d-c486-42c4-b0eb-238d144dc7e9
+	queryGroup: 'Conexões / Auxiliares'
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Text
+
+expression 00_Base_Arquivos =
+		let
+		    Fonte = Folder.Files(CaminhoPasta),
+		    #"Outras Colunas Removidas" = Table.SelectColumns(Fonte,{"Name", "Content"}),
+		    #"Personalização Adicionada" = Table.AddColumn(#"Outras Colunas Removidas", "Tabela", each Table.PromoteHeaders(Csv.Document([Content], [Delimiter=",", Encoding=65001]))),
+		    #"Colunas Removidas" = Table.RemoveColumns(#"Personalização Adicionada",{"Content"})
+		in
+		    #"Colunas Removidas"
+	lineageTag: b6f2dfab-f703-494e-b8e7-1b5948464dbf
+	queryGroup: 'Conexões / Auxiliares'
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression addresses =
+		let
+		    Fonte = #"00_Base_Arquivos",
+		    Tabela = Fonte{0}[Tabela],
+		    #"Tipo Alterado" = Table.TransformColumnTypes(Tabela,{{"id", Int64.Type}, {"customer_id", Int64.Type}, {"address_type", type text}, {"postal_code", type text}, {"street", type text}, {"number", Int64.Type}, {"complement", type text}, {"district", type text}, {"city", type text}, {"state", type text}, {"country", type text}, {"is_primary", type logical}})
+		in
+		    #"Tipo Alterado"
+	lineageTag: 1a7507ab-8921-4726-985b-7fe141972d62
+	queryGroup: 'Conexões / Auxiliares'
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression brands =
+		let
+		    Fonte = #"00_Base_Arquivos",
+		    Tabela = Fonte{2}[Tabela],
+		    #"Tipo Alterado" = Table.TransformColumnTypes(Tabela,{{"id", Int64.Type}, {"name", type text}, {"country", type text}, {"is_active", type logical}, {"created_at", type datetime}, {"updated_at", type datetime}}),
+		    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Tipo Alterado",{{"updated_at", type date}, {"created_at", type date}})
+		in
+		    #"Tipo Alterado1"
+	lineageTag: 75bc49f4-c90a-432f-ab45-106f9356dad8
+	queryGroup: 'Conexões / Auxiliares'
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression categories =
+		let
+		    Fonte = #"00_Base_Arquivos",
+		    Tabela = Fonte{3}[Tabela],
+		    #"Tipo Alterado" = Table.TransformColumnTypes(Tabela,{{"id", Int64.Type}, {"name", type text}, {"slug", type text}, {"parent_category_id", Int64.Type}, {"is_active", type logical}, {"created_at", type datetime}, {"updated_at", type datetime}}),
+		    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Tipo Alterado",{{"created_at", type date}, {"updated_at", type date}})
+		in
+		    #"Tipo Alterado1"
+	lineageTag: 70fe2f13-da97-4b17-a9c4-e218d94697b5
+	queryGroup: 'Conexões / Auxiliares'
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression customers =
+		let
+		    Fonte = #"00_Base_Arquivos",
+		    Tabela = Fonte{4}[Tabela],
+		    #"Tipo Alterado" = Table.TransformColumnTypes(Tabela,{{"id", Int64.Type}, {"person_type", type text}, {"legal_name", type text}, {"trade_name", type text}, {"tax_id", type text}, {"state_registration", type text}, {"email", type text}, {"phone", type text}, {"is_active", type logical}, {"created_at", type datetime}, {"updated_at", type datetime}}),
+		    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Tipo Alterado",{{"created_at", type date}, {"updated_at", type date}})
+		in
+		    #"Tipo Alterado1"
+	lineageTag: 15c1f68c-cade-418f-a1f1-b13b94d4daf9
+	queryGroup: 'Conexões / Auxiliares'
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression return_items =
+		let
+		    Fonte = #"00_Base_Arquivos",
+		    Tabela = Fonte{19}[Tabela],
+		    #"Tipo Alterado" = Table.TransformColumnTypes(Tabela,{{"id", Int64.Type}, {"return_id", Int64.Type}, {"order_item_id", Int64.Type}, {"quantity", Int64.Type}, {"action", type text}, {"exchange_variant_id", Int64.Type}, {"unit_refund_amount", type number}}, "en-US")
+		in
+		    #"Tipo Alterado"
+	lineageTag: c6a2b3db-2132-4262-87bd-7fc03472e1bd
+	queryGroup: 'Conexões / Auxiliares'
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Exception
+
+expression goods_receipts =
+		let
+		    Fonte = #"00_Base_Arquivos",
+		    Tabela = Fonte{7}[Tabela],
+		    #"Tipo Alterado" = Table.TransformColumnTypes(Tabela,{{"id", Int64.Type}, {"purchase_order_id", Int64.Type}, {"received_by_employee_id", Int64.Type}, {"received_at", type datetime}, {"notes", type text}, {"created_at", type datetime}}),
+		    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Tipo Alterado",{{"received_at", type date}, {"created_at", type date}})
+		in
+		    #"Tipo Alterado1"
+	lineageTag: da208059-77f0-4c68-ba8c-c78dba7454e1
+	queryGroup: 'Conexões / Auxiliares'
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression goods_receipt_items =
+		let
+		    Fonte = #"00_Base_Arquivos",
+		    Tabela = Fonte{8}[Tabela],
+		    #"Tipo Alterado" = Table.TransformColumnTypes(Tabela,{{"id", Int64.Type}, {"goods_receipt_id", Int64.Type}, {"purchase_order_item_id", Int64.Type}, {"quantity_received", type number}}, "en-US")
+		in
+		    #"Tipo Alterado"
+	lineageTag: 631c2de3-8887-426b-8883-9d8db46577a4
+	queryGroup: 'Conexões / Auxiliares'
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Exception
+
+expression orders =
+		let
+		    Fonte = #"00_Base_Arquivos",
+		    Tabela = Fonte{10}[Tabela],
+		    #"Tipo Alterado" = Table.TransformColumnTypes(Tabela,{{"id", Int64.Type}, {"order_number", type text}, {"channel", type text}, {"customer_id", Int64.Type}, {"salesperson_id", Int64.Type}, {"location_id", Int64.Type}, {"status", type text}, {"subtotal", type number}, {"discount_amount", type number}, {"total", type number}, {"placed_at", type datetime}, {"created_at", type datetime}, {"updated_at", type datetime}}, "en-US"),
+		    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Tipo Alterado",{{"placed_at", type date}, {"created_at", type date}, {"updated_at", type date}})
+		in
+		    #"Tipo Alterado1"
+	lineageTag: 40c37160-ebe9-47b7-92ae-6f7b40687f23
+	queryGroup: 'Conexões / Auxiliares'
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression order_items =
+		let
+		    Fonte = #"00_Base_Arquivos",
+		    Tabela = Fonte{11}[Tabela],
+		    #"Tipo Alterado" = Table.TransformColumnTypes(Tabela,{{"id", Int64.Type}, {"order_id", Int64.Type}, {"product_variant_id", Int64.Type}, {"quantity", Int64.Type}, {"unit_price", type number}, {"icms_rate", type number}, {"ipi_rate", type number}, {"line_total", type number}}, "en-US")
+		in
+		    #"Tipo Alterado"
+	lineageTag: f4f5554f-a463-4974-afdc-b9b507d50b8a
+	queryGroup: 'Conexões / Auxiliares'
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression products =
+		let
+		    Fonte = #"00_Base_Arquivos",
+		    Tabela = Fonte{13}[Tabela],
+		    #"Tipo Alterado" = Table.TransformColumnTypes(Tabela,{{"id", Int64.Type}, {"name", type text}, {"description", type text}, {"brand_id", Int64.Type}, {"category_id", Int64.Type}, {"ncm_code", Int64.Type}, {"unit_of_measure", type text}, {"is_active", type logical}, {"created_at", type datetime}, {"updated_at", type datetime}}),
+		    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Tipo Alterado",{{"updated_at", type date}, {"created_at", type date}})
+		in
+		    #"Tipo Alterado1"
+	lineageTag: ae9b5a1d-c71f-498d-ab1b-f1e80b253124
+	queryGroup: 'Conexões / Auxiliares'
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression product_variants =
+		let
+		    Fonte = #"00_Base_Arquivos",
+		    Tabela = Fonte{15}[Tabela],
+		    #"Tipo Alterado" = Table.TransformColumnTypes(Tabela,{{"id", Int64.Type}, {"product_id", Int64.Type}, {"sku", type text}, {"barcode_ean", type text}, {"sale_price", type number}, {"cost_price", type number}, {"weight_kg", type number}, {"icms_rate", type number}, {"ipi_rate", type number}, {"is_active", type logical}, {"created_at", type datetime}, {"updated_at", type datetime}}, "en-US"),
+		    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Tipo Alterado",{{"created_at", type date}, {"updated_at", type date}})
+		in
+		    #"Tipo Alterado1"
+	lineageTag: 786a5e86-d3d5-4f51-b2a2-73c115cdf313
+	queryGroup: 'Conexões / Auxiliares'
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression purchase_orders =
+		let
+		    Fonte = #"00_Base_Arquivos",
+		    Tabela = Fonte{16}[Tabela],
+		    #"Tipo Alterado" = Table.TransformColumnTypes(Tabela,{{"id", Int64.Type}, {"po_number", type text}, {"supplier_id", Int64.Type}, {"buyer_id", Int64.Type}, {"destination_location_id", Int64.Type}, {"status", type text}, {"currency", type text}, {"subtotal", type number}, {"total", type number}, {"placed_at", type datetime}, {"expected_delivery_at", type date}, {"created_at", type datetime}, {"updated_at", type datetime}}, "en-US"),
+		    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Tipo Alterado",{{"updated_at", type date}, {"created_at", type date}, {"expected_delivery_at", type date}, {"placed_at", type date}})
+		in
+		    #"Tipo Alterado1"
+	lineageTag: a3e4ef52-d06c-46b4-b672-0a25783d7efa
+	queryGroup: 'Conexões / Auxiliares'
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression purchase_order_items =
+		let
+		    Fonte = #"00_Base_Arquivos",
+		    Tabela = Fonte{17}[Tabela],
+		    #"Tipo Alterado" = Table.TransformColumnTypes(Tabela,{{"id", Int64.Type}, {"purchase_order_id", Int64.Type}, {"product_variant_id", Int64.Type}, {"quantity_ordered", Int64.Type}, {"unit_cost", type number}, {"line_total", type number}}, "en-US")
+		in
+		    #"Tipo Alterado"
+	lineageTag: fd8cc713-be13-4bba-837a-6e422685798b
+	queryGroup: 'Conexões / Auxiliares'
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Exception
+
+expression returns =
+		let
+		    Fonte = #"00_Base_Arquivos",
+		    Tabela = Fonte{18}[Tabela],
+		    #"Tipo Alterado" = Table.TransformColumnTypes(Tabela,{{"id", Int64.Type}, {"return_number", type text}, {"order_id", Int64.Type}, {"customer_id", Int64.Type}, {"received_at_location_id", Int64.Type}, {"status", type text}, {"reason", type text}, {"total_refund_amount", type number}, {"created_at", type datetime}, {"updated_at", type datetime}}, "en-US"),
+		    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Tipo Alterado",{{"created_at", type date}, {"updated_at", type date}})
+		in
+		    #"Tipo Alterado1"
+	lineageTag: 78b53a26-474b-4283-ba96-d6a4e8d6a6e0
+	queryGroup: 'Conexões / Auxiliares'
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression variant_attribute_values =
+		let
+		    Fonte = #"00_Base_Arquivos",
+		    Tabela = Fonte{23}[Tabela],
+		    #"Tipo Alterado" = Table.TransformColumnTypes(Tabela,{{"product_variant_id", Int64.Type}, {"attribute_id", Int64.Type}, {"value", type text}})
+		in
+		    #"Tipo Alterado"
+	lineageTag: dee7c872-7f28-49ca-a8a9-3a916e145716
+	queryGroup: 'Conexões / Auxiliares'
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression attributes =
+		let
+		    Fonte = #"00_Base_Arquivos",
+		    Tabela = Fonte{1}[Tabela],
+		    #"Tipo Alterado" = Table.TransformColumnTypes(Tabela,{{"id", Int64.Type}, {"name", type text}, {"data_type", type text}})
+		in
+		    #"Tipo Alterado"
+	lineageTag: 3cafa8bc-dfef-40c9-8ffb-ade91f0f477d
+	queryGroup: 'Conexões / Auxiliares'
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

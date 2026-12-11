@@ -1,0 +1,180 @@
+relationship d8956627-0b51-cbbc-301c-b5c07cc11b40
+	fromColumn: dCaracteristicasProduto.product_variant_id
+	toColumn: dProduto.id_product_variants
+
+relationship 2e20abe7-815d-3999-4ad8-5e53e9331699
+	fromColumn: fVendas.product_variant_id
+	toColumn: dProduto.id_product_variants
+
+relationship df0ddafc-93c4-467c-10db-87ce0ee9deee
+	fromColumn: fCompras.product_variant_id
+	toColumn: dProduto.id_product_variants
+
+relationship 3d708970-587a-b74b-c331-8cd33cade368
+	fromColumn: fMovimentacaoEstoque.product_variant_id
+	toColumn: dProduto.id_product_variants
+
+relationship 1e1e64eb-b83a-3aff-be5b-71fc890740db
+	fromColumn: fPosicaoEstoque.product_variant_id
+	toColumn: dProduto.id_product_variants
+
+relationship 475f4391-9950-e743-63c0-09025b0381a7
+	fromColumn: fCatalogoFornecedor.product_variant_id
+	toColumn: dProduto.id_product_variants
+
+relationship d1d80962-6f3c-4397-c2a0-391b1bded28a
+	fromColumn: fDevolucoes.customer_id
+	toColumn: dCliente.customer_id
+
+relationship bf16d883-cf6c-2473-beaf-f9ae13eb9da5
+	fromColumn: fVendas.customer_id
+	toColumn: dCliente.customer_id
+
+relationship 35523dbb-1c7b-9631-aaa0-592ff89f6620
+	fromColumn: fVendas.location_id
+	toColumn: dLoja.id_locations
+
+relationship 401cab9a-369c-f47c-7dae-38adf137bb13
+	fromColumn: fCompras.destination_location_id
+	toColumn: dLoja.id_locations
+
+relationship 3ee89f43-c1d6-817e-7ad4-d182784a0a8b
+	fromColumn: fMovimentacaoEstoque.location_id
+	toColumn: dLoja.id_locations
+
+relationship 5cf9b004-0bbc-4c5d-7171-f1efe8fc2d19
+	fromColumn: fPosicaoEstoque.location_id
+	toColumn: dLoja.id_locations
+
+relationship e9cd825e-fa69-5500-1cce-7d3e0bded789
+	fromColumn: fCompras.supplier_id
+	toColumn: dFornecedor.id_suppliers
+
+relationship 9c696178-611f-39ca-7c7a-e602bf31479e
+	fromColumn: fCatalogoFornecedor.supplier_id
+	toColumn: dFornecedor.id_suppliers
+
+relationship e500b8df-901a-42af-240d-c7ded3626256
+	fromColumn: fVendas.salesperson_id
+	toColumn: dFuncionario.id_employees
+
+relationship f5411e45-1a5e-5eb4-94c1-c5aaefbd09a3
+	fromColumn: fCompras.buyer_id
+	toColumn: dFuncionario.id_employees
+
+relationship 2d5b1a90-9954-52a1-5ce4-64a79e453910
+	fromColumn: fNotasFiscais.created_at
+	toColumn: dCalendario.Date
+
+relationship 45c9c6b7-55ce-d4b5-643a-c5c8d2fad7af
+	isActive: false
+	fromColumn: fNotasFiscais.updated_at
+	toColumn: dCalendario.Date
+
+relationship 4b73ddef-eda8-c2f1-f103-3087adeaf1a8
+	fromColumn: fMovimentacaoEstoque.created_at
+	toColumn: dCalendario.Date
+
+relationship e7ad0f76-5d3b-c70d-20da-d77de33f5213
+	isActive: false
+	fromColumn: fMovimentacaoEstoque.occurred_at
+	toColumn: dCalendario.Date
+
+relationship 7f7e4de4-fed9-34cc-5dfa-5fd884a4edfa
+	fromColumn: fPagamentos.created_at
+	toColumn: dCalendario.Date
+
+relationship e6af0055-a75c-4fd8-a3ab-92f27a1aa132
+	isActive: false
+	fromColumn: fPagamentos.paid_at
+	toColumn: dCalendario.Date
+
+relationship a40b4b37-8679-b14e-fd9d-5dba785eae27
+	isActive: false
+	fromColumn: fPagamentos.updated_at
+	toColumn: dCalendario.Date
+
+relationship b255fc3a-b4aa-506c-ae3d-61a56fee2351
+	fromColumn: fPosicaoEstoque.updated_at
+	toColumn: dCalendario.Date
+
+relationship 3c1b7bfb-33f6-f9dc-450a-3cdb2be6186b
+	fromColumn: fCompras.created_at
+	toColumn: dCalendario.Date
+
+relationship 9cb8e182-fb44-6aee-6fdb-0a3992ad850f
+	isActive: false
+	fromColumn: fCompras.expected_delivery_at
+	toColumn: dCalendario.Date
+
+relationship 907b6000-3a6b-a6e4-ec95-d0641912ab6b
+	isActive: false
+	fromColumn: fCompras.placed_at
+	toColumn: dCalendario.Date
+
+relationship 106c250e-0631-85cc-6ae9-073e81da4b55
+	isActive: false
+	fromColumn: fCompras.updated_at
+	toColumn: dCalendario.Date
+
+relationship f0aa6b09-5669-75c0-eb10-d332b01c468d
+	fromColumn: fDevolucoes.created_at
+	toColumn: dCalendario.Date
+
+relationship 747fb215-6dc1-dd57-cd35-7269cea0b664
+	isActive: false
+	fromColumn: fDevolucoes.updated_at
+	toColumn: dCalendario.Date
+
+relationship 73f6921d-ac48-f204-851e-cfeb61217892
+	fromColumn: fRecebimentos.created_at
+	toColumn: dCalendario.Date
+
+relationship 1f8eeafd-983f-e9a7-6fa2-6fa4e1625007
+	isActive: false
+	fromColumn: fRecebimentos.received_at
+	toColumn: dCalendario.Date
+
+relationship f2f84f00-6b98-2f4f-30d5-85c06e722048
+	fromColumn: fVendas.created_at
+	toColumn: dCalendario.Date
+
+relationship 124fb8b6-ba83-be3e-69b3-e43be491e5e9
+	isActive: false
+	fromColumn: fVendas.updated_at
+	toColumn: dCalendario.Date
+
+relationship a7e56a8f-9b29-144e-70a1-989bfbb523a1
+	isActive: false
+	fromColumn: fVendas.placed_at
+	toColumn: dCalendario.Date
+
+relationship ab25bf13-11ab-cd65-eb24-df2f94f42822
+	fromColumn: fCatalogoFornecedor.created_at
+	toColumn: dCalendario.Date
+
+relationship fbcffbfc-f8e7-4925-2596-b971e989cb1d
+	isActive: false
+	fromColumn: fCatalogoFornecedor.updated_at
+	toColumn: dCalendario.Date
+
+relationship b177a332-9c3b-f25b-4eac-bda126bb5d86
+	fromColumn: fDevolucoes.received_at_location_id
+	toColumn: dLoja.id_locations
+
+relationship 21cabb23-c35f-45c9-14d0-697a5ee763d5
+	fromColumn: fVendas.order_id
+	toColumn: dPedido.order_id
+
+relationship c5aa5051-4c0f-cc1e-f1ea-2b70429c1abd
+	fromColumn: fPagamentos.order_id
+	toColumn: dPedido.order_id
+
+relationship 4093256b-9120-b985-a7b3-a31fbbd14b3f
+	fromColumn: fNotasFiscais.order_id
+	toColumn: dPedido.order_id
+
+relationship 457d38a6-0d60-b92d-29df-b0eeab05d6c3
+	fromColumn: fDevolucoes.order_id
+	toColumn: dPedido.order_id
+

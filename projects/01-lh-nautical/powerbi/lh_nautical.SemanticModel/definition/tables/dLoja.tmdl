@@ -1,0 +1,150 @@
+table dLoja
+	lineageTag: 8474479d-dec7-49cc-a6ce-28ca34ecdc20
+
+	column id_locations
+		dataType: int64
+		formatString: 0
+		lineageTag: f04bccba-8aeb-41cb-8935-1b6ba8e84304
+		summarizeBy: none
+		sourceColumn: id_locations
+
+		annotation SummarizationSetBy = Automatic
+
+	column name
+		dataType: string
+		lineageTag: d9e7422d-d520-41fc-97ab-8dde491e3d4e
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	column location_type
+		dataType: string
+		lineageTag: 2e198dee-c473-4000-9fc0-05f8d085069b
+		summarizeBy: none
+		sourceColumn: location_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column postal_code
+		dataType: string
+		lineageTag: 149695d6-dd77-47c9-a0f6-a087725edc20
+		summarizeBy: none
+		sourceColumn: postal_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column street
+		dataType: string
+		lineageTag: fd9a4911-0ab6-442b-83c6-95c5399bfd65
+		summarizeBy: none
+		sourceColumn: street
+
+		annotation SummarizationSetBy = Automatic
+
+	column number
+		dataType: int64
+		formatString: 0
+		lineageTag: b5829d30-b194-4bfb-b461-b62e38138cc1
+		summarizeBy: sum
+		sourceColumn: number
+
+		annotation SummarizationSetBy = Automatic
+
+	column complement
+		dataType: string
+		lineageTag: 6117e348-094e-4ddb-8fec-e453cd37978f
+		summarizeBy: none
+		sourceColumn: complement
+
+		annotation SummarizationSetBy = Automatic
+
+	column district
+		dataType: string
+		lineageTag: a54004b1-53d3-441c-83fe-3dddef66a2fa
+		summarizeBy: none
+		sourceColumn: district
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: ec0e665c-feed-49cb-9138-61e9d6d80e97
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		lineageTag: 34912200-935c-4806-91a1-7638b0feb55c
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: 29bb4e61-c60b-4e7c-bef4-75fe4458b5c3
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_active
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ed226472-a298-41b4-80aa-705c45a3cef3
+		summarizeBy: none
+		sourceColumn: is_active
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_at
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: b8a5e38f-8155-4491-b901-c098d7993540
+		summarizeBy: none
+		sourceColumn: created_at
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column updated_at
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 65ce9b35-cfa0-4dfb-8cd4-9cbf6d68b8bf
+		summarizeBy: none
+		sourceColumn: updated_at
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column location_type_traduzido
+		dataType: string
+		lineageTag: 3d489d4d-6db0-4166-a440-a776e7e726ff
+		summarizeBy: none
+		sourceColumn: location_type_traduzido
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dLoja = m
+		mode: import
+		queryGroup: Dimensões
+		source =
+				let
+				    Fonte = #"00_Base_Arquivos",
+				    Tabela = Fonte{9}[Tabela],
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Tabela,{{"id", Int64.Type}, {"name", type text}, {"location_type", type text}, {"postal_code", type text}, {"street", type text}, {"number", Int64.Type}, {"complement", type text}, {"district", type text}, {"city", type text}, {"state", type text}, {"country", type text}, {"is_active", type logical}, {"created_at", type datetime}, {"updated_at", type datetime}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado",{{"id", "id_locations"}}),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Colunas Renomeadas",{{"created_at", type date}, {"updated_at", type date}}),
+				    #"Coluna Condicional Adicionada" = Table.AddColumn(#"Tipo Alterado1", "location_type_traduzido", each if [location_type] = "warehouse" then "Armazéns" else if [location_type] = "store" then "Lojas Físicas" else null)
+				in
+				    #"Coluna Condicional Adicionada"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

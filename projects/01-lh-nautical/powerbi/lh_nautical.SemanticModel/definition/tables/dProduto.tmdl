@@ -1,0 +1,224 @@
+table dProduto
+	lineageTag: 6b92c82e-ba37-4832-98d9-3fc4fdf0afe4
+
+	column id_product_variants
+		dataType: int64
+		formatString: 0
+		lineageTag: 6d00e019-1931-408d-b20c-29461c45a992
+		summarizeBy: none
+		sourceColumn: id_product_variants
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 0cfd0191-025a-42fc-b6f9-9f0906126a7a
+		summarizeBy: sum
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column sku
+		dataType: string
+		lineageTag: db988382-8156-4ef2-9cca-ef6f62f43784
+		summarizeBy: none
+		sourceColumn: sku
+
+		annotation SummarizationSetBy = Automatic
+
+	column barcode_ean
+		dataType: string
+		lineageTag: 52ff632e-f3dc-4605-92b4-68ae1c712693
+		summarizeBy: none
+		sourceColumn: barcode_ean
+
+		annotation SummarizationSetBy = Automatic
+
+	column sale_price
+		dataType: double
+		lineageTag: a934472f-5153-44f8-8e7e-ee94cbd26372
+		summarizeBy: sum
+		sourceColumn: sale_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cost_price
+		dataType: double
+		lineageTag: 26946d75-ec79-47a6-9747-6b43def35fb2
+		summarizeBy: sum
+		sourceColumn: cost_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column weight_kg
+		dataType: double
+		lineageTag: 56d0e3ad-eccc-4b47-b873-78a74fd4163e
+		summarizeBy: sum
+		sourceColumn: weight_kg
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column icms_rate
+		dataType: double
+		lineageTag: a445c691-985a-4ea3-86da-41213ae26314
+		summarizeBy: sum
+		sourceColumn: icms_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ipi_rate
+		dataType: double
+		lineageTag: 33b93208-5ead-4ccd-bec8-241062d01e44
+		summarizeBy: sum
+		sourceColumn: ipi_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_active
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: bdf406ea-d953-4ded-a40a-31a2ce469b0b
+		summarizeBy: none
+		sourceColumn: is_active
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_at
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: a670f7cd-8199-4751-99aa-94d960a42828
+		summarizeBy: none
+		sourceColumn: created_at
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column updated_at
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 0df94970-c566-458f-b812-043c3c1ced1b
+		summarizeBy: none
+		sourceColumn: updated_at
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column name_products
+		dataType: string
+		lineageTag: 0aa9e752-41b4-4080-adce-415a668902f0
+		summarizeBy: none
+		sourceColumn: name_products
+
+		annotation SummarizationSetBy = Automatic
+
+	column brand_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 1f8902e1-114b-43ea-b7cb-81472ad1debe
+		summarizeBy: sum
+		sourceColumn: brand_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 397541fc-3a14-40ba-9d4d-89ad5b62955d
+		summarizeBy: sum
+		sourceColumn: category_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column ncm_code
+		dataType: int64
+		formatString: 0
+		lineageTag: 03fd83d3-02df-4c18-b4b6-292dc2fcabc9
+		summarizeBy: sum
+		sourceColumn: ncm_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_of_measure
+		dataType: string
+		lineageTag: 7473fa9d-ecc1-40f4-b986-99ac0cb38710
+		summarizeBy: none
+		sourceColumn: unit_of_measure
+
+		annotation SummarizationSetBy = Automatic
+
+	column name_brands
+		dataType: string
+		lineageTag: c0ad0e3d-de69-45bd-b805-3fcebcd37e13
+		summarizeBy: none
+		sourceColumn: name_brands
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: 62cead3a-8871-4a00-8b64-27ec62dba220
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column name_categories
+		dataType: string
+		lineageTag: 5445713e-d5ea-4b48-8d46-a789eabd4406
+		summarizeBy: none
+		sourceColumn: name_categories
+
+		annotation SummarizationSetBy = Automatic
+
+	column slug
+		dataType: string
+		lineageTag: c6792750-e5e2-4dcf-9ced-7936d2fde52d
+		summarizeBy: none
+		sourceColumn: slug
+
+		annotation SummarizationSetBy = Automatic
+
+	column parent_category_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 8dbe43e8-f320-41b5-b06c-b3f359f054e1
+		summarizeBy: sum
+		sourceColumn: parent_category_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dProduto = m
+		mode: import
+		queryGroup: Dimensões
+		source =
+				let
+				    #"products Mescladas" = Table.NestedJoin(product_variants, {"product_id"}, products, {"id"}, "products", JoinKind.LeftOuter),
+				    #"products Expandido" = Table.ExpandTableColumn(#"products Mescladas", "products", {"name", "description", "brand_id", "category_id", "ncm_code", "unit_of_measure"}, {"name", "description", "brand_id", "category_id", "ncm_code", "unit_of_measure"}),
+				    #"brands Mescladas" = Table.NestedJoin(#"products Expandido", {"brand_id"}, brands, {"id"}, "brands", JoinKind.LeftOuter),
+				    #"brands Expandido" = Table.ExpandTableColumn(#"brands Mescladas", "brands", {"name", "country"}, {"name.1", "country"}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"brands Expandido",{{"name", "name_products"}, {"name.1", "name_brands"}}),
+				    #"categories Mescladas" = Table.NestedJoin(#"Colunas Renomeadas", {"category_id"}, categories, {"id"}, "categories", JoinKind.LeftOuter),
+				    #"categories Expandido" = Table.ExpandTableColumn(#"categories Mescladas", "categories", {"name", "slug", "parent_category_id"}, {"name", "slug", "parent_category_id"}),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"categories Expandido",{{"name", "name_categories"}, {"id", "id_product_variants"}}),
+				    #"Colocar Cada Palavra Em Maiúscula" = Table.TransformColumns(#"Colunas Renomeadas1",{{"name_categories", Text.Proper, type text}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Colocar Cada Palavra Em Maiúscula",{"description"})
+				in
+				    #"Colunas Removidas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

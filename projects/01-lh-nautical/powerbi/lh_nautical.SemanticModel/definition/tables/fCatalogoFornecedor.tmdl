@@ -1,0 +1,95 @@
+table fCatalogoFornecedor
+	lineageTag: 08bd98e1-612c-48a4-9a72-e7da973cfa0f
+
+	column product_variant_id
+		dataType: int64
+		formatString: 0
+		lineageTag: a8138196-5a8a-4989-a446-9c75717ea1c4
+		summarizeBy: none
+		sourceColumn: product_variant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column supplier_id
+		dataType: int64
+		formatString: 0
+		lineageTag: ee6f5918-53b4-47a2-b578-273bdf424c53
+		summarizeBy: none
+		sourceColumn: supplier_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column supplier_sku
+		dataType: string
+		lineageTag: 1e35d87f-4381-4906-9733-ae0aebc45e67
+		summarizeBy: none
+		sourceColumn: supplier_sku
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_quoted_cost
+		dataType: double
+		lineageTag: 0776f790-8268-4151-a2c4-184afbf86c86
+		summarizeBy: sum
+		sourceColumn: last_quoted_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column lead_time_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 9f949bfc-9cd1-4887-a3f5-29d2033380d4
+		summarizeBy: sum
+		sourceColumn: lead_time_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_preferred
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: db8f8d54-924e-4b17-820b-b7d1ad34df8e
+		summarizeBy: none
+		sourceColumn: is_preferred
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_at
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 5c2db472-1b13-4704-b3e2-af499c4b46eb
+		summarizeBy: none
+		sourceColumn: created_at
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column updated_at
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: a146e2aa-b61d-4ec9-807f-f026842508cb
+		summarizeBy: none
+		sourceColumn: updated_at
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition fCatalogoFornecedor = m
+		mode: import
+		queryGroup: Factos
+		source =
+				let
+				    Fonte = #"00_Base_Arquivos",
+				    Tabela = Fonte{14}[Tabela],
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Tabela,{{"product_variant_id", Int64.Type}, {"supplier_id", Int64.Type}, {"supplier_sku", type text}, {"last_quoted_cost", type number}, {"lead_time_days", Int64.Type}, {"is_preferred", type logical}, {"created_at", type datetime}, {"updated_at", type datetime}}, "en-US"),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Tipo Alterado",{{"created_at", type date}, {"updated_at", type date}})
+				in
+				    #"Tipo Alterado1"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

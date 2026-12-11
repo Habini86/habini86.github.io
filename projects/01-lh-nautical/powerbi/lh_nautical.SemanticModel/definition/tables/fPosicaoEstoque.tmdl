@@ -1,0 +1,66 @@
+table fPosicaoEstoque
+	lineageTag: e444396c-35ab-4c70-a608-4460f0966473
+
+	column product_variant_id
+		dataType: int64
+		formatString: 0
+		lineageTag: a3149fa7-d5e0-48bd-8e88-be29202587fa
+		summarizeBy: none
+		sourceColumn: product_variant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column location_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 346032e3-806d-4480-bc73-fccf40c636b6
+		summarizeBy: none
+		sourceColumn: location_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity_on_hand
+		dataType: double
+		lineageTag: 28c1b514-4455-4436-8892-dd6b789942b6
+		summarizeBy: sum
+		sourceColumn: quantity_on_hand
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column reorder_point
+		dataType: string
+		lineageTag: 50bf8467-66d6-4b91-9968-ffdd59615bb8
+		summarizeBy: none
+		sourceColumn: reorder_point
+
+		annotation SummarizationSetBy = Automatic
+
+	column updated_at
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: dc0de30d-4ab9-4767-9ecb-a7b7b1d5b85f
+		summarizeBy: none
+		sourceColumn: updated_at
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition fPosicaoEstoque = m
+		mode: import
+		queryGroup: Factos
+		source =
+				let
+				    Fonte = #"00_Base_Arquivos",
+				    Tabela = Fonte{20}[Tabela],
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Tabela,{{"product_variant_id", Int64.Type}, {"location_id", Int64.Type}, {"quantity_on_hand", type number}, {"reorder_point", type text}, {"updated_at", type datetime}}, "en-US"),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Tipo Alterado",{{"updated_at", type date}})
+				in
+				    #"Tipo Alterado1"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

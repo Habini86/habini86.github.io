@@ -1,0 +1,590 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 886.1207048196718,
+        "y": 764.7689558992148
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1693.0598156595017,
+            "y": 2436.5213645807389
+          },
+          "nodeIndex": "fCatalogoFornecedor",
+          "nodeLineageTag": "08bd98e1-612c-48a4-9a72-e7da973cfa0f",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 15
+        },
+        {
+          "location": {
+            "x": 2376.3958151578117,
+            "y": 1552.4886056454213
+          },
+          "nodeIndex": "dFuncionario",
+          "nodeLineageTag": "d3f0bdc8-5307-4e0a-9a02-b9bf86626a1f",
+          "size": {
+            "height": 247.85666209778083,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 1149.5351959666448,
+            "y": 2291.0166346528063
+          },
+          "nodeIndex": "fNotasFiscais",
+          "nodeLineageTag": "296553a8-7481-4739-a854-8489df8929a7",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 1840.5741603263791,
+            "y": 1551.2202079267472
+          },
+          "nodeIndex": "dLoja",
+          "nodeLineageTag": "8474479d-dec7-49cc-a6ce-28ca34ecdc20",
+          "size": {
+            "height": 230.96644333601353,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 886.30179200859845,
+            "y": 2295.7421399028594
+          },
+          "nodeIndex": "fPagamentos",
+          "nodeLineageTag": "e4f55bf2-2172-4349-8aa0-81d0fcc9347e",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 12
+        },
+        {
+          "location": {
+            "x": 1685.6058103650955,
+            "y": 1853.4885957575566
+          },
+          "nodeIndex": "fPosicaoEstoque",
+          "nodeLineageTag": "e444396c-35ab-4c70-a608-4460f0966473",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 2001.3186521209404,
+            "y": 1851.2480663699012
+          },
+          "nodeIndex": "fMovimentacaoEstoque",
+          "nodeLineageTag": "a3c0ced3-4fd5-4875-8601-e1c46574b681",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 2110.1519137163268,
+            "y": 1551.7879348722975
+          },
+          "nodeIndex": "dFornecedor",
+          "nodeLineageTag": "8da6cd7b-81e5-47d4-993b-44ff0487aa53",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 1512.3918032042275,
+            "y": 1541.0915482826788
+          },
+          "nodeIndex": "dCaracteristicasProduto",
+          "nodeLineageTag": "591f3b34-4e1d-4e42-88dc-201e6dcd0860",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 1220.1894189491632,
+            "y": 1540.3512668547205
+          },
+          "nodeIndex": "dCliente",
+          "nodeLineageTag": "c15b586c-74d0-4ebf-b3b5-c79ab3aa251d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 1508.7016077433595,
+            "y": 1319.6519584166349
+          },
+          "nodeIndex": "dProduto",
+          "nodeLineageTag": "6b92c82e-ba37-4832-98d9-3fc4fdf0afe4",
+          "size": {
+            "height": 200.45362764121796,
+            "width": 234
+          },
+          "zIndex": 14
+        },
+        {
+          "location": {
+            "x": 1695.053177709307,
+            "y": 2099.5151250242648
+          },
+          "nodeIndex": "fCompras",
+          "nodeLineageTag": "f85c1662-3148-49ae-8448-3a025e6b5617",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 1171.3435743631226,
+            "y": 1955.7372131039149
+          },
+          "nodeIndex": "fDevolucoes",
+          "nodeLineageTag": "fa359247-8066-4684-9041-6ac6ab4cc1af",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 13
+        },
+        {
+          "location": {
+            "x": 2001.4611474855769,
+            "y": 2173.462383925109
+          },
+          "nodeIndex": "fRecebimentos",
+          "nodeLineageTag": "975b68a8-21d2-4358-8fd1-d11076367237",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 886.30179200859845,
+            "y": 1955.1629079808552
+          },
+          "nodeIndex": "fVendas",
+          "nodeLineageTag": "ad791e3a-0ca6-4797-a516-e13874795149",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 11
+        },
+        {
+          "location": {
+            "x": 886.30179200859845,
+            "y": 1543.2716125972831
+          },
+          "nodeIndex": "dCalendario",
+          "nodeLineageTag": "826bb04b-6ada-44c9-855d-4eaeee353199",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 16
+        },
+        {
+          "location": {
+            "x": 1324.9112981973331,
+            "y": 764.97254887055385
+          },
+          "nodeIndex": "_Medidas",
+          "nodeLineageTag": "99e23f6c-dc97-41b3-b1a1-19a68cc6f187",
+          "size": {
+            "height": 476.82124119594027,
+            "width": 687.48902963445153
+          },
+          "zIndex": 17
+        },
+        {
+          "location": {},
+          "nodeIndex": "dPedido",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas as tabelas",
+      "zoomValue": 63.287087723234414,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    },
+    {
+      "ordinal": 1,
+      "scrollPosition": {
+        "x": 911.9221851877511,
+        "y": 346.71601247715444
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 608.997931503498,
+            "y": 276.28341006402826
+          },
+          "nodeIndex": "dCalendario",
+          "nodeLineageTag": "826bb04b-6ada-44c9-855d-4eaeee353199",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 8,
+          "expandedHeight": 224
+        },
+        {
+          "location": {
+            "x": 1120.6659155757827,
+            "y": 280.00641389810278
+          },
+          "nodeIndex": "dCaracteristicasProduto",
+          "nodeLineageTag": "591f3b34-4e1d-4e42-88dc-201e6dcd0860",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 5,
+          "expandedHeight": 200
+        },
+        {
+          "location": {
+            "x": 857.45414282240961,
+            "y": 274.7494983442279
+          },
+          "nodeIndex": "dCliente",
+          "nodeLineageTag": "c15b586c-74d0-4ebf-b3b5-c79ab3aa251d",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 3,
+          "expandedHeight": 300
+        },
+        {
+          "location": {
+            "x": 1900.7008962972407,
+            "y": 274.32732142109148
+          },
+          "nodeIndex": "dFuncionario",
+          "nodeLineageTag": "d3f0bdc8-5307-4e0a-9a02-b9bf86626a1f",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 6,
+          "expandedHeight": 300
+        },
+        {
+          "location": {
+            "x": 1649.9521248641947,
+            "y": 274.51305303458361
+          },
+          "nodeIndex": "dLoja",
+          "nodeLineageTag": "8474479d-dec7-49cc-a6ce-28ca34ecdc20",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 4,
+          "expandedHeight": 300
+        },
+        {
+          "location": {
+            "x": 1129.3097271751617,
+            "y": 63.903438715817671
+          },
+          "nodeIndex": "dProduto",
+          "nodeLineageTag": "6b92c82e-ba37-4832-98d9-3fc4fdf0afe4",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 7,
+          "expandedHeight": 300
+        },
+        {
+          "location": {
+            "x": 1268.5560567001469,
+            "y": 533.66328985317477
+          },
+          "nodeIndex": "fDevolucoes",
+          "nodeLineageTag": "fa359247-8066-4684-9041-6ac6ab4cc1af",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 10,
+          "expandedHeight": 300
+        },
+        {
+          "location": {
+            "x": 1265.2633811808594,
+            "y": 879.75469901245026
+          },
+          "nodeIndex": "fNotasFiscais",
+          "nodeLineageTag": "296553a8-7481-4739-a854-8489df8929a7",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 1,
+          "expandedHeight": 300
+        },
+        {
+          "location": {
+            "x": 891.01519090739362,
+            "y": 935.18035892872638
+          },
+          "nodeIndex": "fPagamentos",
+          "nodeLineageTag": "e4f55bf2-2172-4349-8aa0-81d0fcc9347e",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 2,
+          "expandedHeight": 296
+        },
+        {
+          "location": {
+            "x": 894.81597911096765,
+            "y": 542.50420707496846
+          },
+          "nodeIndex": "fVendas",
+          "nodeLineageTag": "ad791e3a-0ca6-4797-a516-e13874795149",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 9,
+          "expandedHeight": 300
+        },
+        {
+          "location": {
+            "x": 1389.2934047323795,
+            "y": 277.81529325180247
+          },
+          "nodeIndex": "dPedido",
+          "nodeLineageTag": "588a0210-5647-4cc0-abc2-3ba7308d3ab3",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0,
+          "expandedHeight": 200
+        }
+      ],
+      "name": "01. Comercial & Financeiro",
+      "zoomValue": 94.832651495908,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    },
+    {
+      "ordinal": 2,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 420.7326234377569,
+            "y": 242.71764108673523
+          },
+          "nodeIndex": "dCalendario",
+          "nodeLineageTag": "826bb04b-6ada-44c9-855d-4eaeee353199",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 6,
+          "expandedHeight": 224
+        },
+        {
+          "location": {
+            "x": 1371.5775047140235,
+            "y": 225.27404390889237
+          },
+          "nodeIndex": "dCaracteristicasProduto",
+          "nodeLineageTag": "591f3b34-4e1d-4e42-88dc-201e6dcd0860",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 10,
+          "expandedHeight": 200
+        },
+        {
+          "location": {
+            "x": 764.6008772339386,
+            "y": 234.57809891470092
+          },
+          "nodeIndex": "dFornecedor",
+          "nodeLineageTag": "8da6cd7b-81e5-47d4-993b-44ff0487aa53",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 5,
+          "expandedHeight": 300
+        },
+        {
+          "location": {
+            "x": 1063.9462020185097,
+            "y": 238.80247657554114
+          },
+          "nodeIndex": "dFuncionario",
+          "nodeLineageTag": "d3f0bdc8-5307-4e0a-9a02-b9bf86626a1f",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 11,
+          "expandedHeight": 300
+        },
+        {
+          "location": {
+            "x": 1648.6586698602716,
+            "y": 232.48365160296254
+          },
+          "nodeIndex": "dLoja",
+          "nodeLineageTag": "8474479d-dec7-49cc-a6ce-28ca34ecdc20",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 7,
+          "expandedHeight": 300
+        },
+        {
+          "location": {
+            "x": 1384.7756720567318,
+            "y": 10.472236558692005
+          },
+          "nodeIndex": "dProduto",
+          "nodeLineageTag": "6b92c82e-ba37-4832-98d9-3fc4fdf0afe4",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 8,
+          "expandedHeight": 300
+        },
+        {
+          "location": {
+            "x": 1163.1823281357472,
+            "y": 571.95732470161988
+          },
+          "nodeIndex": "fCatalogoFornecedor",
+          "nodeLineageTag": "08bd98e1-612c-48a4-9a72-e7da973cfa0f",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 9,
+          "expandedHeight": 272
+        },
+        {
+          "location": {
+            "x": 833.41033498833406,
+            "y": 608.41073437985972
+          },
+          "nodeIndex": "fCompras",
+          "nodeLineageTag": "f85c1662-3148-49ae-8448-3a025e6b5617",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 1,
+          "expandedHeight": 300
+        },
+        {
+          "location": {
+            "x": 1172.7942950408928,
+            "y": 778.57738010474952
+          },
+          "nodeIndex": "fMovimentacaoEstoque",
+          "nodeLineageTag": "a3c0ced3-4fd5-4875-8601-e1c46574b681",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 2,
+          "expandedHeight": 300
+        },
+        {
+          "location": {
+            "x": 1176.727577509004,
+            "y": 1020.7212343419646
+          },
+          "nodeIndex": "fPosicaoEstoque",
+          "nodeLineageTag": "e444396c-35ab-4c70-a608-4460f0966473",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 3,
+          "expandedHeight": 200
+        },
+        {
+          "location": {
+            "x": 833.4427428116087,
+            "y": 914.31858330986347
+          },
+          "nodeIndex": "fRecebimentos",
+          "nodeLineageTag": "975b68a8-21d2-4358-8fd1-d11076367237",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 4,
+          "expandedHeight": 296
+        }
+      ],
+      "name": "02. Estoque & Compras",
+      "zoomValue": 60.016823342484074,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "01. Comercial & Financeiro",
+  "defaultDiagram": "Todas as tabelas"
+}

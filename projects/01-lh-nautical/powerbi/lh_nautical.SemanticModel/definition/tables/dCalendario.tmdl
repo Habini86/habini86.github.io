@@ -1,0 +1,105 @@
+table dCalendario
+	lineageTag: 826bb04b-6ada-44c9-855d-4eaeee353199
+
+	column Date
+		formatString: Short Date
+		lineageTag: 84dd838a-0bbe-43ee-9c2b-b34d264f32d1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano
+		formatString: 0
+		lineageTag: 54f6ff0d-6fa7-446b-8abd-28c0a4a3a1e2
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Ano]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		lineageTag: 24c57eed-1a46-4a38-9290-c58de15c8f81
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Trimestre]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MesNum
+		formatString: 0
+		lineageTag: 290e959c-0ad2-48f2-972a-2a4d43515159
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [MesNum]
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomeMes
+		lineageTag: cfaffd2d-b747-4e46-94e0-9dacbe1c3f7b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [NomeMes]
+		sortByColumn: MesNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column AnoMes
+		lineageTag: 07073d24-2382-4e82-811c-2b1358a7c58a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [AnoMes]
+
+		annotation SummarizationSetBy = Automatic
+
+	column DiaDaSemanaNum
+		formatString: 0
+		lineageTag: 59890450-4c27-4163-b336-e0b48bd71975
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [DiaDaSemanaNum]
+
+		annotation SummarizationSetBy = Automatic
+
+	column DiaDaSemana
+		lineageTag: a86e81b9-3690-455a-89c7-002935607f34
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [DiaDaSemana]
+		sortByColumn: DiaDaSemanaNum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dCalendario = calculated
+		mode: import
+		source =
+				
+				VAR MinDataVendas = MIN(fVendas[placed_at])
+				VAR MinDataCompras = MIN(fCompras[placed_at])
+				VAR MinDataGeral = MIN(MinDataVendas, MinDataCompras)
+				
+				VAR MaxDataVendas = MAX(fVendas[placed_at])
+				VAR MaxDataPagamentos = MAX(fPagamentos[paid_at])
+				VAR MaxDataGeral = MAX(MaxDataVendas, MaxDataPagamentos)
+				
+				VAR MenorAno = YEAR(MinDataGeral)
+				VAR MaiorAno = YEAR(MaxDataGeral)
+				
+				RETURN
+				ADDCOLUMNS(
+				    CALENDAR(
+				        DATE(MenorAno, 1, 1),
+				        DATE(MaiorAno, 12, 31)
+				    ),
+				    "Ano", YEAR([Date]),
+				    "MesNum", MONTH([Date]),
+				    "NomeMes", FORMAT([Date], "mmm", "pt-BR"),
+				    "AnoMes", FORMAT([Date], "yyyy-mm"),
+				    "Trimestre", "T" & FORMAT([Date], "q"),
+				    "DiaDaSemanaNum", WEEKDAY([Date], 2), // 1 = Segunda, 7 = Domingo
+				    "DiaDaSemana", FORMAT([Date], "ddd", "pt-BR")
+				)
+
+	annotation PBI_Id = 8e0eb82f28d6487ab3f4a63ef76194de
+

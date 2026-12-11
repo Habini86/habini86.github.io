@@ -1,0 +1,59 @@
+table dCaracteristicasProduto
+	lineageTag: 591f3b34-4e1d-4e42-88dc-201e6dcd0860
+
+	column product_variant_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 14283f2a-5703-4458-9b39-e1d895589840
+		summarizeBy: none
+		sourceColumn: product_variant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column attribute_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 243c4526-aa9a-4ce4-be48-a39987d9567c
+		summarizeBy: sum
+		sourceColumn: attribute_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column value
+		dataType: string
+		lineageTag: 26c8da7e-b4be-43ed-9af6-898fb0661f64
+		summarizeBy: none
+		sourceColumn: value
+
+		annotation SummarizationSetBy = Automatic
+
+	column name
+		dataType: string
+		lineageTag: c83c3bec-a218-423e-b43a-c074d7207616
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_type
+		dataType: string
+		lineageTag: 5fb4d233-60db-4157-9179-0db642ddf397
+		summarizeBy: none
+		sourceColumn: data_type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dCaracteristicasProduto = m
+		mode: import
+		queryGroup: Dimensões
+		source =
+				let
+				    #"attributes Mesclados" = Table.NestedJoin(variant_attribute_values, {"attribute_id"}, attributes, {"id"}, "attributes", JoinKind.LeftOuter),
+				    #"attributes Expandido" = Table.ExpandTableColumn(#"attributes Mesclados", "attributes", {"name", "data_type"}, {"name", "data_type"})
+				in
+				    #"attributes Expandido"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

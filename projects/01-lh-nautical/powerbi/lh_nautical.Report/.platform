@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "lh_nautical"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "5158ca73-0180-493c-9f09-fbbc15aff0bd"
+  }
+}

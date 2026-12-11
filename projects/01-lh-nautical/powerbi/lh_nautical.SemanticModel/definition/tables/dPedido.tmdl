@@ -1,0 +1,61 @@
+table dPedido
+	lineageTag: 588a0210-5647-4cc0-abc2-3ba7308d3ab3
+
+	column order_id
+		formatString: 0
+		lineageTag: 29cb99b0-5036-4f04-b8c4-fc74fb228f3a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [order_id]
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_number
+		lineageTag: f7cc659f-5fda-4181-98e2-ae0799890d8f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [order_number]
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel
+		lineageTag: 682e4e97-ccab-47bb-ab34-0d4c0f111ebb
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [channel]
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel_traduzido
+		lineageTag: 7a49f9b3-b99e-4aad-b627-2a1e5ef38b91
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [channel_traduzido]
+
+		annotation SummarizationSetBy = Automatic
+
+	column status_pedido
+		lineageTag: 5a80e89d-d398-40ca-96b6-0bb69f406a55
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [status_pedido]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dPedido = calculated
+		mode: import
+		source =
+				
+				DISTINCT(
+				    SELECTCOLUMNS(
+				        fVendas,
+				        "order_id", fVendas[order_id],
+				        "order_number", fVendas[order_number],
+				        "channel", fVendas[channel],
+				        "channel_traduzido", fVendas[channel_traduzido],
+				        "status_pedido", fVendas[status]
+				    )
+				)
+
+	annotation PBI_Id = 1e8143e953fc47eb9d3be30b27d6801a
+

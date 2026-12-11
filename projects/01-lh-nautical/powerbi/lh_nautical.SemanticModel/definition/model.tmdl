@@ -1,0 +1,48 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup 'Conexões / Auxiliares'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup Dimensões
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup Factos
+
+	annotation PBI_QueryGroupOrder = 2
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["CaminhoPasta","00_Base_Arquivos","fCatalogoFornecedor","dFuncionario","addresses","brands","categories","customers","return_items","fNotasFiscais","goods_receipts","goods_receipt_items","dLoja","orders","order_items","fPagamentos","products","product_variants","purchase_orders","purchase_order_items","returns","variant_attribute_values","attributes","fPosicaoEstoque","fMovimentacaoEstoque","dFornecedor","dProduto","fVendas","dCliente","fCompras","fDevolucoes","fRecebimentos","dCaracteristicasProduto","_Medidas"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table dFuncionario
+ref table fNotasFiscais
+ref table dLoja
+ref table fPagamentos
+ref table fCatalogoFornecedor
+ref table fPosicaoEstoque
+ref table fMovimentacaoEstoque
+ref table dFornecedor
+ref table dProduto
+ref table fVendas
+ref table dCliente
+ref table fCompras
+ref table fDevolucoes
+ref table fRecebimentos
+ref table dCaracteristicasProduto
+ref table dCalendario
+ref table _Medidas
+ref table dPedido
+
+ref cultureInfo pt-BR
+
