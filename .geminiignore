@@ -1,0 +1,21 @@
+# Otimização de contexto do agente — ignorar binários, imagens e dados brutos pesados
+assets/img/**
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.svg
+
+projects/**/data/**/*.xlsx
+projects/**/data/**/*.xls
+projects/**/data/**/*.csv
+
+*.pbix
+*.pbit
+*.abf
+
+# Mantidos visíveis para leitura/auditoria técnica:
+# - projects/**/powerbi/**/*.tmdl
+# - *.pbip, *.json
+# - projects/**/scripts/**

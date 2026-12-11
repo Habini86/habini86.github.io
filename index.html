@@ -4,43 +4,298 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portfólio BI | Habini86</title>
-
-  <!-- 1. Tailwind CSS (Play CDN completo + config) -->
-  <script src="https://tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {}
-      }
-    }
-  </script>
-
-  <!-- 2. Alpine.js (Gerenciamento de estado / idioma) -->
-  <script defer src="https://jsdelivr.net"></script>
-
-  <!-- 3. Lucide Icons (Pacote de ícones) -->
-  <script src="https://unpkg.com"></script>
-
-  <!-- 4. CSS Customizado (ou link externo: <link rel="stylesheet" href="./style.css" />) -->
-  <style>
-    [x-cloak] { display: none !important; }
-  </style>
+  <meta
+    name="description"
+    content="Portfólio de Business Intelligence e Analytics Engineering de Habini86: dashboards Power BI interativos, projetos .pbip auditáveis, modelagem Star Schema, DAX e bases versionadas."
+  />
+  <link rel="stylesheet" href="./assets/css/style.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="./assets/js/tailwind.config.js"></script>
+  <script defer src="https://unpkg.com/lucide@1.89.0/dist/umd/lucide.min.js"></script>
+  <script defer src="./assets/js/projects-data.js"></script>
+  <script defer src="./assets/js/app.js"></script>
+  <script defer src="https://unpkg.com/alpinejs@3.17.6/dist/cdn.min.js"></script>
 </head>
-<body x-data="appConfig()" x-cloak>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased" x-data="portfolioApp" x-cloak>
+  <!-- Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 text-slate-100 hover:text-sky-400 transition-colors">
+        <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900 border border-slate-800 text-sky-400">
+          <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+        </span>
+        <span class="font-semibold tracking-tight text-sm sm:text-base">
+          <span x-text="t.brandTitle">Habini86</span>
+          <span class="text-slate-500 mx-1">|</span>
+          <span class="text-sky-400" x-text="t.brandSubtitle">BI Portfolio</span>
+        </span>
+      </a>
 
-  <!-- Estrutura HTML aqui -->
+      <nav class="flex items-center gap-2 sm:gap-3" aria-label="Links principais">
+        <a
+          :href="profile.githubUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-300 bg-slate-900 border border-slate-800 hover:border-slate-700 hover:text-white transition-colors"
+        >
+          <i data-lucide="github" class="w-4 h-4 text-slate-400"></i>
+          <span x-text="t.navGithub">GitHub</span>
+        </a>
 
-  <!-- 5. JS Principal (ou script externo: <script src="./main.js"></script>) -->
-  <script>
-    function appConfig() {
-      return {
-        lang: 'pt',
-        init() {
-          lucide.createIcons();
-        }
-      };
-    }
-  </script>
+        <a
+          x-show="profile.linkedinUrl"
+          :href="profile.linkedinUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-300 bg-slate-900 border border-slate-800 hover:border-slate-700 hover:text-white transition-colors"
+        >
+          <i data-lucide="linkedin" class="w-4 h-4 text-sky-400"></i>
+          <span x-text="t.navLinkedin">LinkedIn</span>
+        </a>
+
+        <button
+          type="button"
+          @click="toggleLang()"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-amber-300 bg-amber-500/10 border border-amber-500/30 hover:bg-amber-500/20 transition-colors"
+          aria-label="Alternar idioma"
+        >
+          <i data-lucide="languages" class="w-4 h-4"></i>
+          <span x-text="t.langToggleLabel">EN</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main id="top" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8">
+    <!-- Hero curto focado em valor de negócio -->
+    <section class="space-y-3 border-b border-slate-800/70 pb-8">
+      <p class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-sky-400">
+        <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+        <span x-text="t.heroEyebrow">Analytics Engineering &amp; Business Intelligence</span>
+      </p>
+      <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-slate-50 max-w-3xl" x-text="t.heroTitle">
+        Dashboards auditáveis do dado bruto à decisão executiva.
+      </h1>
+      <p class="text-sm sm:text-base text-slate-400 max-w-3xl leading-relaxed" x-text="t.heroSubtitle">
+        Cada case combina visualização interativa no Power BI com modelagem Star Schema, medidas DAX em TMDL e bases versionadas em código aberto.
+      </p>
+    </section>
+
+    <!-- Barra seletora de projetos -->
+    <section class="space-y-3" aria-label="Seleção de projetos">
+      <div class="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-slate-400">
+        <i data-lucide="folder-kanban" class="w-4 h-4 text-amber-400"></i>
+        <span x-text="t.selectorLabel">Selecionar Case</span>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <template x-for="(project, index) in projects" :key="project.id">
+          <button
+            type="button"
+            @click="selectProject(index)"
+            :class="index === activeProjectIndex
+              ? 'bg-sky-500/15 text-sky-300 border-sky-400/50'
+              : 'bg-slate-900 text-slate-300 border-slate-800 hover:border-slate-700 hover:text-white'"
+            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border text-xs sm:text-sm font-medium transition-colors text-left"
+          >
+            <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i>
+            <span x-text="projectTabLabel(project)"></span>
+          </button>
+        </template>
+      </div>
+    </section>
+
+    <!-- Case ativo -->
+    <template x-if="currentProject">
+      <section class="space-y-6">
+        <!-- Cabeçalho do projeto ativo + Badges + Links de Auditoria -->
+        <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-5 sm:p-6 space-y-5">
+          <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+            <div class="space-y-2">
+              <span
+                class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium bg-amber-500/10 text-amber-300 border border-amber-500/25"
+                x-text="currentCategory"
+              ></span>
+              <h2 class="text-xl sm:text-2xl font-bold text-slate-50 tracking-tight" x-text="currentTitle"></h2>
+            </div>
+
+            <!-- Badges técnicas -->
+            <div class="flex flex-wrap gap-1.5 lg:max-w-md lg:justify-end">
+              <template x-for="tool in currentProject.tools" :key="tool">
+                <span
+                  class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-950 text-slate-300 border border-slate-800"
+                  x-text="tool"
+                ></span>
+              </template>
+            </div>
+          </div>
+
+          <!-- Barra de links de auditoria -->
+          <div class="flex flex-wrap items-center gap-2.5 pt-2 border-t border-slate-800/80">
+            <a
+              :href="currentProject.pbipFolderUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-sky-500/10 text-sky-300 border border-sky-500/30 hover:bg-sky-500/20 transition-colors"
+            >
+              <i data-lucide="folder-git-2" class="w-4 h-4"></i>
+              <span x-text="t.auditPbipBtn">Auditar Projeto .pbip</span>
+            </a>
+
+            <a
+              :href="currentProject.dataFolderUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-slate-950 text-slate-200 border border-slate-800 hover:border-slate-700 hover:text-white transition-colors"
+            >
+              <i data-lucide="file-spreadsheet" class="w-4 h-4 text-amber-400"></i>
+              <span x-text="t.auditDataBtn">Base de Dados Excel/Raw</span>
+            </a>
+
+            <a
+              :href="currentProject.projectReadmeUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-slate-950 text-slate-200 border border-slate-800 hover:border-slate-700 hover:text-white transition-colors"
+            >
+              <i data-lucide="file-text" class="w-4 h-4 text-slate-400"></i>
+              <span x-text="t.auditReadmeBtn">README Técnico</span>
+            </a>
+
+            <a
+              x-show="currentProject.docHtmlPath"
+              :href="currentProject.docHtmlPath"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-slate-950 text-slate-200 border border-slate-800 hover:border-slate-700 hover:text-white transition-colors"
+            >
+              <i data-lucide="book-open" class="w-4 h-4 text-sky-400"></i>
+              <span x-text="t.auditDocBtn">Documentação HTML</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Grid STAR de 3 colunas -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <article class="rounded-xl border border-slate-800 bg-slate-900/50 p-5 space-y-2.5">
+            <div class="flex items-center gap-2 text-amber-400 text-xs font-semibold uppercase tracking-wider">
+              <i data-lucide="alert-circle" class="w-4 h-4"></i>
+              <h3 x-text="t.starProblemTitle">Dor de Negócio</h3>
+            </div>
+            <p class="text-sm text-slate-300 leading-relaxed" x-text="currentStory.problem"></p>
+          </article>
+
+          <article class="rounded-xl border border-slate-800 bg-slate-900/50 p-5 space-y-2.5">
+            <div class="flex items-center gap-2 text-sky-400 text-xs font-semibold uppercase tracking-wider">
+              <i data-lucide="cpu" class="w-4 h-4"></i>
+              <h3 x-text="t.starEngineeringTitle">Engenharia &amp; Modelagem</h3>
+            </div>
+            <p class="text-sm text-slate-300 leading-relaxed" x-text="currentStory.engineering"></p>
+          </article>
+
+          <article class="rounded-xl border border-slate-800 bg-slate-900/50 p-5 space-y-2.5">
+            <div class="flex items-center gap-2 text-emerald-400 text-xs font-semibold uppercase tracking-wider">
+              <i data-lucide="trending-up" class="w-4 h-4"></i>
+              <h3 x-text="t.starImpactTitle">Resultado &amp; Insight</h3>
+            </div>
+            <p class="text-sm text-slate-300 leading-relaxed" x-text="currentStory.impact"></p>
+          </article>
+        </div>
+
+        <!-- Barra de dica "Onde clicar" -->
+        <div class="rounded-xl border border-sky-500/25 bg-sky-950/20 px-4 py-3 flex items-start sm:items-center gap-3">
+          <i data-lucide="mouse-pointer-click" class="w-4 h-4 text-sky-400 shrink-0 mt-0.5 sm:mt-0"></i>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            <strong class="text-sky-300 font-semibold" x-text="t.tipLabel">Onde clicar</strong>
+            <span class="text-slate-500 mx-1.5">—</span>
+            <span x-text="currentStory.howToTest"></span>
+          </p>
+        </div>
+
+        <!-- Palco 16:9 com padrão Facade click-to-load -->
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-slate-400">
+              <i data-lucide="monitor-play" class="w-4 h-4 text-sky-400"></i>
+              <span x-text="t.stageBadge">Palco Interativo 16:9</span>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button
+                x-show="isIframeLoaded"
+                type="button"
+                @click="unloadIframe()"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700 hover:text-white transition-colors"
+              >
+                <i data-lucide="power" class="w-3.5 h-3.5 text-amber-400"></i>
+                <span x-text="t.unloadBtn">Encerrar Embed</span>
+              </button>
+
+              <a
+                :href="currentProject.iframeUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-900 text-slate-200 border border-slate-800 hover:border-sky-500/40 hover:text-sky-300 transition-colors"
+              >
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                <span x-text="t.openFullscreenBtn">Abrir em Tela Cheia</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="iframe-frame aspect-video w-full">
+            <!-- Capa Facade antes do clique -->
+            <div
+              x-show="!isIframeLoaded"
+              class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center space-y-4"
+            >
+              <div class="h-12 w-12 rounded-xl bg-slate-900/90 border border-slate-700/80 flex items-center justify-center text-sky-400">
+                <i data-lucide="bar-chart-big" class="w-6 h-6"></i>
+              </div>
+              <div class="space-y-1.5 max-w-md">
+                <h3 class="text-base sm:text-lg font-semibold text-slate-100" x-text="t.facadeTitle">
+                  Relatório Power BI sob demanda
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-400 leading-relaxed" x-text="t.facadeSubtitle">
+                  O embed permanece suspenso até o seu clique para economizar memória do navegador.
+                </p>
+              </div>
+              <button
+                type="button"
+                @click="loadIframe()"
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold bg-sky-500 text-slate-950 hover:bg-sky-400 transition-colors"
+              >
+                <i data-lucide="play" class="w-4 h-4"></i>
+                <span x-text="t.facadeLoadBtn">Carregar Dashboard Interativo</span>
+              </button>
+            </div>
+
+            <!-- Iframe injetado apenas após clique -->
+            <template x-if="isIframeLoaded">
+              <iframe
+                :src="currentProject.iframeUrl"
+                :title="currentTitle"
+                class="w-full h-full border-0"
+                loading="lazy"
+                allowfullscreen="true"
+              ></iframe>
+            </template>
+          </div>
+        </div>
+      </section>
+    </template>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 bg-slate-950">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p x-text="t.footerBuiltWith">
+        Arquitetura estática pura para GitHub Pages • HTML5, Tailwind, Alpine.js &amp; Power BI (.pbip)
+      </p>
+      <p class="font-mono text-slate-400">
+        © <span x-text="profile.username">Habini86</span>
+      </p>
+    </div>
+  </footer>
 </body>
 </html>

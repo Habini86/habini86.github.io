@@ -1,0 +1,20 @@
+# Sistema Operacional
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Arquivos temporários do Excel
+~$*.xlsx
+~$*.xls
+~$*.csv
+
+# Editores e logs
+.vscode/*
+!.vscode/extensions.json
+*.log
+
+# Power BI — bloquear binários pesados e caches locais, mantendo .pbip/.Report/.SemanticModel e bases leves em projects/**/data/
+*.pbix
+*.pbit
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
