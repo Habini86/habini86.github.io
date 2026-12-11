@@ -22,6 +22,7 @@ document.addEventListener('alpine:init', () => {
     lang: getSavedLang(),
     activeProjectIndex: 0,
     isIframeLoaded: false,
+    hasPreconnected: false,
 
     init() {
       this.syncDocumentLang();
@@ -65,6 +66,49 @@ document.addEventListener('alpine:init', () => {
       const story = this.currentProject && this.currentProject.storytelling;
       if (!story) return { problem: '', engineering: '', impact: '', howToTest: '' };
       return story[this.lang] || story.pt || {};
+    },
+
+    get currentKpis() {
+      const kpis = this.currentProject && this.currentProject.kpis;
+      if (!Array.isArray(kpis)) return [];
+      return kpis.map((item) => ({
+        value: typeof item.value === 'string' ? item.value : (item.value && (item.value[this.lang] || item.value.pt)) || '',
+        label: typeof item.label === 'string' ? item.label : (item.label && (item.label[this.lang] || item.label.pt)) || '',
+        accent: item.accent || 'slate'
+      }));
+    },
+
+    get currentIframeTitle() {
+      const prefix = this.t.iframeTitlePrefix || 'Power BI:';
+      return `${prefix} ${this.currentTitle}`.trim();
+    },
+
+    isValidLink(url) {
+      return typeof url === 'string' && url.trim() !== '' && url.trim() !== '#';
+    },
+
+    kpiAccentClass(accent) {
+      if (accent === 'sky') return 'text-sky-300';
+      if (accent === 'emerald') return 'text-emerald-300';
+      if (accent === 'amber') return 'text-amber-300';
+      return 'text-slate-100';
+    },
+
+    preconnectIframe() {
+      if (this.hasPreconnected || !this.currentProject || !this.isValidLink(this.currentProject.iframeUrl)) {
+        return;
+      }
+      try {
+        const origin = new URL(this.currentProject.iframeUrl).origin;
+        const link = document.createElement('link');
+        link.rel = 'preconnect';
+        link.href = origin;
+        link.crossOrigin = 'anonymous';
+        document.head.appendChild(link);
+        this.hasPreconnected = true;
+      } catch (_) {
+        // Ignore malformed URLs in preconnect hint.
+      }
     },
 
     projectTabLabel(project) {

@@ -16,6 +16,9 @@
  *     pt: { problem: '...', engineering: '...', impact: '...', howToTest: '...' },
  *     en: { problem: '...', engineering: '...', impact: '...', howToTest: '...' }
  *   },
+ *   kpis: [
+ *     { value: { pt: 'R$ 10 Mi', en: 'R$ 10M' }, label: { pt: 'Receita', en: 'Revenue' }, accent: 'sky' }
+ *   ],
  *   iframeUrl: 'https://app.powerbi.com/view?r=SEU_CODIGO_PUBLISH_TO_WEB',
  *   pbipFolderUrl: 'https://github.com/Habini86/habini86.github.io/tree/main/projects/02-vendas-comerciais/powerbi',
  *   dataFolderUrl: 'https://github.com/Habini86/habini86.github.io/tree/main/projects/02-vendas-comerciais/data/raw',
@@ -38,13 +41,15 @@ window.PORTFOLIO_CONFIG = {
       navGithub: 'GitHub',
       navLinkedin: 'LinkedIn',
       langToggleLabel: 'EN',
+      langToggleAria: 'Alternar idioma para Inglês',
+      skipToContent: 'Pular para o conteúdo principal',
       heroEyebrow: 'Analytics Engineering & Business Intelligence',
       heroTitle: 'Dashboards auditáveis do dado bruto à decisão executiva.',
       heroSubtitle:
         'Cada case combina visualização interativa no Power BI com modelagem Star Schema, medidas DAX em TMDL e bases versionadas em código aberto.',
       selectorLabel: 'Selecionar Case',
       auditPbipBtn: 'Auditar Projeto .pbip',
-      auditDataBtn: 'Base de Dados Excel/Raw',
+      auditDataBtn: 'Dados Raw',
       auditReadmeBtn: 'README Técnico',
       auditDocBtn: 'Documentação HTML',
       starProblemTitle: 'Dor de Negócio',
@@ -52,12 +57,16 @@ window.PORTFOLIO_CONFIG = {
       starImpactTitle: 'Resultado & Insight',
       tipLabel: 'Onde clicar',
       stageBadge: 'Palco Interativo 16:9',
+      facadeEyebrow: 'Preview Executivo • Power BI',
       facadeTitle: 'Relatório Power BI sob demanda',
       facadeSubtitle:
-        'O embed permanece suspenso até o seu clique para economizar memória do navegador.',
+        'Carregue o dashboard apenas quando quiser explorar — zero peso inicial no navegador.',
       facadeLoadBtn: 'Carregar Dashboard Interativo',
       unloadBtn: 'Encerrar Embed',
       openFullscreenBtn: 'Abrir em Tela Cheia',
+      openFullscreenMobileBtn: 'Abrir Relatório em Tela Cheia',
+      mobileStageHint: 'Melhor visualização interativa no celular:',
+      iframeTitlePrefix: 'Relatório Power BI interativo:',
       footerBuiltWith: 'Arquitetura estática pura para GitHub Pages • HTML5, Tailwind, Alpine.js & Power BI (.pbip)'
     },
     en: {
@@ -66,13 +75,15 @@ window.PORTFOLIO_CONFIG = {
       navGithub: 'GitHub',
       navLinkedin: 'LinkedIn',
       langToggleLabel: 'PT',
+      langToggleAria: 'Switch language to Portuguese',
+      skipToContent: 'Skip to main content',
       heroEyebrow: 'Analytics Engineering & Business Intelligence',
       heroTitle: 'Auditable dashboards from raw data to executive decision.',
       heroSubtitle:
         'Each case combines interactive Power BI storytelling with Star Schema modeling, TMDL DAX measures, and open-source versioned datasets.',
       selectorLabel: 'Select Case',
       auditPbipBtn: 'Audit .pbip Project',
-      auditDataBtn: 'Excel / Raw Dataset',
+      auditDataBtn: 'Raw Data',
       auditReadmeBtn: 'Technical README',
       auditDocBtn: 'HTML Documentation',
       starProblemTitle: 'Business Pain',
@@ -80,12 +91,16 @@ window.PORTFOLIO_CONFIG = {
       starImpactTitle: 'Result & Insight',
       tipLabel: 'Where to click',
       stageBadge: '16:9 Interactive Stage',
+      facadeEyebrow: 'Executive Preview • Power BI',
       facadeTitle: 'On-Demand Power BI Report',
       facadeSubtitle:
-        'The embed stays unloaded until you click to save browser memory and bandwidth.',
+        'Load the live embed only when ready to explore — zero initial browser overhead.',
       facadeLoadBtn: 'Load Interactive Dashboard',
       unloadBtn: 'Close Embed',
       openFullscreenBtn: 'Open Fullscreen',
+      openFullscreenMobileBtn: 'Open Report in Fullscreen',
+      mobileStageHint: 'Best interactive experience on mobile:',
+      iframeTitlePrefix: 'Interactive Power BI report:',
       footerBuiltWith: 'Pure static architecture for GitHub Pages • HTML5, Tailwind, Alpine.js & Power BI (.pbip)'
     }
   },
@@ -106,25 +121,31 @@ window.PORTFOLIO_CONFIG = {
       storytelling: {
         pt: {
           problem:
-            'Falta de visão unificada C-Level entre E-commerce (29,54%) e Lojas Físicas/Armazéns (70,46%) para rastrear erosão de margem, sazonalidade mensal e performance por unidade de negócio.',
+            'Falta de visão C-Level unificando E-commerce (29,54%) e Lojas/Armazéns (70,46%) para monitorar margem, sazonalidade e unidades.',
           engineering:
-            'Pipeline analítico combinando preparação em Python com modelagem Star Schema no Power BI, medidas DAX de inteligência temporal e versionamento aberto em .pbip (TMDL/PBIR).',
+            'ETL em Python + Star Schema no Power BI com DAX de inteligência temporal e versionamento auditável em .pbip (TMDL/PBIR).',
           impact:
-            'Monitoramento consolidado de R$ 1,13 Bi em receita líquida e R$ 302,42 Mi de lucro (margem estável de 26,82% em 49 mil pedidos), revelando recuperação de faturamento acima da média (R$ 94,0 Mi/mês) no 4º trimestre.',
+            'Visibilidade de R$ 1,13 Bi em receita, R$ 302,42 Mi de lucro (margem de 26,82%) e recuperação acima de R$ 94,0 Mi/mês no 4º tri.',
           howToTest:
-            'Filtre por Loja, Ano e Mês no topo, compare Armazéns vs. Lojas Físicas na matriz lateral e alterne entre as visões Estratégico, Operacional e Faturamento.'
+            'Filtre por Loja, Ano e Mês no topo, compare Armazéns vs. Lojas Físicas na matriz e alterne entre Estratégico, Operacional e Faturamento.'
         },
         en: {
           problem:
-            'Lack of a unified C-Level view across E-commerce (29.54%) and Physical Stores/Warehouses (70.46%) to track margin erosion, monthly seasonality, and business-unit performance.',
+            'No unified C-Level view across E-commerce (29.54%) and Physical Stores/Warehouses (70.46%) to track margin erosion and seasonality.',
           engineering:
-            'Analytics pipeline combining Python data preparation with Star Schema modeling in Power BI, time-intelligence DAX measures, and open .pbip (TMDL/PBIR) version control.',
+            'Python ETL pipeline + Power BI Star Schema with time-intelligence DAX measures and open .pbip (TMDL/PBIR) version control.',
           impact:
-            'Consolidated tracking of R$ 1.13B in net revenue and R$ 302.42M in net profit (stable 26.82% margin across 49k orders), revealing above-average revenue recovery (R$ 94.0M/month) in Q4.',
+            'Consolidated tracking of R$ 1.13B net revenue, R$ 302.42M profit (26.82% margin), and Q4 recovery above R$ 94.0M/month.',
           howToTest:
-            'Filter by Store, Year, and Month at the top, compare Warehouses vs. Physical Stores in the side matrix, and switch between the Strategic, Operational, and Billing views.'
+            'Filter by Store, Year, and Month at the top, compare Warehouses vs. Physical Stores in the matrix, and switch Strategic, Operational, and Billing views.'
         }
       },
+      kpis: [
+        { value: { pt: 'R$ 1,13 Bi', en: 'R$ 1.13B' }, label: { pt: 'Receita Líq.', en: 'Net Revenue' }, accent: 'sky' },
+        { value: { pt: 'R$ 302,42 Mi', en: 'R$ 302.42M' }, label: { pt: 'Lucro', en: 'Net Profit' }, accent: 'emerald' },
+        { value: { pt: '26,82%', en: '26.82%' }, label: { pt: 'Margem', en: 'Margin' }, accent: 'amber' },
+        { value: { pt: '49 Mil', en: '49K' }, label: { pt: 'Pedidos', en: 'Orders' }, accent: 'slate' }
+      ],
       iframeUrl:
         'https://app.powerbi.com/view?r=eyJrIjoiMmEzYjNiYzAtNDJmOS00NTE3LWE2MDctY2Q0OGQzYmQ3MDA4IiwidCI6ImJmYWNkMWU0LWM1M2EtNGEzNS04NTlmLTVhZjdmNDkwZjc2OSJ9&pageName=73cdb22a7d08270352b1',
       pbipFolderUrl:
