@@ -14,11 +14,11 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="../../../assets/css/style.css?v=20261217" />
+  <link rel="stylesheet" href="../../../assets/css/style.css?v=20261219" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="../../../assets/js/tailwind.config.js?v=20261217"></script>
+  <script src="../../../assets/js/tailwind.config.js?v=20261219"></script>
   <script defer src="https://unpkg.com/lucide@1.89.0/dist/umd/lucide.min.js"></script>
-  <script defer src="./model-doc.js?v=20261217"></script>
+  <script defer src="./model-doc.js?v=20261219"></script>
   <script defer src="https://unpkg.com/alpinejs@3.17.6/dist/cdn.min.js"></script>
 </head>
 <body class="bg-canvas text-ink font-sans min-h-screen flex flex-col antialiased transition-colors duration-200" x-data="modelDocApp" x-cloak>
@@ -299,8 +299,43 @@
   </main>
 
   <footer class="border-t border-subtle bg-canvas">
-    <div class="site-container py-6 text-center type-meta text-ink-muted" x-text="t.footerText">
-      LH Nautical &bull; Documentação extraída do modelo TMDL versionado no GitHub Pages
+    <div class="site-container py-6 space-y-4">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pb-4 border-b border-subtle">
+        <p class="type-meta font-semibold text-ink" x-text="t.footerContactTitle">
+          Vamos conversar sobre dados e BI
+        </p>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            @click="copyEmail()"
+            class="touch-target inline-flex items-center justify-center gap-2 px-3.5 py-1.5 rounded-lg type-meta font-medium bg-surface border border-subtle text-ink hover:border-accent-amber hover:text-accent-link transition-colors"
+          >
+            <span x-show="!emailCopied" class="inline-flex text-accent-link">
+              <i data-lucide="mail" class="w-4 h-4"></i>
+            </span>
+            <span x-show="emailCopied" class="inline-flex text-semantic-success">
+              <i data-lucide="check" class="w-4 h-4"></i>
+            </span>
+            <span x-text="emailCopied ? t.emailCopiedBtn : t.copyEmailBtn">Copiar E-mail</span>
+          </button>
+
+          <a
+            :href="profile.linkedinUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="touch-target inline-flex items-center justify-center gap-2 px-3.5 py-1.5 rounded-lg type-meta font-medium bg-surface border border-subtle text-ink hover:border-accent-amber hover:text-accent-link transition-colors"
+          >
+            <svg class="w-4 h-4 text-[#0A66C2] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+            </svg>
+            <span x-text="t.contactLinkedinBtn">Falar no LinkedIn</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="text-center type-meta text-ink-muted" x-text="t.footerText">
+        LH Nautical &bull; Documentação extraída do modelo TMDL versionado no GitHub Pages
+      </div>
     </div>
   </footer>
 </body>

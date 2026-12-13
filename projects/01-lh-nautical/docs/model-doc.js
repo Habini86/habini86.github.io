@@ -37,6 +37,7 @@ document.addEventListener('alpine:init', () => {
   }
 
   const PROFILE = {
+    email: 'vinicius11234585@gmail.com',
     githubUrl: 'https://github.com/Habini86',
     linkedinUrl: 'https://www.linkedin.com/in/vinicius-zerbini/'
   };
@@ -325,6 +326,10 @@ document.addEventListener('alpine:init', () => {
           ]
         }
       ],
+      footerContactTitle: 'Vamos conversar sobre dados e BI',
+      copyEmailBtn: 'Copiar E-mail',
+      emailCopiedBtn: 'E-mail copiado',
+      contactLinkedinBtn: 'Falar no LinkedIn',
       footerText: 'LH Nautical • Documentação extraída do modelo TMDL versionado no GitHub Pages',
       tables: [
         { name: 'dCalendario', isFact: false, type: 'Dimensão', keys: 'Date liga com created_at, placed_at, paid_at e updated_at nas fatos' },
@@ -629,6 +634,10 @@ document.addEventListener('alpine:init', () => {
           ]
         }
       ],
+      footerContactTitle: 'Let us talk about data and BI',
+      copyEmailBtn: 'Copy Email',
+      emailCopiedBtn: 'Email copied',
+      contactLinkedinBtn: 'Message on LinkedIn',
       footerText: 'LH Nautical • Documentation extracted from the versioned TMDL model on GitHub Pages',
       tables: [
         { name: 'dCalendario', isFact: false, type: 'Dimension', keys: 'Date links to created_at, placed_at, paid_at, and updated_at in facts' },
@@ -656,6 +665,7 @@ document.addEventListener('alpine:init', () => {
     lang: getSavedLang(),
     theme: getSavedTheme(),
     openDaxFolder: null,
+    emailCopied: false,
 
     init() {
       this.syncDocumentTheme();
@@ -694,6 +704,40 @@ document.addEventListener('alpine:init', () => {
           const targetTop = detailsEl.getBoundingClientRect().top + window.scrollY - headerOffset;
           window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
         });
+      }
+    },
+
+    copyEmail() {
+      const email = this.profile && this.profile.email;
+      if (!email) return;
+      const done = () => {
+        this.emailCopied = true;
+        this.refreshIcons();
+        window.setTimeout(() => {
+          this.emailCopied = false;
+        }, 2500);
+      };
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(email).then(done).catch(() => this.fallbackCopy(email, done));
+      } else {
+        this.fallbackCopy(email, done);
+      }
+    },
+
+    fallbackCopy(text, onDone) {
+      try {
+        const el = document.createElement('textarea');
+        el.value = text;
+        el.setAttribute('readonly', '');
+        el.style.position = 'absolute';
+        el.style.left = '-9999px';
+        document.body.appendChild(el);
+        el.select();
+        document.execCommand('copy');
+        document.body.removeChild(el);
+        onDone();
+      } catch (_) {
+        // Ignore clipboard errors in restricted contexts.
       }
     },
 

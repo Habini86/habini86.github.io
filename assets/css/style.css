@@ -291,15 +291,9 @@ button:focus-visible,
   font-size: clamp(0.875rem, 0.85rem + 0.15vw, 0.96875rem);
   line-height: 1.65;
   font-weight: 400;
-  text-align: justify;
-  text-align-last: left;
-  text-justify: inter-word;
-  -webkit-hyphens: auto;
-  hyphens: auto;
-  -webkit-hyphenate-limit-before: 3;
-  -webkit-hyphenate-limit-after: 3;
-  hyphenate-limit-chars: 7 3 3;
-  overflow-wrap: break-word;
+  text-align: left;
+  text-wrap: pretty;
+  hyphens: none;
 }
 
 .nowrap {

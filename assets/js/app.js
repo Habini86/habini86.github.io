@@ -44,6 +44,7 @@ document.addEventListener('alpine:init', () => {
     currentView: 'home',
     isIframeLoaded: false,
     hasPreconnected: false,
+    emailCopied: false,
 
     init() {
       this.syncDocumentTheme();
@@ -318,6 +319,40 @@ document.addEventListener('alpine:init', () => {
     unloadIframe() {
       this.isIframeLoaded = false;
       this.refreshIcons();
+    },
+
+    copyEmail() {
+      const email = this.profile && this.profile.email;
+      if (!email) return;
+      const done = () => {
+        this.emailCopied = true;
+        this.refreshIcons();
+        window.setTimeout(() => {
+          this.emailCopied = false;
+        }, 2500);
+      };
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(email).then(done).catch(() => this.fallbackCopy(email, done));
+      } else {
+        this.fallbackCopy(email, done);
+      }
+    },
+
+    fallbackCopy(text, onDone) {
+      try {
+        const el = document.createElement('textarea');
+        el.value = text;
+        el.setAttribute('readonly', '');
+        el.style.position = 'absolute';
+        el.style.left = '-9999px';
+        document.body.appendChild(el);
+        el.select();
+        document.execCommand('copy');
+        document.body.removeChild(el);
+        onDone();
+      } catch (_) {
+        // Ignore clipboard errors in restricted contexts.
+      }
     },
 
     toggleTheme() {

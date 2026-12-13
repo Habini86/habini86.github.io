@@ -49,6 +49,7 @@
 window.PORTFOLIO_CONFIG = {
   profile: {
     username: 'Habini86',
+    email: 'vinicius11234585@gmail.com',
     githubUrl: 'https://github.com/Habini86',
     linkedinUrl: 'https://www.linkedin.com/in/vinicius-zerbini/'
   },
@@ -111,6 +112,10 @@ window.PORTFOLIO_CONFIG = {
       openFullscreenMobileBtn: 'Abrir Relatório em Tela Cheia',
       mobileStageHint: 'Melhor visualização interativa no celular:',
       iframeTitlePrefix: 'Relatório Power BI interativo:',
+      footerContactTitle: 'Vamos conversar sobre dados e BI',
+      copyEmailBtn: 'Copiar E-mail',
+      emailCopiedBtn: 'E-mail copiado',
+      contactLinkedinBtn: 'Falar no LinkedIn',
       footerBuiltWith: 'Site estático no GitHub Pages com HTML5, Tailwind, Alpine.js e Power BI em formato .pbip'
     },
     en: {
@@ -170,6 +175,10 @@ window.PORTFOLIO_CONFIG = {
       openFullscreenMobileBtn: 'Open Report in Fullscreen',
       mobileStageHint: 'Best interactive experience on mobile:',
       iframeTitlePrefix: 'Interactive Power BI report:',
+      footerContactTitle: 'Let us talk about data and BI',
+      copyEmailBtn: 'Copy Email',
+      emailCopiedBtn: 'Email copied',
+      contactLinkedinBtn: 'Message on LinkedIn',
       footerBuiltWith: 'Static site on GitHub Pages built with HTML5, Tailwind, Alpine.js & Power BI .pbip'
     }
   },

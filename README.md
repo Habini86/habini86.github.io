@@ -26,18 +26,21 @@ A vitrine foi desenhada para que **Tech Leads, Gestores de BI e Recrutadores** c
 1. **Identidade Visual Dual, Header Unificado e Alinhamento Editorial:**
    - **Tema Escuro padrão — Paleta Carvão e Âmbar:** fundo em carvão `#0F1115`, cartões em grafite `#181B22` e destaques em âmbar `#F59E0B` e ouro `#FACC15`.
    - **Tema Claro Editorial — Paleta Papel Quente e Mostarda:** fundo em papel `#FAF8F5`, superfície `#F2EFE9`, texto em carvão `#1C1917` e links em âmbar escuro `#B45309`.
-   - **Tipografia e Alinhamento de Cards:** títulos e KPIs em `Space Grotesk`, corpo em `Inter` e código em `JetBrains Mono`. Cards irmãos sincronizam suas faixas internas pelo topo com **CSS Subgrid**, títulos equilibrados via `text-wrap: balance`, parágrafos justificados com `hyphenate-limit-chars: 7 3 3`, rodapés travados na mesma régua horizontal e siglas como `NF-e` e `e-commerce` protegidas com hífen não-separável.
-   - **Header Unificado e Preferências Sincronizadas:** `index.html` e `docs/model-doc.html` compartilham o mesmo cabeçalho com retorno direto à Home, GitHub, LinkedIn na cor oficial `#0A66C2`, alternância de tema `habini86_bi_theme` e idioma `habini86_bi_lang` em `localStorage`.
+   - **Tipografia e Alinhamento de Cards:** títulos e KPIs em `Space Grotesk`, corpo em `Inter` e código em `JetBrains Mono`. Cards irmãos sincronizam suas faixas internas pelo topo com **CSS Subgrid**, títulos equilibrados via `text-wrap: balance`, parágrafos alinhados à esquerda com `text-align: left` e `text-wrap: pretty`, evitando buracos brancos em colunas estreitas, e rodapés travados na mesma régua horizontal.
+   - **Header Unificado, Contato Direto e Preferências Sincronizadas:** `index.html` e `docs/model-doc.html` compartilham o mesmo cabeçalho com retorno direto à Home, GitHub, LinkedIn na cor oficial `#0A66C2`, alternância de tema `habini86_bi_theme` e idioma `habini86_bi_lang` em `localStorage`, além de faixa de contato no rodapé com botão **`Copiar E-mail`** e link **`Falar no LinkedIn`**.
 2. **Hero Pessoal e Divisão Clara entre Resultados e Bastidores Técnicos:**
    - **Home Introdutória:** apresenta **Vinicius Zerbini** e sua atuação em Business Intelligence e Análise de Dados sem amarrar o portfólio inteiro às ferramentas de um único case.
    - **Página do Case:** foca em contexto de negócio, **O Trabalho Feito**, **O Que Descobri** e **Perguntas Que o Painel Responde** entregando diretamente as descobertas reais, seguida pelo bloco de destaque **Bastidores Técnicos** que leva à documentação técnica.
    - **Documentação do Modelo:** em `docs/model-doc.html`, exibe a linha de raciocínio analítico por página, a estrutura dimensional e o catálogo completo de medidas DAX em acordeão exclusivo com todas as pastas inicialmente fechadas e rolagem automática ao abrir.
    - **Escrita Limpa:** use verbos de ação em primeira pessoa, arredonde percentuais no texto corrido, evite parênteses explicativos e prefira vocabulário natural de negócio como `queda` ou `menor movimento` no lugar de termos literais como `vale`.
-3. **Palco 16:9 com Miniatura na Home, Preview em Abas e Facade Click-to-Load:**
-   - O card do catálogo na Home exibe a miniatura em `assets/img/thumbs/` com carregamento `loading="lazy"` para atrair atenção imediata antes mesmo de abrir o case.
-   - No topo do case, o botão âncora **`Ver Telas do Painel`** leva direto ao palco e o link **`Script Python`** aponta diretamente para o arquivo `.py` quando houver ETL versionado.
-   - Antes do clique no CTA **`Carregar Dashboard Interativo`**, o palco `aspect-video` exibe as telas reais do relatório em abas alternáveis — mantendo o `<iframe>` desmontado até a interação do usuário, aplicando `preconnect` no hover ou foco e oferecendo **`Abrir Relatório em Tela Cheia`** no mobile abaixo de `640px`.
+3. **Palco 16:9 com Miniatura e Micro-Tags na Home, Preview em Abas e CTA na Barra Superior:**
+   - O card do catálogo na Home exibe a miniatura em `assets/img/thumbs/` com carregamento `loading="lazy"` junto das micro-tags de stack do projeto para leitura rápida em segundos.
+   - No topo do case, o botão **`Ver Telas do Painel`** rola suavemente até o palco sem alterar o hash da rota e o link **`Script Python`** aponta diretamente para o arquivo `.py` quando houver ETL versionado.
+   - Na barra superior do palco 16:9 ficam agrupados as abas de telas reais, o CTA primário **`Carregar Dashboard Interativo`**, **`Encerrar Embed`** e **`Abrir em Tela Cheia`**, deixando as imagens de preview 100% livres sem tampar nenhum KPI do relatório.
    - Ao carregar o relatório, `.iframe-frame--loaded` compensa dinamicamente a barra inferior do Power BI Service em qualquer largura ou nível de zoom, evitando faixas brancas nas laterais.
+4. **Sistema Híbrido para Novos Projetos:**
+   - **Casca HTML fixa:** mantenha em todos os projetos a mesma estrutura e identidade Carvão e Âmbar ou Papel Quente e Mostarda da vitrine web.
+   - **Dashboards Power BI adaptativos ao domínio:** mantenha a disciplina ergonômica de navegação, filtros padronizados e cartões com respiro, mas adapte a paleta institucional e os tipos de gráficos ao setor de cada novo projeto.
 
 ---
 
