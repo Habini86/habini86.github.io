@@ -252,6 +252,13 @@ document.addEventListener('alpine:init', () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     },
 
+    scrollToStage() {
+      const target = document.getElementById('dashboard-stage');
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    },
+
     syncViewFromHash() {
       const hash = window.location.hash || '';
       if (hash.startsWith('#case/')) {

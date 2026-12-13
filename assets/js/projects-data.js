@@ -287,22 +287,22 @@ window.PORTFOLIO_CONFIG = {
         { value: { pt: '26,82%', en: '26.82%' }, label: { pt: 'Margem Real', en: 'Real Margin' }, accent: 'amber' },
         { value: { pt: '49 Mil', en: '49K' }, label: { pt: 'Pedidos', en: 'Orders' }, accent: 'slate' }
       ],
-      thumbPath: './assets/img/thumbs/01-lh-nautical.jpg',
+      thumbPath: './assets/img/thumbs/01-lh-nautical.jpg?v=20261218',
       previews: [
         {
           id: 'estrategico',
           label: { pt: 'Estratégico', en: 'Strategic' },
-          src: './projects/01-lh-nautical/docs/preview_estrategico.jpg'
+          src: './projects/01-lh-nautical/docs/preview_estrategico.jpg?v=20261218'
         },
         {
           id: 'operacional',
           label: { pt: 'Operacional', en: 'Operational' },
-          src: './projects/01-lh-nautical/docs/preview_operacional.jpg'
+          src: './projects/01-lh-nautical/docs/preview_operacional.jpg?v=20261218'
         },
         {
           id: 'faturamento',
           label: { pt: 'Faturamento', en: 'Billing' },
-          src: './projects/01-lh-nautical/docs/preview_faturamento.jpg'
+          src: './projects/01-lh-nautical/docs/preview_faturamento.jpg?v=20261218'
         }
       ],
       iframeUrl:
