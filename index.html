@@ -8,18 +8,20 @@
     name="description"
     content="Portfólio de Business Intelligence e Analytics Engineering de Habini86: dashboards Power BI interativos, projetos .pbip auditáveis, modelagem Star Schema, DAX e bases versionadas."
   />
+  <link rel="icon" type="image/png" href="./assets/img/favicon.png?v=20261220" />
+  <link rel="apple-touch-icon" href="./assets/img/favicon.png?v=20261220" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./assets/css/style.css?v=20261219" />
+  <link rel="stylesheet" href="./assets/css/style.css?v=20261220" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="./assets/js/tailwind.config.js?v=20261219"></script>
+  <script src="./assets/js/tailwind.config.js?v=20261220"></script>
   <script defer src="https://unpkg.com/lucide@1.89.0/dist/umd/lucide.min.js"></script>
-  <script defer src="./assets/js/projects-data.js?v=20261219"></script>
-  <script defer src="./assets/js/app.js?v=20261219"></script>
+  <script defer src="./assets/js/projects-data.js?v=20261220"></script>
+  <script defer src="./assets/js/app.js?v=20261220"></script>
   <script defer src="https://unpkg.com/alpinejs@3.17.6/dist/cdn.min.js"></script>
 </head>
 <body class="bg-canvas text-ink font-sans min-h-screen flex flex-col antialiased transition-colors duration-200" x-data="portfolioApp" x-cloak>
@@ -39,9 +41,11 @@
         @click.prevent="goHome()"
         class="touch-target flex items-center gap-2.5 text-ink hover:text-accent-link transition-colors whitespace-nowrap shrink-0"
       >
-        <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-surface border border-subtle text-accent-link shrink-0">
-          <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
-        </span>
+        <img
+          src="./assets/img/favicon.png?v=20261220"
+          alt="Habini86"
+          class="h-9 w-9 rounded-lg object-cover shrink-0 border border-subtle"
+        />
         <span class="font-display font-bold tracking-tight text-sm sm:text-base">
           <span x-text="t.brandTitle">Habini86</span>
           <span class="hidden sm:inline text-ink-muted mx-1">|</span>
