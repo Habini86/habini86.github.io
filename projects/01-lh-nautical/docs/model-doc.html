@@ -31,7 +31,7 @@
         >
           TMDL • DAX
         </span>
-        <h1 class="font-display font-semibold tracking-tight text-xs sm:text-base text-ink truncate" x-text="t.headerTitle">
+        <h1 class="font-display font-bold tracking-tight text-sm sm:text-base text-ink truncate" x-text="t.headerTitle">
           LH Nautical — Modelo Semântico
         </h1>
       </div>
@@ -41,7 +41,7 @@
           href="https://github.com/Habini86/habini86.github.io/tree/main/projects/01-lh-nautical/powerbi"
           target="_blank"
           rel="noopener noreferrer"
-          class="touch-target hidden sm:inline-flex items-center px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-ink-secondary bg-surface border border-subtle hover:border-accent-amber hover:text-ink transition-colors whitespace-nowrap"
+          class="touch-target hidden sm:inline-flex items-center px-3 py-1.5 rounded-lg type-meta font-medium text-ink-secondary bg-surface border border-subtle hover:border-accent-amber hover:text-ink transition-colors whitespace-nowrap"
           x-text="t.repoPbipBtn"
         >
           Repositório .pbip
@@ -50,7 +50,7 @@
         <button
           type="button"
           @click="toggleTheme()"
-          class="touch-target inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-ink bg-surface border border-subtle hover:border-accent-amber hover:text-accent-link transition-colors whitespace-nowrap"
+          class="touch-target inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg type-meta font-semibold text-ink bg-surface border border-subtle hover:border-accent-amber hover:text-accent-link transition-colors whitespace-nowrap"
           :aria-label="theme === 'dark' ? t.themeToLightAria : t.themeToDarkAria"
           :title="theme === 'dark' ? t.themeToLightAria : t.themeToDarkAria"
         >
@@ -66,7 +66,7 @@
         <button
           type="button"
           @click="toggleLang()"
-          class="touch-target inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-ink bg-surface border border-subtle hover:border-accent-amber hover:text-accent-link transition-colors whitespace-nowrap"
+          class="touch-target inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg type-meta font-semibold text-ink bg-surface border border-subtle hover:border-accent-amber hover:text-accent-link transition-colors whitespace-nowrap"
           :aria-label="t.langToggleAria"
         >
           <i data-lucide="languages" class="w-4 h-4 text-accent-link"></i>
@@ -81,7 +81,7 @@
     <div class="flex items-center justify-start">
       <a
         href="../../../index.html#case/01-lh-nautical"
-        class="touch-target inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-ink bg-surface border border-subtle hover:border-accent-amber hover:text-accent-link transition-colors"
+        class="touch-target inline-flex items-center gap-2 px-3.5 py-2 rounded-lg type-meta font-medium text-ink bg-surface border border-subtle hover:border-accent-amber hover:text-accent-link transition-colors"
       >
         <i data-lucide="arrow-left" class="w-4 h-4 text-accent-link"></i>
         <span x-text="t.backPortfolioBtn">Voltar ao Portfólio</span>
@@ -97,7 +97,7 @@
       </h2>
       <p class="type-lead prose-measure text-ink-secondary">
         <span x-text="t.introPrefix"></span>
-        <code class="font-mono text-sm px-1.5 py-0.5 rounded bg-surface border border-subtle text-accent-link">projects/01-lh-nautical/powerbi/</code>
+        <code class="type-code px-1.5 py-0.5 rounded bg-surface border border-subtle text-accent-link">projects/01-lh-nautical/powerbi/</code>
         <span x-text="t.introSuffix"></span>
       </p>
     </section>
@@ -109,18 +109,22 @@
       </h3>
 
       <div class="rounded-xl border border-subtle bg-surface p-5 sm:p-6">
-        <p class="text-sm sm:text-base text-ink-secondary leading-[1.65] prose-measure" x-text="t.businessSummary"></p>
+        <p class="type-body text-ink-secondary prose-measure" x-text="t.businessSummary"></p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
         <template x-for="page in t.pagesOverview" :key="page.name">
-          <article class="rounded-xl border border-subtle bg-surface p-5 space-y-2.5 flex flex-col">
+          <article class="rounded-xl border border-subtle bg-surface p-5 sm:p-6 space-y-3 flex flex-col">
             <span
               class="self-start px-2.5 py-0.5 rounded-md type-badge font-mono bg-accent-surface text-accent-link border border-accent-border"
               x-text="page.name"
             ></span>
             <h4 class="type-h4 font-display text-ink" x-text="page.question"></h4>
-            <p class="text-sm text-ink-secondary leading-[1.65]" x-text="page.visuals"></p>
+            <p class="type-body text-ink-secondary" x-text="page.answer"></p>
+            <div x-show="page.reasoning" class="pt-3 mt-auto border-t border-subtle space-y-1">
+              <span class="block type-badge font-mono text-ink-muted" x-text="t.questionReasoningLabel">Como analisei</span>
+              <p class="type-meta text-ink-muted" x-text="page.reasoning"></p>
+            </div>
           </article>
         </template>
       </div>
@@ -131,22 +135,22 @@
       <div class="rounded-xl border border-subtle bg-surface p-5 space-y-1">
         <p class="type-badge font-mono text-ink-secondary" x-text="t.dimensionsLabel">Dimensões</p>
         <p class="font-display text-2xl sm:text-3xl font-bold text-kpi-gold tabular-kpi">8</p>
-        <p class="text-xs sm:text-sm text-ink-muted" x-text="t.dimensionsDesc">Calendário, Cliente, Produto, Loja e Pedido</p>
+        <p class="type-meta text-ink-muted" x-text="t.dimensionsDesc">Calendário, Cliente, Produto, Loja e Pedido</p>
       </div>
       <div class="rounded-xl border border-subtle bg-surface p-5 space-y-1">
         <p class="type-badge font-mono text-ink-secondary" x-text="t.factsLabel">Tabelas Fato</p>
         <p class="font-display text-2xl sm:text-3xl font-bold text-accent-link tabular-kpi">9</p>
-        <p class="text-xs sm:text-sm text-ink-muted" x-text="t.factsDesc">Vendas, Compras, Devoluções, NF-e e Estoque</p>
+        <p class="type-meta text-ink-muted" x-text="t.factsDesc">Vendas, Compras, Devoluções, NF-e e Estoque</p>
       </div>
       <div class="rounded-xl border border-subtle bg-surface p-5 space-y-1">
         <p class="type-badge font-mono text-ink-secondary" x-text="t.pagesLabel">Páginas do Relatório</p>
         <p class="font-display text-2xl sm:text-3xl font-bold text-semantic-success tabular-kpi">3</p>
-        <p class="text-xs sm:text-sm text-ink-muted" x-text="t.pagesDesc">Estratégico, Operacional e Faturamento</p>
+        <p class="type-meta text-ink-muted" x-text="t.pagesDesc">Estratégico, Operacional e Faturamento</p>
       </div>
       <div class="rounded-xl border border-subtle bg-surface p-5 space-y-1">
         <p class="type-badge font-mono text-ink-secondary" x-text="t.rawLabel">Bases CSV</p>
         <p class="font-display text-2xl sm:text-3xl font-bold text-ink tabular-kpi" x-text="t.rawCount">24 CSVs</p>
-        <p class="text-xs sm:text-sm text-ink-muted" x-text="t.rawDesc">Ingestão parametrizada via Power Query M</p>
+        <p class="type-meta text-ink-muted" x-text="t.rawDesc">Ingestão parametrizada via Power Query M</p>
       </div>
     </section>
 
@@ -156,8 +160,8 @@
         Estrutura Dimensional: 8 Dimensões e 9 Tabelas Fato
       </h3>
       <div class="overflow-x-auto rounded-xl border border-subtle bg-surface">
-        <table class="w-full text-left text-xs sm:text-sm">
-          <thead class="border-b border-subtle bg-elevated text-ink-secondary font-mono uppercase text-xs">
+        <table class="w-full text-left">
+          <thead class="border-b border-subtle bg-elevated text-ink-secondary font-mono type-badge">
             <tr>
               <th class="px-4 py-3.5" x-text="t.colTable">Tabela</th>
               <th class="px-4 py-3.5" x-text="t.colType">Papel no Modelo</th>
@@ -168,12 +172,12 @@
             <template x-for="row in t.tables" :key="row.name">
               <tr class="hover:bg-elevated transition-colors">
                 <td
-                  class="px-4 py-3 font-mono"
+                  class="px-4 py-3 type-code"
                   :class="row.isFact ? 'text-accent-link font-semibold' : 'text-ink font-medium'"
                   x-text="row.name"
                 ></td>
-                <td class="px-4 py-3" x-text="row.type"></td>
-                <td class="px-4 py-3 font-mono text-xs text-ink-muted" x-text="row.keys"></td>
+                <td class="px-4 py-3 type-meta" x-text="row.type"></td>
+                <td class="px-4 py-3 type-code text-ink-muted" x-text="row.keys"></td>
               </tr>
             </template>
           </tbody>
@@ -184,16 +188,16 @@
     <!-- Medidas DAX -->
     <section class="space-y-4">
       <h3 class="type-h2 font-display text-ink">
-        <span x-text="t.daxHeadingPrefix">Principais Medidas DAX em</span> <code class="font-mono text-base text-accent-link">_Medidas.tmdl</code>
+        <span x-text="t.daxHeadingPrefix">Principais Medidas DAX em</span> <code class="type-code text-accent-link">_Medidas.tmdl</code>
       </h3>
 
       <div class="space-y-4">
         <template x-for="measure in t.measures" :key="measure.name">
-          <article class="rounded-xl border border-subtle bg-surface p-5 space-y-3">
-            <p class="text-xs font-mono font-semibold" :class="measureAccentClass(measure.accent)">
+          <article class="rounded-xl border border-subtle bg-surface p-5 sm:p-6 space-y-3">
+            <p class="type-badge font-mono" :class="measureAccentClass(measure.accent)">
               <span x-text="measure.folder"></span> &bull; <span x-text="measure.name"></span>
             </p>
-            <p class="text-sm text-ink-secondary leading-relaxed" x-text="measure.why"></p>
+            <p class="type-body text-ink-secondary" x-text="measure.why"></p>
             <pre class="overflow-x-auto rounded-lg bg-code-bg p-4 type-code text-ink border border-subtle"><code x-text="measure.code"></code></pre>
           </article>
         </template>
@@ -203,7 +207,7 @@
     <div class="flex justify-start pt-1">
       <a
         href="../../../index.html#case/01-lh-nautical"
-        class="touch-target inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-subtle bg-surface text-ink-secondary hover:border-accent-amber hover:text-accent-link transition-colors"
+        class="touch-target inline-flex items-center gap-2 px-3.5 py-2 rounded-lg type-meta font-medium border border-subtle bg-surface text-ink-secondary hover:border-accent-amber hover:text-accent-link transition-colors"
       >
         <i data-lucide="arrow-left" class="w-4 h-4 text-accent-link"></i>
         <span x-text="t.backPortfolioBtn">Voltar ao Portfólio</span>

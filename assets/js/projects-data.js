@@ -27,8 +27,8 @@
  *     en: { context: '...', solution: '...', findings: '...', howToTest: '...' }
  *   },
  *   questions: {
- *     pt: [{ page: 'Estratégico', question: '...', answer: '...' }],
- *     en: [{ page: 'Strategic', question: '...', answer: '...' }]
+ *     pt: [{ page: 'Estratégico', question: '...', answer: '...', reasoning: '...' }],
+ *     en: [{ page: 'Strategic', question: '...', answer: '...', reasoning: '...' }]
  *   },
  *   kpis: [
  *     { value: { pt: 'R$ 10 Mi', en: 'R$ 10M' }, label: { pt: 'Receita Líq.', en: 'Net Revenue' }, accent: 'gold' }
@@ -85,6 +85,7 @@ window.PORTFOLIO_CONFIG = {
       starSolutionTitle: 'Como Construí',
       starFindingsTitle: 'O Que Descobri',
       questionsSectionTitle: 'Perguntas Que o Painel Responde',
+      questionReasoningLabel: 'Como analisei',
       tipLabel: 'Como explorar',
       stageBadge: 'Palco Interativo 16:9',
       facadeEyebrow: 'Preview Executivo • Power BI',
@@ -135,6 +136,7 @@ window.PORTFOLIO_CONFIG = {
       starSolutionTitle: 'How I Built It',
       starFindingsTitle: 'What I Found',
       questionsSectionTitle: 'Questions Answered by the Dashboard',
+      questionReasoningLabel: 'How I analyzed it',
       tipLabel: 'How to explore',
       stageBadge: '16:9 Interactive Stage',
       facadeEyebrow: 'Executive Preview • Power BI',
@@ -208,41 +210,53 @@ window.PORTFOLIO_CONFIG = {
         pt: [
           {
             page: 'Estratégico',
-            question: 'Quanto sobra de lucro real após impostos, devoluções e custo, e qual canal puxa o resultado?',
+            question: 'Quanto sobra de lucro real, qual canal puxa a receita e existe sazonalidade?',
             answer:
-              'Cruzei a evolução mensal de receita versus lucro com o faturamento por canal e a matriz entre lojas físicas e armazéns, revelando margem próxima de 27% e forte retomada no último trimestre.'
+              'Sobram R$ 302,4 Mi de lucro líquido com margem estável perto de 27% nas 6 unidades. O e-commerce gera cerca de 70% da receita e a demanda segue forte sazonalidade náutica, com pico no verão em dezembro e janeiro e vale no inverno em julho.',
+            reasoning:
+              'Cruzei receita bruta, ICMS, IPI, devoluções concluídas e CMV na curva mensal e na matriz entre armazéns e lojas físicas.'
           },
           {
             page: 'Operacional',
-            question: 'Onde estão os gargalos de emissão de NF-e e qual é o ritmo de vendas no balcão?',
+            question: 'Onde estão os gargalos de NF-e, quais dias vendem mais e quem são os clientes mais fiéis?',
             answer:
-              'Isolei os pedidos pagos ou confirmados sem nota emitida, comparei a média diária das lojas por dia da semana e listei os 10 clientes fiéis que compram em 13 ou mais categorias náuticas.'
+              'Quase 18% dos pedidos pagos ou confirmados seguem sem nota emitida, gargalo que se repete em 2026. As vendas no balcão mantêm constância semanal com picos de quarta, sexta e sábado, e os 10 clientes mais fiéis compram em todas as 14 categorias com ticket acima de R$ 36,5 mil.',
+            reasoning:
+              'Comparei pedidos pagos com notas fiscais autorizadas, medi a média diária presencial por dia da semana e ranqueei clientes por variedade de categorias.'
           },
           {
             page: 'Faturamento',
-            question: 'Como os clientes pagam, quais categorias lideram e o caixa fecha antes dos fornecedores?',
+            question: 'O que mais pesa na DRE, quais categorias lideram e o caixa fecha antes dos fornecedores?',
             answer:
-              'Quebrei a receita por meio de pagamento e pelas 14 categorias, detalhei ICMS e IPI por unidade e calculei o prazo médio de recebimento frente ao pagamento a fornecedores.'
+              'Impostos levam cerca de 21% da receita bruta, enquanto devoluções ficam abaixo de 1%. Hélices lideram com R$ 107 Mi líquidos, os 6 meios de pagamento se equilibram perto de 17% cada e o ciclo financeiro fecha com 32 dias de folga no caixa.',
+            reasoning:
+              'Abri a DRE por unidade, categoria e meio de pagamento e calculei a diferença entre o prazo médio de recebimento em meio dia e o pagamento a fornecedores em 33 dias.'
           }
         ],
         en: [
           {
             page: 'Strategic',
-            question: 'How much real profit remains after taxes, returns, and COGS, and which channel leads?',
+            question: 'How much real profit remains, which channel leads revenue, and is there seasonality?',
             answer:
-              'I tracked monthly revenue versus profit alongside channel share and a store-versus-warehouse matrix, highlighting a margin near 27% and a fourth-quarter surge above R$ 94M a month.'
+              'Net profit reaches R$ 302.4M with a steady margin near 27% across all 6 business units. E-commerce drives roughly 70% of revenue and demand follows sharp marine seasonality, peaking in summer across December and January and dipping in winter in July.',
+            reasoning:
+              'I combined gross revenue, ICMS, IPI, completed returns, and COGS across the monthly trend and the warehouse-versus-store matrix.'
           },
           {
             page: 'Operational',
-            question: 'Where are fiscal invoice bottlenecks building up and how do physical stores perform daily?',
+            question: 'Where are NF-e bottlenecks, which weekdays sell best, and who are the most loyal buyers?',
             answer:
-              'I isolated paid or confirmed orders without an issued NF-e, mapped average store sales by weekday, and ranked the top 10 loyal customers buying across 13 or more marine categories.'
+              'Nearly 18% of paid or confirmed orders still lack an issued invoice, a recurring bottleneck into 2026. Store sales stay consistent all week with peaks on Wednesday, Friday, and Saturday, while the top 10 loyal clients buy across all 14 categories with tickets above R$ 36.5K.',
+            reasoning:
+              'I cross-checked paid orders against authorized invoices, measured daily store revenue by weekday, and ranked clients by category breadth.'
           },
           {
             page: 'Billing',
-            question: 'Which payment methods and categories lead revenue, and does cash arrive before supplier bills?',
+            question: 'What weighs most on P&L, which categories lead, and does cash arrive before supplier bills?',
             answer:
-              'I broke down revenue by payment method and all 14 categories, detailed ICMS and IPI taxes by unit, and compared weighted customer collection days against supplier payment terms.'
+              'Taxes take around 21% of gross revenue while returns stay under 1%. Propellers lead net sales at R$ 107M, all 6 payment methods balance near 17% each, and the cash cycle closes with 32 days of working-capital cushion.',
+            reasoning:
+              'I broke down P&L by unit, category, and payment method and subtracted the 33-day supplier payment term from the half-day customer collection average.'
           }
         ]
       },

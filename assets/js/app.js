@@ -111,7 +111,13 @@ document.addEventListener('alpine:init', () => {
       const qs = this.currentProject && this.currentProject.questions;
       if (!qs) return [];
       const localized = qs[this.lang] || qs.pt || [];
-      return Array.isArray(localized) ? localized : [];
+      if (!Array.isArray(localized)) return [];
+      return localized.map((item) => ({
+        page: item.page || '',
+        question: item.question || '',
+        answer: item.answer || '',
+        reasoning: item.reasoning || ''
+      }));
     },
 
     get currentKpis() {

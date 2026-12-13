@@ -130,9 +130,9 @@
       <!-- Catálogo dinâmico de projetos -->
       <section id="catalogo-projetos" class="space-y-5" aria-label="Catálogo de projetos">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2 type-badge font-mono text-ink-secondary">
-            <i data-lucide="folder-kanban" class="w-4 h-4 text-accent-link"></i>
-            <span x-text="t.catalogLabel">Projetos do Portfólio</span>
+          <div class="flex items-center gap-2.5">
+            <i data-lucide="folder-kanban" class="w-5 h-5 text-accent-link"></i>
+            <h2 class="type-h2 font-display text-ink" x-text="t.catalogLabel">Projetos do Portfólio</h2>
           </div>
           <span
             class="type-meta font-mono text-ink-muted"
@@ -152,24 +152,24 @@
                   class="inline-block type-badge font-mono text-accent-link"
                   x-text="projectCategory(project)"
                 ></span>
-                <h2 class="type-h3 font-display text-ink group-hover:text-accent-link transition-colors" x-text="projectTabLabel(project)"></h2>
+                <h3 class="type-h3 font-display text-ink group-hover:text-accent-link transition-colors" x-text="projectTabLabel(project)"></h3>
                 <p
                   x-show="projectSummary(project)"
                   x-text="projectSummary(project)"
-                  class="text-sm text-ink-secondary leading-relaxed"
+                  class="type-body text-ink-secondary"
                 ></p>
               </div>
 
               <div class="flex items-center justify-between gap-3 pt-4 border-t border-subtle">
-                <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs sm:text-sm">
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 type-meta">
                   <template x-for="kpi in projectPreviewKpis(project)" :key="project.id + '-' + kpi.label">
                     <span class="inline-flex items-baseline gap-1.5">
                       <strong class="font-display font-bold tabular-kpi" :class="kpiAccentClass(kpi.accent)" x-text="kpi.value"></strong>
-                      <span class="text-ink-muted text-xs" x-text="kpi.label"></span>
+                      <span class="text-ink-muted" x-text="kpi.label"></span>
                     </span>
                   </template>
                 </div>
-                <span class="shrink-0 inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-accent-link group-hover:text-accent-link-hover">
+                <span class="shrink-0 inline-flex items-center gap-1.5 type-meta font-semibold text-accent-link group-hover:text-accent-link-hover">
                   <span x-text="t.goToProjectBtn">Abrir case</span>
                   <i data-lucide="arrow-right" class="w-4 h-4"></i>
                 </span>
@@ -188,7 +188,7 @@
           <button
             type="button"
             @click="goHome()"
-            class="touch-target inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-ink bg-surface border border-subtle hover:border-accent-amber hover:text-accent-link transition-colors"
+            class="touch-target inline-flex items-center gap-2 px-3.5 py-2 rounded-lg type-meta font-medium text-ink bg-surface border border-subtle hover:border-accent-amber hover:text-accent-link transition-colors"
           >
             <i data-lucide="arrow-left" class="w-4 h-4 text-accent-link"></i>
             <span x-text="t.backToProjectsBtn">Voltar aos projetos</span>
@@ -238,7 +238,7 @@
               :href="currentProject.pbipFolderUrl"
               target="_blank"
               rel="noopener noreferrer"
-              class="touch-target inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-subtle bg-canvas text-ink-secondary hover:border-accent-amber hover:text-ink transition-colors"
+              class="touch-target inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg type-meta font-medium border border-subtle bg-canvas text-ink-secondary hover:border-accent-amber hover:text-ink transition-colors"
             >
               <i data-lucide="folder-git-2" class="w-4 h-4 text-accent-link"></i>
               <span x-text="t.auditPbipBtn">Código .pbip no GitHub</span>
@@ -249,7 +249,7 @@
               :href="currentProject.projectReadmeUrl"
               target="_blank"
               rel="noopener noreferrer"
-              class="touch-target inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-subtle bg-canvas text-ink-secondary hover:border-accent-amber hover:text-ink transition-colors"
+              class="touch-target inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg type-meta font-medium border border-subtle bg-canvas text-ink-secondary hover:border-accent-amber hover:text-ink transition-colors"
             >
               <i data-lucide="file-text" class="w-4 h-4 text-ink-secondary"></i>
               <span x-text="t.auditReadmeBtn">README do Projeto</span>
@@ -260,7 +260,7 @@
               :href="currentProject.dataFolderUrl"
               target="_blank"
               rel="noopener noreferrer"
-              class="touch-target inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-subtle bg-canvas text-ink-secondary hover:border-accent-amber hover:text-ink transition-colors"
+              class="touch-target inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg type-meta font-medium border border-subtle bg-canvas text-ink-secondary hover:border-accent-amber hover:text-ink transition-colors"
             >
               <i data-lucide="file-spreadsheet" class="w-4 h-4 text-accent-link"></i>
               <span x-text="t.auditDataBtn">Bases CSV</span>
@@ -269,7 +269,7 @@
             <a
               x-show="isValidLink(currentProject.docHtmlPath)"
               :href="currentProject.docHtmlPath"
-              class="touch-target inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-subtle bg-canvas text-ink-secondary hover:border-accent-amber hover:text-ink transition-colors"
+              class="touch-target inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg type-meta font-medium border border-subtle bg-canvas text-ink-secondary hover:border-accent-amber hover:text-ink transition-colors"
             >
               <i data-lucide="book-open" class="w-4 h-4 text-accent-link"></i>
               <span x-text="t.auditDocBtn">Documentação do Modelo</span>
@@ -282,21 +282,21 @@
           x-show="currentBusinessContext.aboutBusiness || currentBusinessContext.aboutData"
           class="rounded-xl border border-subtle bg-surface p-5 sm:p-6 space-y-4"
         >
-          <h2 class="type-h3 font-display text-ink" x-text="t.businessTitle">Sobre o Negócio e os Dados</h2>
+          <h2 class="type-h2 font-display text-ink" x-text="t.businessTitle">Sobre o Negócio e os Dados</h2>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
             <div x-show="currentBusinessContext.aboutBusiness" class="space-y-2">
               <div class="flex items-center gap-2 text-accent-link type-badge font-mono">
                 <i data-lucide="building-2" class="w-4 h-4"></i>
                 <span x-text="t.businessLabel">O Negócio</span>
               </div>
-              <p class="text-sm sm:text-base text-ink-secondary leading-[1.65]" x-text="currentBusinessContext.aboutBusiness"></p>
+              <p class="type-body text-ink-secondary" x-text="currentBusinessContext.aboutBusiness"></p>
             </div>
             <div x-show="currentBusinessContext.aboutData" class="space-y-2">
               <div class="flex items-center gap-2 text-accent-link type-badge font-mono">
                 <i data-lucide="database" class="w-4 h-4"></i>
                 <span x-text="t.dataScopeLabel">A Base de Dados</span>
               </div>
-              <p class="text-sm sm:text-base text-ink-secondary leading-[1.65]" x-text="currentBusinessContext.aboutData"></p>
+              <p class="type-body text-ink-secondary" x-text="currentBusinessContext.aboutData"></p>
             </div>
           </div>
         </section>
@@ -308,7 +308,7 @@
               <i data-lucide="alert-circle" class="w-4 h-4"></i>
               <h3 x-text="t.starContextTitle">O Contexto</h3>
             </div>
-            <p class="text-sm sm:text-base text-ink-secondary leading-[1.65]" x-text="currentStory.context"></p>
+            <p class="type-body text-ink-secondary" x-text="currentStory.context"></p>
           </article>
 
           <article class="rounded-xl border border-subtle bg-surface p-5 sm:p-6 space-y-3">
@@ -316,7 +316,7 @@
               <i data-lucide="cpu" class="w-4 h-4"></i>
               <h3 x-text="t.starSolutionTitle">Como Construí</h3>
             </div>
-            <p class="text-sm sm:text-base text-ink-secondary leading-[1.65]" x-text="currentStory.solution"></p>
+            <p class="type-body text-ink-secondary" x-text="currentStory.solution"></p>
           </article>
 
           <article class="rounded-xl border border-subtle bg-surface p-5 sm:p-6 space-y-3">
@@ -324,15 +324,15 @@
               <i data-lucide="trending-up" class="w-4 h-4"></i>
               <h3 x-text="t.starFindingsTitle">O Que Descobri</h3>
             </div>
-            <p class="text-sm sm:text-base text-ink-secondary leading-[1.65]" x-text="currentStory.findings"></p>
+            <p class="type-body text-ink-secondary" x-text="currentStory.findings"></p>
           </article>
         </div>
 
         <!-- Perguntas Que o Painel Responde -->
         <section x-show="currentQuestions.length > 0" class="space-y-4">
-          <div class="flex items-center gap-2 text-ink-secondary type-badge font-mono">
-            <i data-lucide="help-circle" class="w-4 h-4 text-accent-link"></i>
-            <h2 x-text="t.questionsSectionTitle">Perguntas Que o Painel Responde</h2>
+          <div class="flex items-center gap-2.5">
+            <i data-lucide="help-circle" class="w-5 h-5 text-accent-link"></i>
+            <h2 class="type-h2 font-display text-ink" x-text="t.questionsSectionTitle">Perguntas Que o Painel Responde</h2>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
@@ -343,7 +343,11 @@
                   x-text="item.page"
                 ></span>
                 <h3 class="type-h4 font-display text-ink" x-text="item.question"></h3>
-                <p class="text-sm sm:text-base text-ink-secondary leading-[1.65]" x-text="item.answer"></p>
+                <p class="type-body text-ink-secondary" x-text="item.answer"></p>
+                <div x-show="item.reasoning" class="pt-3 mt-auto border-t border-subtle space-y-1">
+                  <span class="block type-badge font-mono text-ink-muted" x-text="t.questionReasoningLabel">Como analisei</span>
+                  <p class="type-meta text-ink-muted" x-text="item.reasoning"></p>
+                </div>
               </article>
             </template>
           </div>
@@ -352,7 +356,7 @@
         <!-- Barra de dica "Como explorar" -->
         <div class="rounded-xl bg-accent-surface border border-accent-border border-l-4 border-l-accent-yellow px-4 sm:px-5 py-3.5 flex items-start sm:items-center gap-3">
           <i data-lucide="mouse-pointer-click" class="w-4 h-4 text-accent-link shrink-0 mt-0.5 sm:mt-0"></i>
-          <p class="text-xs sm:text-sm text-ink leading-relaxed">
+          <p class="type-meta text-ink">
             <strong class="text-accent-link font-semibold" x-text="t.tipLabel">Como explorar</strong>
             <span class="text-ink-muted mx-1.5">—</span>
             <span class="text-ink-secondary" x-text="currentStory.howToTest"></span>
@@ -479,7 +483,7 @@
           <button
             type="button"
             @click="goHome()"
-            class="touch-target inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-subtle bg-surface text-ink-secondary hover:border-accent-amber hover:text-accent-link transition-colors"
+            class="touch-target inline-flex items-center gap-2 px-3.5 py-2 rounded-lg type-meta font-medium border border-subtle bg-surface text-ink-secondary hover:border-accent-amber hover:text-accent-link transition-colors"
           >
             <i data-lucide="arrow-left" class="w-4 h-4 text-accent-link"></i>
             <span x-text="t.backToProjectsBtn">Voltar aos projetos</span>

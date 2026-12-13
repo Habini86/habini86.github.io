@@ -55,26 +55,33 @@ document.addEventListener('alpine:init', () => {
       introSuffix:
         'em um modelo Star Schema pronto para responder perguntas de margem, operação e fluxo de caixa sem depender de planilhas soltas.',
       businessHeading: 'O Negócio e as Páginas do Painel',
+      questionReasoningLabel: 'Como analisei',
       businessSummary:
         'A LH Nautical vende peças e equipamentos náuticos em 14 categorias e 12 marcas para clientes pessoa física e jurídica. A base cobre 7 anos entre 2020 e 2026 com 3 lojas físicas, 3 armazéns regionais e o canal de e-commerce, que concentra cerca de 70% da receita.',
       pagesOverview: [
         {
           name: 'Estratégico',
-          question: 'Quanto sobra de lucro real após impostos, devoluções e custo das mercadorias?',
-          visuals:
-            'Reúne a curva mensal de faturamento versus lucro, participação por canal, matriz de unidades entre lojas e armazéns e os cartões de pedidos, itens e clientes ativos.'
+          question: 'Quanto sobra de lucro real, qual canal puxa a receita e existe sazonalidade?',
+          answer:
+            'Sobram R$ 302,4 Mi de lucro líquido com margem estável perto de 27% nas 6 unidades. O e-commerce gera cerca de 70% da receita e a demanda segue forte sazonalidade náutica, com pico no verão em dezembro e janeiro e vale no inverno em julho.',
+          reasoning:
+            'Cruzei receita bruta, ICMS, IPI, devoluções concluídas e CMV na curva mensal e na matriz entre armazéns e lojas físicas.'
         },
         {
           name: 'Operacional',
-          question: 'Onde estão os atrasos de NF-e e qual é o ritmo diário do balcão?',
-          visuals:
-            'Cruza pedidos pagos ou confirmados com notas autorizadas para expor mais de 7,3 mil pendências, mostra a média diária de vendas por dia da semana e lista os 10 clientes fiéis presentes em 13 ou mais categorias.'
+          question: 'Onde estão os gargalos de NF-e, quais dias vendem mais e quem são os clientes mais fiéis?',
+          answer:
+            'Quase 18% dos pedidos pagos ou confirmados seguem sem nota emitida, gargalo que se repete em 2026. As vendas no balcão mantêm constância semanal com picos de quarta, sexta e sábado, e os 10 clientes mais fiéis compram em todas as 14 categorias com ticket acima de R$ 36,5 mil.',
+          reasoning:
+            'Comparei pedidos pagos com notas fiscais autorizadas, medi a média diária presencial por dia da semana e ranqueei clientes por variedade de categorias.'
         },
         {
           name: 'Faturamento',
-          question: 'Como os clientes pagam, quais categorias lideram e como fecha o ciclo de caixa?',
-          visuals:
-            'Detalha faturamento por meio de pagamento, receita líquida pelas 14 categorias, matriz de ICMS e IPI por unidade e prazos médios ponderados de recebimento e pagamento.'
+          question: 'O que mais pesa na DRE, quais categorias lideram e o caixa fecha antes dos fornecedores?',
+          answer:
+            'Impostos levam cerca de 21% da receita bruta, enquanto devoluções ficam abaixo de 1%. Hélices lideram com R$ 107 Mi líquidos, os 6 meios de pagamento se equilibram perto de 17% cada e o ciclo financeiro fecha com 32 dias de folga no caixa.',
+          reasoning:
+            'Abri a DRE por unidade, categoria e meio de pagamento e calculei a diferença entre o prazo médio de recebimento em meio dia e o pagamento a fornecedores em 33 dias.'
         }
       ],
       dimensionsLabel: 'Dimensões',
@@ -167,26 +174,33 @@ document.addEventListener('alpine:init', () => {
       introSuffix:
         'into a Star Schema semantic model built to answer margin, operations, and cash cycle questions without relying on manual spreadsheets.',
       businessHeading: 'The Business and Report Pages',
+      questionReasoningLabel: 'How I analyzed it',
       businessSummary:
         'LH Nautical retails marine equipment and parts across 14 categories and 12 brands to both individual and corporate buyers. The dataset covers 7 years from 2020 to 2026 across 3 physical stores, 3 regional warehouses, and an e-commerce channel that drives roughly 70% of revenue.',
       pagesOverview: [
         {
           name: 'Strategic',
-          question: 'How much real net profit remains after taxes, returns, and product costs?',
-          visuals:
-            'Brings together monthly revenue versus profit curves, channel share, a store-versus-warehouse profitability matrix, and order, item, and active customer KPIs.'
+          question: 'How much real profit remains, which channel leads revenue, and is there seasonality?',
+          answer:
+            'Net profit reaches R$ 302.4M with a steady margin near 27% across all 6 business units. E-commerce drives roughly 70% of revenue and demand follows sharp marine seasonality, peaking in summer across December and January and dipping in winter in July.',
+          reasoning:
+            'I combined gross revenue, ICMS, IPI, completed returns, and COGS across the monthly trend and the warehouse-versus-store matrix.'
         },
         {
           name: 'Operational',
-          question: 'Where are fiscal invoice bottlenecks building up and how do stores perform daily?',
-          visuals:
-            'Cross-checks paid or confirmed orders against authorized invoices to expose over 7.3K pending orders, tracks average store sales by weekday, and ranks top 10 customers buying in 13 or more categories.'
+          question: 'Where are NF-e bottlenecks, which weekdays sell best, and who are the most loyal buyers?',
+          answer:
+            'Nearly 18% of paid or confirmed orders still lack an issued invoice, a recurring bottleneck into 2026. Store sales stay consistent all week with peaks on Wednesday, Friday, and Saturday, while the top 10 loyal clients buy across all 14 categories with tickets above R$ 36.5K.',
+          reasoning:
+            'I cross-checked paid orders against authorized invoices, measured daily store revenue by weekday, and ranked clients by category breadth.'
         },
         {
           name: 'Billing',
-          question: 'How do customers pay, which categories lead, and how does the cash cycle close?',
-          visuals:
-            'Breaks down revenue by payment method, net revenue across all 14 categories, a tax matrix for ICMS and IPI by unit, and weighted collection versus supplier payment days.'
+          question: 'What weighs most on P&L, which categories lead, and does cash arrive before supplier bills?',
+          answer:
+            'Taxes take around 21% of gross revenue while returns stay under 1%. Propellers lead net sales at R$ 107M, all 6 payment methods balance near 17% each, and the cash cycle closes with 32 days of working-capital cushion.',
+          reasoning:
+            'I broke down P&L by unit, category, and payment method and subtracted the 33-day supplier payment term from the half-day customer collection average.'
         }
       ],
       dimensionsLabel: 'Dimensions',

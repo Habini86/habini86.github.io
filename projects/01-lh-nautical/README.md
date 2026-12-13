@@ -24,16 +24,19 @@
 ## 3. Perguntas Que o Painel Responde
 
 ### Página Estratégico
-- **Pergunta principal:** quanto sobra de lucro líquido real após impostos, devoluções e custo das mercadorias, e qual canal puxa o resultado?
-- **Como respondi nos visuais:** montei a curva mensal de faturamento bruto, líquido e lucro, o gráfico de faturamento por canal comparando e-commerce e loja física, a matriz de performance separando lojas físicas e armazéns por receita, lucro e margem, e os cartões executivos de pedidos, itens vendidos, ticket médio e clientes ativos.
+- **Pergunta principal:** quanto sobra de lucro real, qual canal puxa a receita e existe sazonalidade?
+- **Descoberta:** sobram **R$ 302,4 Mi de lucro líquido** com margem estável perto de **27%** nas 6 unidades. O e-commerce gera cerca de **70%** da receita e a demanda segue forte sazonalidade náutica, com pico no verão em dezembro e janeiro e vale no inverno em julho.
+- **Como analisei:** cruzei receita bruta, ICMS, IPI, devoluções concluídas e CMV na curva mensal e na matriz entre armazéns e lojas físicas.
 
 ### Página Operacional
-- **Pergunta principal:** onde estão os gargalos de emissão de NF-e e qual é o ritmo de vendas no balcão ao longo da semana?
-- **Como respondi nos visuais:** cruzei pedidos pagos ou confirmados com as notas autorizadas para exibir a divisão entre notas emitidas e pendentes, tracei a média diária de vendas POS por dia da semana e listei os 10 clientes mais fiéis que compram em 13 ou mais categorias náuticas.
+- **Pergunta principal:** onde estão os gargalos de NF-e, quais dias vendem mais e quem são os clientes mais fiéis?
+- **Descoberta:** quase **18%** dos pedidos pagos ou confirmados seguem sem nota emitida, gargalo que se repete em 2026. As vendas no balcão mantêm constância semanal com picos de quarta, sexta e sábado, e os 10 clientes mais fiéis compram em todas as **14 categorias** com ticket acima de **R$ 36,5 mil**.
+- **Como analisei:** comparei pedidos pagos com notas fiscais autorizadas, medi a média diária presencial por dia da semana e ranqueei clientes por variedade de categorias.
 
 ### Página Faturamento
-- **Pergunta principal:** como os clientes pagam, quais categorias geram mais receita líquida e o caixa recebe antes de pagar fornecedores?
-- **Como respondi nos visuais:** quebrei o faturamento bruto pelos meios de pagamento como Pix, cartão de crédito, débito, boleto, dinheiro e transferência, ranqueei as 14 categorias por receita líquida, montei a matriz de faturamento bruto, impostos e líquido por unidade e coloquei no topo os indicadores de prazo médio de recebimento, prazo de fornecedores e diferença no fluxo de caixa.
+- **Pergunta principal:** o que mais pesa na DRE, quais categorias lideram e o caixa fecha antes dos fornecedores?
+- **Descoberta:** impostos levam cerca de **21%** da receita bruta, enquanto devoluções ficam abaixo de **1%**. Hélices lideram com **R$ 107 Mi líquidos**, os 6 meios de pagamento se equilibram perto de **17%** cada e o ciclo financeiro fecha com **32 dias de folga no caixa**.
+- **Como analisei:** abri a DRE por unidade, categoria e meio de pagamento e calculei a diferença entre o prazo médio de recebimento em meio dia e o pagamento a fornecedores em 33 dias.
 
 ---
 

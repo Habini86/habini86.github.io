@@ -178,7 +178,7 @@ button:focus-visible,
 }
 
 .type-body {
-  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.1875rem);
   line-height: 1.65;
   font-weight: 400;
 }
