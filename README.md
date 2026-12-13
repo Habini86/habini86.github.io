@@ -32,7 +32,7 @@ A vitrine foi desenhada para que **Tech Leads, Gestores de BI e Recrutadores** e
    - **Explique o negócio antes dos números:** cada projeto inclui resumo no catálogo e um bloco **Sobre o Negócio e os Dados** explicando o ramo da empresa, o recorte temporal e o tamanho das tabelas.
    - **Use verbos de ação em primeira pessoa:** nos cards **O Contexto**, **Como Construí** e **O Que Descobri**, conte o que você tratou, modelou, cruzou e descobriu, evitando listas soltas de palavras-chave.
    - **Mapeie perguntas reais dos visuais:** adicione o bloco **Perguntas Que o Painel Responde** conectando cada página do relatório às decisões de negócio.
-   - **Evite parênteses explicativos e excesso de decimais no texto corrido:** arredonde percentuais na narrativa como `cerca de 70%` ou `margem próxima de 27%`, deixando os números exatos para os cartões de KPI e tabelas.
+   - **Evite parênteses explicativos e termos literais de gráfico:** arredonde percentuais na narrativa como `cerca de 70%` ou `margem próxima de 27%`, deixando os números exatos para os cartões de KPI e tabelas, e prefira vocabulário natural de negócio como `queda` ou `menor movimento` no lugar de termos literais como `vale`.
 3. **Palco 16:9 com Facade Click-to-Load:**
    - O container `aspect-video` reserva a proporção 16:9 desde o carregamento para evitar deslocamento de layout.
    - Antes do clique no CTA único **`Carregar Dashboard Interativo`**, a capa exibe resumo e os 4 KPIs reais sem montar o `<iframe>`, aplicando `preconnect` no hover ou foco e oferecendo **`Abrir Relatório em Tela Cheia`** no mobile abaixo de `640px`.

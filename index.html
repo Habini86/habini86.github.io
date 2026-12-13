@@ -14,12 +14,12 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./assets/css/style.css?v=20261212" />
+  <link rel="stylesheet" href="./assets/css/style.css?v=20261213" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="./assets/js/tailwind.config.js?v=20261212"></script>
+  <script src="./assets/js/tailwind.config.js?v=20261213"></script>
   <script defer src="https://unpkg.com/lucide@1.89.0/dist/umd/lucide.min.js"></script>
-  <script defer src="./assets/js/projects-data.js?v=20261212"></script>
-  <script defer src="./assets/js/app.js?v=20261212"></script>
+  <script defer src="./assets/js/projects-data.js?v=20261213"></script>
+  <script defer src="./assets/js/app.js?v=20261213"></script>
   <script defer src="https://unpkg.com/alpinejs@3.17.6/dist/cdn.min.js"></script>
 </head>
 <body class="bg-canvas text-ink font-sans min-h-screen flex flex-col antialiased transition-colors duration-200" x-data="portfolioApp" x-cloak>
@@ -283,15 +283,15 @@
           class="rounded-xl border border-subtle bg-surface p-5 sm:p-6 space-y-4"
         >
           <h2 class="type-h2 font-display text-ink" x-text="t.businessTitle">Sobre o Negócio e os Dados</h2>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-            <div x-show="currentBusinessContext.aboutBusiness" class="space-y-2">
+          <div class="cards-subgrid-2">
+            <div x-show="currentBusinessContext.aboutBusiness" class="card-sync-2">
               <div class="flex items-center gap-2 text-accent-link type-badge font-mono">
                 <i data-lucide="building-2" class="w-4 h-4"></i>
                 <span x-text="t.businessLabel">O Negócio</span>
               </div>
               <p class="type-body text-ink-secondary" x-text="currentBusinessContext.aboutBusiness"></p>
             </div>
-            <div x-show="currentBusinessContext.aboutData" class="space-y-2">
+            <div x-show="currentBusinessContext.aboutData" class="card-sync-2">
               <div class="flex items-center gap-2 text-accent-link type-badge font-mono">
                 <i data-lucide="database" class="w-4 h-4"></i>
                 <span x-text="t.dataScopeLabel">A Base de Dados</span>
@@ -302,8 +302,8 @@
         </section>
 
         <!-- Grid Narrativo de 3 colunas -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
-          <article class="rounded-xl border border-subtle bg-surface p-5 sm:p-6 space-y-3">
+        <div class="cards-subgrid-3">
+          <article class="rounded-xl border border-subtle bg-surface p-5 sm:p-6 card-sync-2">
             <div class="flex items-center gap-2 text-semantic-warning type-badge font-mono">
               <i data-lucide="alert-circle" class="w-4 h-4"></i>
               <h3 x-text="t.starContextTitle">O Contexto</h3>
@@ -311,7 +311,7 @@
             <p class="type-body text-ink-secondary" x-text="currentStory.context"></p>
           </article>
 
-          <article class="rounded-xl border border-subtle bg-surface p-5 sm:p-6 space-y-3">
+          <article class="rounded-xl border border-subtle bg-surface p-5 sm:p-6 card-sync-2">
             <div class="flex items-center gap-2 text-accent-link type-badge font-mono">
               <i data-lucide="cpu" class="w-4 h-4"></i>
               <h3 x-text="t.starSolutionTitle">O Trabalho Feito</h3>
@@ -319,7 +319,7 @@
             <p class="type-body text-ink-secondary" x-text="currentStory.solution"></p>
           </article>
 
-          <article class="rounded-xl border border-subtle bg-surface p-5 sm:p-6 space-y-3">
+          <article class="rounded-xl border border-subtle bg-surface p-5 sm:p-6 card-sync-2">
             <div class="flex items-center gap-2 text-semantic-success type-badge font-mono">
               <i data-lucide="trending-up" class="w-4 h-4"></i>
               <h3 x-text="t.starFindingsTitle">O Que Descobri</h3>
@@ -335,11 +335,11 @@
             <h2 class="type-h2 font-display text-ink" x-text="t.questionsSectionTitle">Perguntas Que o Painel Responde</h2>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+          <div class="cards-subgrid-3">
             <template x-for="item in currentQuestions" :key="item.page + '-' + item.question">
-              <article class="rounded-xl border border-subtle bg-surface p-5 sm:p-6 space-y-3 flex flex-col">
+              <article class="rounded-xl border border-subtle bg-surface p-5 sm:p-6 card-sync-3">
                 <span
-                  class="self-start px-2.5 py-0.5 rounded-md type-badge font-mono bg-accent-surface text-accent-link border border-accent-border"
+                  class="card-badge px-2.5 py-0.5 rounded-md type-badge font-mono bg-accent-surface text-accent-link border border-accent-border"
                   x-text="item.page"
                 ></span>
                 <h3 class="type-h4 font-display text-ink" x-text="item.question"></h3>

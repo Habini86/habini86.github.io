@@ -117,6 +117,70 @@ button:focus-visible,
   gap: clamp(1.25rem, 2.5vw, 2rem);
 }
 
+.cards-subgrid-2,
+.cards-subgrid-3,
+.cards-subgrid-4 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.card-sync-2,
+.card-sync-3,
+.card-sync-4 {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+@media (min-width: 768px) {
+  .cards-subgrid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .cards-subgrid-3,
+  .cards-subgrid-4 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  @supports (grid-template-rows: subgrid) {
+    .card-sync-2,
+    .card-sync-3,
+    .card-sync-4 {
+      display: grid;
+      grid-template-rows: subgrid;
+      align-items: center;
+      row-gap: 0.75rem;
+    }
+
+    .card-sync-2 {
+      grid-row: span 2;
+    }
+
+    .card-sync-3 {
+      grid-row: span 3;
+    }
+
+    .card-sync-4 {
+      grid-row: span 4;
+    }
+
+    .card-badge {
+      justify-self: start;
+      align-self: center;
+    }
+
+    .card-footer-sync {
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+  }
+}
+
 .prose-measure {
   max-width: 65ch;
 }

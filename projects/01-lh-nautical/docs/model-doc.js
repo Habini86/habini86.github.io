@@ -64,7 +64,7 @@ document.addEventListener('alpine:init', () => {
           name: 'Estratégico',
           question: 'Quanto sobra de lucro real, qual canal puxa a receita e existe sazonalidade?',
           answer:
-            'Sobram R$ 302,4 Mi de lucro líquido com margem estável perto de 27% nas 6 unidades. O e-commerce gera cerca de 70% da receita e a demanda segue forte sazonalidade náutica, com pico no verão em dezembro e janeiro e vale no inverno em julho.',
+            'Sobram R$ 302,4 Mi de lucro líquido com margem estável perto de 27% nas 6 unidades. O e-commerce gera cerca de 70% da receita e a demanda segue forte sazonalidade náutica, com pico no verão em dezembro e janeiro e menor movimento no inverno em julho.',
           reasoning:
             'Cruzei receita bruta, ICMS, IPI, devoluções concluídas e CMV na curva mensal e na matriz entre armazéns e lojas físicas.'
         },
@@ -98,42 +98,222 @@ document.addEventListener('alpine:init', () => {
       colTable: 'Tabela',
       colType: 'Papel no Modelo',
       colKeys: 'Chaves de Relacionamento em relationships.tmdl',
-      daxHeadingPrefix: 'Principais Medidas DAX em',
-      measures: [
+      daxHeadingPrefix: 'Catálogo Completo das 25 Medidas DAX em',
+      daxSectionIntro:
+        'Organizei todas as 25 medidas do modelo em 5 pastas para separar regras de negócio, cálculos intermediários que alimentam terceiras e formatação dinâmica do painel.',
+      measuresCountSuffix: 'medidas',
+      feedsLabel: 'Alimenta',
+      roleLabels: {
+        visual: 'Exibida no painel',
+        helper: 'Auxiliar de cálculo',
+        format: 'Rótulo e cor dinâmica',
+        audit: 'Apoio analítico'
+      },
+      measureGroups: [
         {
-          folder: 'DRE e Margem Real',
-          name: 'Faturamento_Liquido',
+          folder: '01 - DRE e Margem Real',
           accent: 'amber',
-          why: 'Calculei a receita efetiva que fica na empresa após descontar impostos sobre vendas e devoluções concluídas.',
-          code: 'Faturamento_Liquido =\n    [Faturamento_Bruto] - [Impostos_Vendas] - [Total_Devolucoes]'
+          items: [
+            {
+              name: 'Faturamento_Bruto',
+              role: 'visual',
+              feeds: 'Base para Faturamento_Liquido e Ticket_Medio',
+              why: 'Soma o valor bruto dos itens vendidos antes de qualquer dedução fiscal ou devolução.',
+              code: 'Faturamento_Bruto = SUM(fVendas[line_total])'
+            },
+            {
+              name: 'Impostos_Vendas',
+              role: 'visual',
+              feeds: 'Deduzida em Faturamento_Liquido',
+              why: 'Calcula ICMS e IPI linha a linha sobre o total de cada item vendido.',
+              code: 'Impostos_Vendas =\nSUMX(\n    fVendas,\n    fVendas[line_total] * ((fVendas[icms_rate] + fVendas[ipi_rate]) / 100)\n)'
+            },
+            {
+              name: 'Total_Devolucoes',
+              role: 'visual',
+              feeds: 'Deduzida em Faturamento_Liquido',
+              why: 'Filtra apenas devoluções concluídas para não distorcer o faturamento com pedidos cancelados ou abertos.',
+              code: 'Total_Devolucoes =\nCALCULATE(\n    SUM(fDevolucoes[total_refund_amount]),\n    fDevolucoes[status] = "completed"\n)'
+            },
+            {
+              name: 'Faturamento_Liquido',
+              role: 'visual',
+              feeds: 'Base para Lucro_Liquido_Real e Margem Lucro %',
+              why: 'Entrega a receita efetiva que fica na empresa após descontar impostos e devoluções concluídas.',
+              code: 'Faturamento_Liquido =\n[Faturamento_Bruto] - [Impostos_Vendas] - [Total_Devolucoes]'
+            },
+            {
+              name: 'CMV_Total',
+              role: 'helper',
+              feeds: 'Deduzida para calcular Lucro_Liquido_Real',
+              why: 'Multiplica a quantidade vendida pelo custo unitário da variante em dProduto para apurar o custo das mercadorias.',
+              code: 'CMV_Total =\nSUMX(\n    fVendas,\n    fVendas[quantity] * RELATED(dProduto[cost_price])\n)'
+            },
+            {
+              name: 'Lucro_Liquido_Real',
+              role: 'visual',
+              feeds: 'Numerador de Margem Lucro %',
+              why: 'Subtraí o custo das mercadorias vendidas da receita líquida para chegar ao lucro real.',
+              code: 'Lucro_Liquido_Real =\n[Faturamento_Liquido] - [CMV_Total]'
+            },
+            {
+              name: 'Margem Lucro %',
+              role: 'visual',
+              feeds: '',
+              why: 'Calcula o percentual de lucro sobre o faturamento líquido protegendo divisões por zero.',
+              code: 'Margem Lucro (%) =\nVAR vFatLiquido = [Faturamento_Liquido]\nVAR vLucroLiquido = [Lucro_Liquido_Real]\nRETURN\nIF(\n    ISBLANK(vFatLiquido) || vFatLiquido <= 0,\n    0,\n    DIVIDE(vLucroLiquido, vFatLiquido, 0)\n)'
+            }
+          ]
         },
         {
-          folder: 'DRE e Margem Real',
-          name: 'Margem Lucro %',
-          accent: 'amber',
-          why: 'Medi quanto do faturamento líquido vira lucro real após abater o custo das mercadorias vendidas, protegendo divisões por zero.',
-          code: 'Margem Lucro (%) =\nVAR vFatLiquido = [Faturamento_Liquido]\nVAR vLucroLiquido = [Lucro_Liquido_Real]\nRETURN\nIF(\n    ISBLANK(vFatLiquido) || vFatLiquido <= 0,\n    0,\n    DIVIDE(vLucroLiquido, vFatLiquido, 0)\n)'
-        },
-        {
-          folder: 'Fluxo de Caixa',
-          name: 'PMR_Dias',
+          folder: '02 - Prazos Médios Ponderados — Fluxo de Caixa',
           accent: 'gold',
-          why: 'Descobri em quantos dias em média o pagamento aprovado entra no caixa desde o pedido, ponderando pelo valor de cada parcela.',
-          code: 'PMR_Dias =\nVAR TabPag =\n    FILTER(\n        fPagamentos,\n        NOT(ISBLANK(fPagamentos[paid_at])) && fPagamentos[status] = "approved"\n    )\nRETURN\nDIVIDE(\n    SUMX(\n        TabPag,\n        VAR DataVenda = LOOKUPVALUE(fVendas[placed_at], fVendas[order_id], fPagamentos[order_id])\n        RETURN\n        IF(\n            NOT(ISBLANK(DataVenda)),\n            DATEDIFF(DataVenda, fPagamentos[paid_at], DAY) * fPagamentos[amount],\n            0\n        )\n    ),\n    SUMX(TabPag, fPagamentos[amount]),\n    0\n)'
+          items: [
+            {
+              name: 'PMR_Dias',
+              role: 'visual',
+              feeds: 'Compõe Diferenca_Fluxo_Caixa_Dias',
+              why: 'Apura o prazo médio ponderado pelo valor recebido entre a data do pedido e a aprovação do pagamento.',
+              code: 'PMR_Dias =\nVAR TabPag =\n    FILTER(\n        fPagamentos,\n        NOT(ISBLANK(fPagamentos[paid_at])) && fPagamentos[status] = "approved"\n    )\nRETURN\nDIVIDE(\n    SUMX(\n        TabPag,\n        VAR DataVenda = LOOKUPVALUE(fVendas[placed_at], fVendas[order_id], fPagamentos[order_id])\n        RETURN\n        IF(\n            NOT(ISBLANK(DataVenda)),\n            DATEDIFF(DataVenda, fPagamentos[paid_at], DAY) * fPagamentos[amount],\n            0\n        )\n    ),\n    SUMX(TabPag, fPagamentos[amount]),\n    0\n)'
+            },
+            {
+              name: 'PMPF_Dias',
+              role: 'visual',
+              feeds: 'Compõe Diferenca_Fluxo_Caixa_Dias',
+              why: 'Mede o prazo médio ponderado até a entrega prevista nos pedidos de compra enviados ou recebidos.',
+              code: 'PMPF_Dias =\nVAR TabComp =\n    FILTER(\n        fCompras,\n        NOT(ISBLANK(fCompras[expected_delivery_at])) &&\n        fCompras[status] IN {"received", "partially_received", "sent"}\n    )\nRETURN\nDIVIDE(\n    SUMX(\n        TabComp,\n        DATEDIFF(fCompras[placed_at], fCompras[expected_delivery_at], DAY) * fCompras[total]\n    ),\n    SUMX(TabComp, fCompras[total]),\n    0\n)'
+            },
+            {
+              name: 'Diferenca_Fluxo_Caixa_Dias',
+              role: 'visual',
+              feeds: 'Alimenta Status_Ciclo_Financeiro e Cor_Ciclo_Financeiro',
+              why: 'Mostra quantos dias antes ou depois dos fornecedores o dinheiro das vendas entra em caixa.',
+              code: 'Diferenca_Fluxo_Caixa_Dias =\n[PMR_Dias] - [PMPF_Dias]'
+            }
+          ]
         },
         {
-          folder: 'Curva de Pareto de Devoluções',
-          name: 'Pareto_Acumulado_Devolucoes_%',
-          accent: 'success',
-          why: 'Ordenei os produtos que mais geram reembolso concluído para priorizar onde atuar na qualidade e logística.',
-          code: 'Pareto_Acumulado_Devolucoes_% =\nVAR ValorAtual = [Valor_Devolucao_Produto]\n\nRETURN\nIF(\n    ISBLANK(ValorAtual) || ValorAtual <= 0,\n    BLANK(),\n    VAR TabelaProdutos =\n        ADDCOLUMNS(\n            ALLSELECTED(dProduto[name_products]),\n            "@ValorDev", [Valor_Devolucao_Produto]\n        )\n    VAR TotalGeral = SUMX(TabelaProdutos, [@ValorDev])\n    VAR Acumulado =\n        SUMX(\n            FILTER(\n                TabelaProdutos,\n                [@ValorDev] >= ValorAtual\n            ),\n            [@ValorDev]\n        )\n    RETURN\n    DIVIDE(Acumulado, TotalGeral, 0)\n)'
-        },
-        {
-          folder: 'Auditoria Fiscal',
-          name: 'Pedidos_Pendentes_NFe',
+          folder: '03 - Operacional POS e Auditoria ERP',
           accent: 'amber',
-          why: 'Cruzei pedidos pagos ou confirmados com as notas autorizadas para apontar quantos ainda aguardam emissão de NF-e.',
-          code: 'Pedidos_Pendentes_NFe =\nVAR vPedidosPagos =\n    CALCULATETABLE(\n        VALUES(fVendas[order_id]),\n        fVendas[status] IN {"paid", "confirmed"}\n    )\nVAR vPedidosComNF =\n    VALUES(fNotasFiscais[order_id])\nVAR vPedidosSemNF =\n    EXCEPT(vPedidosPagos, vPedidosComNF)\nRETURN\nCOUNTROWS(vPedidosSemNF)'
+          items: [
+            {
+              name: 'Media_Vendas_Diaria_Real',
+              role: 'visual',
+              feeds: '',
+              why: 'Divide o total de itens vendidos pelos dias reais do período filtrado em dCalendario.',
+              code: 'Media_Vendas_Diaria_Real =\nDIVIDE(\n    SUM(fVendas[quantity]),\n    COUNTROWS(dCalendario),\n    0\n)'
+            },
+            {
+              name: 'Status_Auditoria_ERP',
+              role: 'audit',
+              feeds: '',
+              why: 'Classifica cada pedido selecionado entre processado e pendente de emissão de NF-e para inspeção detalhada.',
+              code: 'Status_Auditoria_ERP =\nVAR TemNF = NOT(ISBLANK(LOOKUPVALUE(fNotasFiscais[nfe_number], fNotasFiscais[order_id], SELECTEDVALUE(fVendas[order_id]))))\nVAR StatusPedido = SELECTEDVALUE(fVendas[status])\nRETURN\nIF(\n    NOT(TemNF) && StatusPedido IN {"paid", "confirmed"},\n    "🚨 PENDENTE: Emitir/Baixar NF-e",\n    "OK - Processado"\n)'
+            }
+          ]
+        },
+        {
+          folder: '04 - Curva de Pareto de Devoluções',
+          accent: 'success',
+          items: [
+            {
+              name: 'Valor_Devolucao_Produto',
+              role: 'helper',
+              feeds: 'Base para calcular Pareto_Acumulado_Devolucoes_%',
+              why: 'Propaga o filtro de pedidos da venda até fDevolucoes via TREATAS para atribuir reembolsos concluídos a cada produto.',
+              code: 'Valor_Devolucao_Produto =\nCALCULATE(\n    SUM(fDevolucoes[total_refund_amount]),\n    fDevolucoes[status] = "completed",\n    TREATAS(VALUES(fVendas[order_id]), fDevolucoes[order_id])\n)'
+            },
+            {
+              name: 'Pareto_Acumulado_Devolucoes_%',
+              role: 'audit',
+              feeds: '',
+              why: 'Ordena o peso acumulado dos produtos com maior valor devolvido para priorizar correções de qualidade e logística.',
+              code: 'Pareto_Acumulado_Devolucoes_% =\nVAR ValorAtual = [Valor_Devolucao_Produto]\n\nRETURN\nIF(\n    ISBLANK(ValorAtual) || ValorAtual <= 0,\n    BLANK(),\n    VAR TabelaProdutos =\n        ADDCOLUMNS(\n            ALLSELECTED(dProduto[name_products]),\n            "@ValorDev", [Valor_Devolucao_Produto]\n        )\n    VAR TotalGeral = SUMX(TabelaProdutos, [@ValorDev])\n    VAR Acumulado =\n        SUMX(\n            FILTER(\n                TabelaProdutos,\n                [@ValorDev] >= ValorAtual\n            ),\n            [@ValorDev]\n        )\n    RETURN\n    DIVIDE(Acumulado, TotalGeral, 0)\n)'
+            }
+          ]
+        },
+        {
+          folder: '05 - Dashboard',
+          accent: 'gold',
+          items: [
+            {
+              name: 'Total_Pedidos',
+              role: 'visual',
+              feeds: 'Denominador de Ticket_Medio',
+              why: 'Conta pedidos únicos na tabela fato de vendas sem duplicar linhas de itens do mesmo pedido.',
+              code: 'Total_Pedidos = DISTINCTCOUNT(fVendas[order_id])'
+            },
+            {
+              name: 'Ticket_Medio',
+              role: 'visual',
+              feeds: '',
+              why: 'Calcula o valor médio bruto por pedido combinando Faturamento_Bruto e Total_Pedidos.',
+              code: 'Ticket_Medio = DIVIDE([Faturamento_Bruto], [Total_Pedidos], 0)'
+            },
+            {
+              name: 'Qtd_Itens_Vendidos',
+              role: 'visual',
+              feeds: '',
+              why: 'Soma o volume físico total de unidades vendidas nos canais digital e presencial.',
+              code: 'Qtd_Itens_Vendidos = SUM(fVendas[quantity])'
+            },
+            {
+              name: 'Clientes_Ativos',
+              role: 'visual',
+              feeds: '',
+              why: 'Conta quantos clientes distintos compraram dentro do recorte selecionado.',
+              code: 'Clientes_Ativos = DISTINCTCOUNT(fVendas[customer_id])'
+            },
+            {
+              name: 'Status_Ciclo_Financeiro',
+              role: 'format',
+              feeds: 'Texto explicativo automático no cartão de ciclo financeiro',
+              why: 'Traduz o saldo de dias do ciclo financeiro em uma frase legível para executivos no cartão do painel.',
+              code: 'Status_Ciclo_Financeiro =\nVAR vCiclo = [Diferenca_Fluxo_Caixa_Dias]\nRETURN\nIF(\n    ISBLANK(vCiclo),\n    BLANK(),\n    IF(\n        vCiclo < 0,\n        "Recebe " & FORMAT(ABS(vCiclo), "0") & " dias antes de pagar fornecedores",\n        "Paga " & FORMAT(vCiclo, "0") & " dias antes de receber dos clientes"\n    )\n)'
+            },
+            {
+              name: 'Cor_Ciclo_Financeiro',
+              role: 'format',
+              feeds: 'Cor condicional no cartão de ciclo financeiro',
+              why: 'Define dinamicamente verde para ciclo favorável e vermelho para saída antecipada de caixa.',
+              code: 'Cor_Ciclo_Financeiro =\nVAR vCiclo = [Diferenca_Fluxo_Caixa_Dias]\nRETURN\nIF(\n    ISBLANK(vCiclo),\n    "#CBD5E1",\n    IF(\n        vCiclo < 0,\n        "#4ADE80",\n        "#F87171"\n    )\n)'
+            },
+            {
+              name: 'Media_Vendas_Dia_Semana_POS',
+              role: 'visual',
+              feeds: '',
+              why: 'Mede o faturamento médio diário exclusivo das lojas físicas para identificar os dias mais fortes do balcão.',
+              code: 'Media_Vendas_Dia_Semana_POS =\nVAR DiasTotaisNoCalendario = DISTINCTCOUNT(dCalendario[Date])\nVAR TotalVendasPOS =\n    CALCULATE(\n        SUM(fVendas[line_total]),\n        fVendas[channel] = "pos"\n    )\nRETURN\nDIVIDE(TotalVendasPOS, DiasTotaisNoCalendario, 0)'
+            },
+            {
+              name: 'Pedidos_Pendentes_NFe',
+              role: 'visual',
+              feeds: '',
+              why: 'Usa EXCEPT entre pedidos pagos ou confirmados e pedidos com nota para isolar pendências fiscais.',
+              code: 'Pedidos_Pendentes_NFe =\nVAR vPedidosPagos =\n    CALCULATETABLE(\n        VALUES(fVendas[order_id]),\n        fVendas[status] IN {"paid", "confirmed"}\n    )\nVAR vPedidosComNF =\n    VALUES(fNotasFiscais[order_id])\nVAR vPedidosSemNF =\n    EXCEPT(vPedidosPagos, vPedidosComNF)\nRETURN\nCOUNTROWS(vPedidosSemNF)'
+            },
+            {
+              name: 'Pedidos_Com_NFe',
+              role: 'visual',
+              feeds: '',
+              why: 'Usa INTERSECT para contabilizar pedidos pagos ou confirmados que já possuem nota fiscal emitida.',
+              code: 'Pedidos_Com_NFe =\nVAR vPedidosPagos =\n    CALCULATETABLE(\n        VALUES(fVendas[order_id]),\n        fVendas[status] IN {"paid", "confirmed"}\n    )\nVAR vPedidosComNF =\n    VALUES(fNotasFiscais[order_id])\nRETURN\nCOUNTROWS(INTERSECT(vPedidosPagos, vPedidosComNF))'
+            },
+            {
+              name: '% Pedidos Com NF-e',
+              role: 'audit',
+              feeds: '',
+              why: 'Calcula a proporção de pedidos com nota fiscal emitida sobre o total de pedidos cadastrados.',
+              code: '% Pedidos Com NF-e =\nVAR TotalPedidos = DISTINCTCOUNT(dPedido[order_id])\nVAR PedidosComNF = DISTINCTCOUNT(fNotasFiscais[order_id])\nRETURN\nDIVIDE(PedidosComNF, TotalPedidos, 0)'
+            },
+            {
+              name: 'Diversidade_Categorias',
+              role: 'visual',
+              feeds: '',
+              why: 'Ativa filtro bidirecional pontual com CROSSFILTER para contar em quantas categorias diferentes cada cliente compra.',
+              code: 'Diversidade_Categorias =\nCALCULATE(\n    DISTINCTCOUNT(dProduto[category_id]),\n    CROSSFILTER(fVendas[product_variant_id], dProduto[id_product_variants], Both)\n)'
+            }
+          ]
         }
       ],
       footerText: 'LH Nautical • Documentação extraída do modelo TMDL versionado no GitHub Pages',
@@ -218,42 +398,222 @@ document.addEventListener('alpine:init', () => {
       colTable: 'Table',
       colType: 'Model Role',
       colKeys: 'Join Keys in relationships.tmdl',
-      daxHeadingPrefix: 'Core DAX Measures in',
-      measures: [
+      daxHeadingPrefix: 'Full Catalog of 25 DAX Measures in',
+      daxSectionIntro:
+        'I organized all 25 semantic measures across 5 folders to separate core business KPIs, intermediate helper calculations that feed downstream metrics, and dynamic report formatting.',
+      measuresCountSuffix: 'measures',
+      feedsLabel: 'Feeds',
+      roleLabels: {
+        visual: 'Shown in visuals',
+        helper: 'Helper measure',
+        format: 'Dynamic label & color',
+        audit: 'Analytical support'
+      },
+      measureGroups: [
         {
-          folder: 'P&L and Real Margin',
-          name: 'Faturamento_Liquido',
+          folder: '01 - P&L and Real Margin',
           accent: 'amber',
-          why: 'I calculated the real net revenue retained after deducting sales taxes and completed customer returns.',
-          code: 'Faturamento_Liquido =\n    [Faturamento_Bruto] - [Impostos_Vendas] - [Total_Devolucoes]'
+          items: [
+            {
+              name: 'Faturamento_Bruto',
+              role: 'visual',
+              feeds: 'Base for Faturamento_Liquido and Ticket_Medio',
+              why: 'Sums gross line-item revenue before any tax deduction or customer return.',
+              code: 'Faturamento_Bruto = SUM(fVendas[line_total])'
+            },
+            {
+              name: 'Impostos_Vendas',
+              role: 'visual',
+              feeds: 'Subtracted in Faturamento_Liquido',
+              why: 'Computes ICMS and IPI row by row across each sold order item.',
+              code: 'Impostos_Vendas =\nSUMX(\n    fVendas,\n    fVendas[line_total] * ((fVendas[icms_rate] + fVendas[ipi_rate]) / 100)\n)'
+            },
+            {
+              name: 'Total_Devolucoes',
+              role: 'visual',
+              feeds: 'Subtracted in Faturamento_Liquido',
+              why: 'Includes only completed returns so open or cancelled requests do not distort net sales.',
+              code: 'Total_Devolucoes =\nCALCULATE(\n    SUM(fDevolucoes[total_refund_amount]),\n    fDevolucoes[status] = "completed"\n)'
+            },
+            {
+              name: 'Faturamento_Liquido',
+              role: 'visual',
+              feeds: 'Base for Lucro_Liquido_Real and Margem Lucro %',
+              why: 'Calculates true net revenue retained after deducting sales taxes and completed returns.',
+              code: 'Faturamento_Liquido =\n[Faturamento_Bruto] - [Impostos_Vendas] - [Total_Devolucoes]'
+            },
+            {
+              name: 'CMV_Total',
+              role: 'helper',
+              feeds: 'Subtracted to compute Lucro_Liquido_Real',
+              why: 'Multiplies sold quantities by variant unit cost from dProduto to obtain total COGS.',
+              code: 'CMV_Total =\nSUMX(\n    fVendas,\n    fVendas[quantity] * RELATED(dProduto[cost_price])\n)'
+            },
+            {
+              name: 'Lucro_Liquido_Real',
+              role: 'visual',
+              feeds: 'Numerator for Margem Lucro %',
+              why: 'Subtracts cost of goods sold from net revenue to arrive at real operating profit.',
+              code: 'Lucro_Liquido_Real =\n[Faturamento_Liquido] - [CMV_Total]'
+            },
+            {
+              name: 'Margem Lucro %',
+              role: 'visual',
+              feeds: '',
+              why: 'Measures net profit margin safely guarding against empty or zero net revenue.',
+              code: 'Margem Lucro (%) =\nVAR vFatLiquido = [Faturamento_Liquido]\nVAR vLucroLiquido = [Lucro_Liquido_Real]\nRETURN\nIF(\n    ISBLANK(vFatLiquido) || vFatLiquido <= 0,\n    0,\n    DIVIDE(vLucroLiquido, vFatLiquido, 0)\n)'
+            }
+          ]
         },
         {
-          folder: 'P&L and Real Margin',
-          name: 'Margem Lucro %',
-          accent: 'amber',
-          why: 'I measured how much of net revenue becomes true profit after subtracting cost of goods sold, guarding against division by zero.',
-          code: 'Margem Lucro (%) =\nVAR vFatLiquido = [Faturamento_Liquido]\nVAR vLucroLiquido = [Lucro_Liquido_Real]\nRETURN\nIF(\n    ISBLANK(vFatLiquido) || vFatLiquido <= 0,\n    0,\n    DIVIDE(vLucroLiquido, vFatLiquido, 0)\n)'
-        },
-        {
-          folder: 'Cash Flow',
-          name: 'PMR_Dias',
+          folder: '02 - Weighted Average Terms — Cash Flow',
           accent: 'gold',
-          why: 'I found the weighted average number of days between order placement and approved payment arrival.',
-          code: 'PMR_Dias =\nVAR TabPag =\n    FILTER(\n        fPagamentos,\n        NOT(ISBLANK(fPagamentos[paid_at])) && fPagamentos[status] = "approved"\n    )\nRETURN\nDIVIDE(\n    SUMX(\n        TabPag,\n        VAR DataVenda = LOOKUPVALUE(fVendas[placed_at], fVendas[order_id], fPagamentos[order_id])\n        RETURN\n        IF(\n            NOT(ISBLANK(DataVenda)),\n            DATEDIFF(DataVenda, fPagamentos[paid_at], DAY) * fPagamentos[amount],\n            0\n        )\n    ),\n    SUMX(TabPag, fPagamentos[amount]),\n    0\n)'
+          items: [
+            {
+              name: 'PMR_Dias',
+              role: 'visual',
+              feeds: 'Feeds Diferenca_Fluxo_Caixa_Dias',
+              why: 'Finds the amount-weighted average days between order placement and approved payment.',
+              code: 'PMR_Dias =\nVAR TabPag =\n    FILTER(\n        fPagamentos,\n        NOT(ISBLANK(fPagamentos[paid_at])) && fPagamentos[status] = "approved"\n    )\nRETURN\nDIVIDE(\n    SUMX(\n        TabPag,\n        VAR DataVenda = LOOKUPVALUE(fVendas[placed_at], fVendas[order_id], fPagamentos[order_id])\n        RETURN\n        IF(\n            NOT(ISBLANK(DataVenda)),\n            DATEDIFF(DataVenda, fPagamentos[paid_at], DAY) * fPagamentos[amount],\n            0\n        )\n    ),\n    SUMX(TabPag, fPagamentos[amount]),\n    0\n)'
+            },
+            {
+              name: 'PMPF_Dias',
+              role: 'visual',
+              feeds: 'Feeds Diferenca_Fluxo_Caixa_Dias',
+              why: 'Computes value-weighted expected delivery days across active or received purchase orders.',
+              code: 'PMPF_Dias =\nVAR TabComp =\n    FILTER(\n        fCompras,\n        NOT(ISBLANK(fCompras[expected_delivery_at])) &&\n        fCompras[status] IN {"received", "partially_received", "sent"}\n    )\nRETURN\nDIVIDE(\n    SUMX(\n        TabComp,\n        DATEDIFF(fCompras[placed_at], fCompras[expected_delivery_at], DAY) * fCompras[total]\n    ),\n    SUMX(TabComp, fCompras[total]),\n    0\n)'
+            },
+            {
+              name: 'Diferenca_Fluxo_Caixa_Dias',
+              role: 'visual',
+              feeds: 'Feeds Status_Ciclo_Financeiro and Cor_Ciclo_Financeiro',
+              why: 'Shows how many days before or after supplier payment terms customer cash arrives.',
+              code: 'Diferenca_Fluxo_Caixa_Dias =\n[PMR_Dias] - [PMPF_Dias]'
+            }
+          ]
         },
         {
-          folder: 'Returns Pareto Curve',
-          name: 'Pareto_Acumulado_Devolucoes_%',
-          accent: 'success',
-          why: 'I ranked products driving the highest completed refund value to prioritize quality and logistics fixes.',
-          code: 'Pareto_Acumulado_Devolucoes_% =\nVAR ValorAtual = [Valor_Devolucao_Produto]\n\nRETURN\nIF(\n    ISBLANK(ValorAtual) || ValorAtual <= 0,\n    BLANK(),\n    VAR TabelaProdutos =\n        ADDCOLUMNS(\n            ALLSELECTED(dProduto[name_products]),\n            "@ValorDev", [Valor_Devolucao_Produto]\n        )\n    VAR TotalGeral = SUMX(TabelaProdutos, [@ValorDev])\n    VAR Acumulado =\n        SUMX(\n            FILTER(\n                TabelaProdutos,\n                [@ValorDev] >= ValorAtual\n            ),\n            [@ValorDev]\n        )\n    RETURN\n    DIVIDE(Acumulado, TotalGeral, 0)\n)'
-        },
-        {
-          folder: 'Tax Auditing',
-          name: 'Pedidos_Pendentes_NFe',
+          folder: '03 - Store Operations & ERP Auditing',
           accent: 'amber',
-          why: 'I cross-checked paid or confirmed orders against authorized fiscal invoices to count how many still await NF-e issuance.',
-          code: 'Pedidos_Pendentes_NFe =\nVAR vPedidosPagos =\n    CALCULATETABLE(\n        VALUES(fVendas[order_id]),\n        fVendas[status] IN {"paid", "confirmed"}\n    )\nVAR vPedidosComNF =\n    VALUES(fNotasFiscais[order_id])\nVAR vPedidosSemNF =\n    EXCEPT(vPedidosPagos, vPedidosComNF)\nRETURN\nCOUNTROWS(vPedidosSemNF)'
+          items: [
+            {
+              name: 'Media_Vendas_Diaria_Real',
+              role: 'visual',
+              feeds: '',
+              why: 'Divides sold item volume by actual calendar days in the selected period.',
+              code: 'Media_Vendas_Diaria_Real =\nDIVIDE(\n    SUM(fVendas[quantity]),\n    COUNTROWS(dCalendario),\n    0\n)'
+            },
+            {
+              name: 'Status_Auditoria_ERP',
+              role: 'audit',
+              feeds: '',
+              why: 'Flags whether a selected paid order has an authorized fiscal invoice or remains pending.',
+              code: 'Status_Auditoria_ERP =\nVAR TemNF = NOT(ISBLANK(LOOKUPVALUE(fNotasFiscais[nfe_number], fNotasFiscais[order_id], SELECTEDVALUE(fVendas[order_id]))))\nVAR StatusPedido = SELECTEDVALUE(fVendas[status])\nRETURN\nIF(\n    NOT(TemNF) && StatusPedido IN {"paid", "confirmed"},\n    "🚨 PENDENTE: Emitir/Baixar NF-e",\n    "OK - Processado"\n)'
+            }
+          ]
+        },
+        {
+          folder: '04 - Returns Pareto Curve',
+          accent: 'success',
+          items: [
+            {
+              name: 'Valor_Devolucao_Produto',
+              role: 'helper',
+              feeds: 'Base for Pareto_Acumulado_Devolucoes_%',
+              why: 'Propagates order filters from sales to returns via TREATAS to attribute refunds per product.',
+              code: 'Valor_Devolucao_Produto =\nCALCULATE(\n    SUM(fDevolucoes[total_refund_amount]),\n    fDevolucoes[status] = "completed",\n    TREATAS(VALUES(fVendas[order_id]), fDevolucoes[order_id])\n)'
+            },
+            {
+              name: 'Pareto_Acumulado_Devolucoes_%',
+              role: 'audit',
+              feeds: '',
+              why: 'Ranks cumulative refund share by product to prioritize quality and logistics fixes.',
+              code: 'Pareto_Acumulado_Devolucoes_% =\nVAR ValorAtual = [Valor_Devolucao_Produto]\n\nRETURN\nIF(\n    ISBLANK(ValorAtual) || ValorAtual <= 0,\n    BLANK(),\n    VAR TabelaProdutos =\n        ADDCOLUMNS(\n            ALLSELECTED(dProduto[name_products]),\n            "@ValorDev", [Valor_Devolucao_Produto]\n        )\n    VAR TotalGeral = SUMX(TabelaProdutos, [@ValorDev])\n    VAR Acumulado =\n        SUMX(\n            FILTER(\n                TabelaProdutos,\n                [@ValorDev] >= ValorAtual\n            ),\n            [@ValorDev]\n        )\n    RETURN\n    DIVIDE(Acumulado, TotalGeral, 0)\n)'
+            }
+          ]
+        },
+        {
+          folder: '05 - Dashboard',
+          accent: 'gold',
+          items: [
+            {
+              name: 'Total_Pedidos',
+              role: 'visual',
+              feeds: 'Denominator for Ticket_Medio',
+              why: 'Counts distinct order IDs in sales so multi-item orders are counted only once.',
+              code: 'Total_Pedidos = DISTINCTCOUNT(fVendas[order_id])'
+            },
+            {
+              name: 'Ticket_Medio',
+              role: 'visual',
+              feeds: '',
+              why: 'Computes average gross order value combining Faturamento_Bruto and Total_Pedidos.',
+              code: 'Ticket_Medio = DIVIDE([Faturamento_Bruto], [Total_Pedidos], 0)'
+            },
+            {
+              name: 'Qtd_Itens_Vendidos',
+              role: 'visual',
+              feeds: '',
+              why: 'Sums total physical item units sold across online and physical store channels.',
+              code: 'Qtd_Itens_Vendidos = SUM(fVendas[quantity])'
+            },
+            {
+              name: 'Clientes_Ativos',
+              role: 'visual',
+              feeds: '',
+              why: 'Counts distinct buying customers within the active filter context.',
+              code: 'Clientes_Ativos = DISTINCTCOUNT(fVendas[customer_id])'
+            },
+            {
+              name: 'Status_Ciclo_Financeiro',
+              role: 'format',
+              feeds: 'Dynamic subtitle inside the cash cycle card',
+              why: 'Converts the net cash cycle day gap into plain executive wording inside the KPI card.',
+              code: 'Status_Ciclo_Financeiro =\nVAR vCiclo = [Diferenca_Fluxo_Caixa_Dias]\nRETURN\nIF(\n    ISBLANK(vCiclo),\n    BLANK(),\n    IF(\n        vCiclo < 0,\n        "Recebe " & FORMAT(ABS(vCiclo), "0") & " dias antes de pagar fornecedores",\n        "Paga " & FORMAT(vCiclo, "0") & " dias antes de receber dos clientes"\n    )\n)'
+            },
+            {
+              name: 'Cor_Ciclo_Financeiro',
+              role: 'format',
+              feeds: 'Conditional font color on the cash cycle card',
+              why: 'Returns green when cash arrives early and red when supplier outflow occurs ahead of receipt.',
+              code: 'Cor_Ciclo_Financeiro =\nVAR vCiclo = [Diferenca_Fluxo_Caixa_Dias]\nRETURN\nIF(\n    ISBLANK(vCiclo),\n    "#CBD5E1",\n    IF(\n        vCiclo < 0,\n        "#4ADE80",\n        "#F87171"\n    )\n)'
+            },
+            {
+              name: 'Media_Vendas_Dia_Semana_POS',
+              role: 'visual',
+              feeds: '',
+              why: 'Measures average daily physical store revenue to compare performance across weekdays.',
+              code: 'Media_Vendas_Dia_Semana_POS =\nVAR DiasTotaisNoCalendario = DISTINCTCOUNT(dCalendario[Date])\nVAR TotalVendasPOS =\n    CALCULATE(\n        SUM(fVendas[line_total]),\n        fVendas[channel] = "pos"\n    )\nRETURN\nDIVIDE(TotalVendasPOS, DiasTotaisNoCalendario, 0)'
+            },
+            {
+              name: 'Pedidos_Pendentes_NFe',
+              role: 'visual',
+              feeds: '',
+              why: 'Applies EXCEPT between paid or confirmed orders and invoiced orders to expose fiscal gaps.',
+              code: 'Pedidos_Pendentes_NFe =\nVAR vPedidosPagos =\n    CALCULATETABLE(\n        VALUES(fVendas[order_id]),\n        fVendas[status] IN {"paid", "confirmed"}\n    )\nVAR vPedidosComNF =\n    VALUES(fNotasFiscais[order_id])\nVAR vPedidosSemNF =\n    EXCEPT(vPedidosPagos, vPedidosComNF)\nRETURN\nCOUNTROWS(vPedidosSemNF)'
+            },
+            {
+              name: 'Pedidos_Com_NFe',
+              role: 'visual',
+              feeds: '',
+              why: 'Applies INTERSECT to count paid or confirmed orders that already have an issued fiscal invoice.',
+              code: 'Pedidos_Com_NFe =\nVAR vPedidosPagos =\n    CALCULATETABLE(\n        VALUES(fVendas[order_id]),\n        fVendas[status] IN {"paid", "confirmed"}\n    )\nVAR vPedidosComNF =\n    VALUES(fNotasFiscais[order_id])\nRETURN\nCOUNTROWS(INTERSECT(vPedidosPagos, vPedidosComNF))'
+            },
+            {
+              name: '% Pedidos Com NF-e',
+              role: 'audit',
+              feeds: '',
+              why: 'Calculates invoice coverage ratio over total registered orders.',
+              code: '% Pedidos Com NF-e =\nVAR TotalPedidos = DISTINCTCOUNT(dPedido[order_id])\nVAR PedidosComNF = DISTINCTCOUNT(fNotasFiscais[order_id])\nRETURN\nDIVIDE(PedidosComNF, TotalPedidos, 0)'
+            },
+            {
+              name: 'Diversidade_Categorias',
+              role: 'visual',
+              feeds: '',
+              why: 'Uses temporary bidirectional CROSSFILTER to count how many categories each customer buys.',
+              code: 'Diversidade_Categorias =\nCALCULATE(\n    DISTINCTCOUNT(dProduto[category_id]),\n    CROSSFILTER(fVendas[product_variant_id], dProduto[id_product_variants], Both)\n)'
+            }
+          ]
         }
       ],
       footerText: 'LH Nautical • Documentation extracted from the versioned TMDL model on GitHub Pages',
@@ -297,6 +657,13 @@ document.addEventListener('alpine:init', () => {
       if (accent === 'success') return 'text-semantic-success';
       if (accent === 'gold') return 'text-kpi-gold';
       return 'text-accent-link';
+    },
+
+    roleBadgeClass(role) {
+      if (role === 'helper') return 'bg-canvas text-kpi-gold border-subtle';
+      if (role === 'format') return 'bg-canvas text-semantic-success border-subtle';
+      if (role === 'audit') return 'bg-canvas text-ink-secondary border-subtle';
+      return 'bg-accent-surface text-accent-link border-accent-border';
     },
 
     toggleTheme() {

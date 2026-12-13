@@ -222,7 +222,7 @@ window.PORTFOLIO_CONFIG = {
             page: 'Estratégico',
             question: 'Quanto sobra de lucro real, qual canal puxa a receita e existe sazonalidade?',
             answer:
-              'Sobram R$ 302,4 Mi de lucro líquido com margem estável perto de 27% nas 6 unidades. O e-commerce gera cerca de 70% da receita e a demanda segue forte sazonalidade náutica, com pico no verão em dezembro e janeiro e vale no inverno em julho.',
+              'Sobram R$ 302,4 Mi de lucro líquido com margem estável perto de 27% nas 6 unidades. O e-commerce gera cerca de 70% da receita e a demanda segue forte sazonalidade náutica, com pico no verão em dezembro e janeiro e menor movimento no inverno em julho.',
             reasoning:
               'Cruzei receita bruta, ICMS, IPI, devoluções concluídas e CMV na curva mensal e na matriz entre armazéns e lojas físicas.'
           },

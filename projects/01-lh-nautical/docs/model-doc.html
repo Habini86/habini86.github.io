@@ -14,11 +14,11 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="../../../assets/css/style.css?v=20261212" />
+  <link rel="stylesheet" href="../../../assets/css/style.css?v=20261213" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="../../../assets/js/tailwind.config.js?v=20261212"></script>
+  <script src="../../../assets/js/tailwind.config.js?v=20261213"></script>
   <script defer src="https://unpkg.com/lucide@1.89.0/dist/umd/lucide.min.js"></script>
-  <script defer src="./model-doc.js?v=20261212"></script>
+  <script defer src="./model-doc.js?v=20261213"></script>
   <script defer src="https://unpkg.com/alpinejs@3.17.6/dist/cdn.min.js"></script>
 </head>
 <body class="bg-canvas text-ink font-sans min-h-screen flex flex-col antialiased transition-colors duration-200" x-data="modelDocApp" x-cloak>
@@ -112,11 +112,11 @@
         <p class="type-body text-ink-secondary prose-measure" x-text="t.businessSummary"></p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+      <div class="cards-subgrid-4">
         <template x-for="page in t.pagesOverview" :key="page.name">
-          <article class="rounded-xl border border-subtle bg-surface p-5 sm:p-6 space-y-3 flex flex-col">
+          <article class="rounded-xl border border-subtle bg-surface p-5 sm:p-6 card-sync-4">
             <span
-              class="self-start px-2.5 py-0.5 rounded-md type-badge font-mono bg-accent-surface text-accent-link border border-accent-border"
+              class="card-badge px-2.5 py-0.5 rounded-md type-badge font-mono bg-accent-surface text-accent-link border border-accent-border"
               x-text="page.name"
             ></span>
             <h4 class="type-h4 font-display text-ink" x-text="page.question"></h4>
@@ -124,7 +124,7 @@
               <span class="block type-badge font-mono text-accent-link" x-text="t.questionReasoningLabel">Como analisei</span>
               <p class="type-body text-ink-secondary" x-text="page.reasoning"></p>
             </div>
-            <div x-show="page.answer" class="pt-3 mt-auto border-t border-subtle space-y-1">
+            <div x-show="page.answer" class="card-footer-sync pt-3 border-t border-subtle space-y-1">
               <span class="block type-badge font-mono text-ink-muted" x-text="t.questionFindingLabel">Resultado obtido</span>
               <p class="type-meta text-ink-muted" x-text="page.answer"></p>
             </div>
@@ -191,18 +191,46 @@
     <!-- Medidas DAX -->
     <section class="space-y-4">
       <h3 class="type-h2 font-display text-ink">
-        <span x-text="t.daxHeadingPrefix">Principais Medidas DAX em</span> <code class="type-code text-accent-link">_Medidas.tmdl</code>
+        <span x-text="t.daxHeadingPrefix">Catálogo Completo das 25 Medidas DAX em</span> <code class="type-code text-accent-link">_Medidas.tmdl</code>
       </h3>
+      <p class="type-body text-ink-secondary prose-measure" x-text="t.daxSectionIntro"></p>
 
       <div class="space-y-4">
-        <template x-for="measure in t.measures" :key="measure.name">
-          <article class="rounded-xl border border-subtle bg-surface p-5 sm:p-6 space-y-3">
-            <p class="type-badge font-mono" :class="measureAccentClass(measure.accent)">
-              <span x-text="measure.folder"></span> &bull; <span x-text="measure.name"></span>
-            </p>
-            <p class="type-body text-ink-secondary" x-text="measure.why"></p>
-            <pre class="overflow-x-auto rounded-lg bg-code-bg p-4 type-code text-ink border border-subtle"><code x-text="measure.code"></code></pre>
-          </article>
+        <template x-for="(group, idx) in t.measureGroups" :key="group.folder">
+          <details class="group rounded-xl border border-subtle bg-surface overflow-hidden" :open="idx === 0">
+            <summary class="touch-target cursor-pointer list-none px-5 py-4 flex items-center justify-between gap-3 bg-surface hover:bg-elevated transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <i data-lucide="folder-open" class="w-4 h-4 shrink-0" :class="measureAccentClass(group.accent)"></i>
+                <span class="type-h4 font-display text-ink truncate" x-text="group.folder"></span>
+              </div>
+              <div class="flex items-center gap-2.5 shrink-0">
+                <span class="px-2.5 py-0.5 rounded-md type-badge font-mono bg-canvas text-ink-secondary border border-subtle">
+                  <span x-text="group.items.length"></span> <span x-text="t.measuresCountSuffix">medidas</span>
+                </span>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-ink-muted transition-transform group-open:rotate-180"></i>
+              </div>
+            </summary>
+
+            <div class="p-4 sm:p-5 space-y-4 border-t border-subtle bg-canvas">
+              <template x-for="measure in group.items" :key="measure.name">
+                <article class="rounded-xl border border-subtle bg-surface p-4 sm:p-5 space-y-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <p class="type-code font-semibold" :class="measureAccentClass(group.accent)" x-text="measure.name"></p>
+                    <span
+                      class="px-2.5 py-0.5 rounded-md type-badge font-mono border"
+                      :class="roleBadgeClass(measure.role)"
+                      x-text="t.roleLabels[measure.role]"
+                    ></span>
+                  </div>
+                  <p x-show="measure.feeds" class="type-meta font-mono text-ink-muted">
+                    <span class="text-accent-link" x-text="t.feedsLabel">Alimenta</span>: <span x-text="measure.feeds"></span>
+                  </p>
+                  <p class="type-body text-ink-secondary" x-text="measure.why"></p>
+                  <pre class="overflow-x-auto rounded-lg bg-code-bg p-4 type-code text-ink border border-subtle"><code x-text="measure.code"></code></pre>
+                </article>
+              </template>
+            </div>
+          </details>
         </template>
       </div>
     </section>
