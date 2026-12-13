@@ -14,12 +14,12 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./assets/css/style.css?v=20261216" />
+  <link rel="stylesheet" href="./assets/css/style.css?v=20261217" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="./assets/js/tailwind.config.js?v=20261216"></script>
+  <script src="./assets/js/tailwind.config.js?v=20261217"></script>
   <script defer src="https://unpkg.com/lucide@1.89.0/dist/umd/lucide.min.js"></script>
-  <script defer src="./assets/js/projects-data.js?v=20261216"></script>
-  <script defer src="./assets/js/app.js?v=20261216"></script>
+  <script defer src="./assets/js/projects-data.js?v=20261217"></script>
+  <script defer src="./assets/js/app.js?v=20261217"></script>
   <script defer src="https://unpkg.com/alpinejs@3.17.6/dist/cdn.min.js"></script>
 </head>
 <body class="bg-canvas text-ink font-sans min-h-screen flex flex-col antialiased transition-colors duration-200" x-data="portfolioApp" x-cloak>
@@ -147,7 +147,19 @@
               @click="openProject(index)"
               class="group rounded-xl border border-subtle bg-surface hover:border-accent-amber hover:bg-elevated p-5 sm:p-6 text-left transition-all flex flex-col justify-between gap-5"
             >
-              <div class="space-y-2.5">
+              <div class="space-y-3">
+                <div
+                  x-show="isValidLink(project.thumbPath)"
+                  class="aspect-video w-full rounded-lg overflow-hidden border border-subtle bg-canvas"
+                >
+                  <img
+                    :src="project.thumbPath"
+                    :alt="projectTabLabel(project)"
+                    loading="lazy"
+                    decoding="async"
+                    class="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-300"
+                  />
+                </div>
                 <span
                   class="inline-block type-badge font-mono text-accent-link"
                   x-text="projectCategory(project)"
@@ -234,6 +246,14 @@
           <!-- Links secundários técnicos agrupados e discretos -->
           <div class="flex flex-wrap items-center gap-2.5 pt-4 border-t border-subtle">
             <a
+              href="#dashboard-stage"
+              class="touch-target inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg type-meta font-semibold border border-accent-border bg-accent-surface text-accent-link hover:border-accent-amber transition-colors"
+            >
+              <i data-lucide="arrow-down" class="w-4 h-4"></i>
+              <span x-text="t.jumpToStageBtn">Ver Telas do Painel</span>
+            </a>
+
+            <a
               x-show="isValidLink(currentProject.pbipFolderUrl)"
               :href="currentProject.pbipFolderUrl"
               target="_blank"
@@ -242,6 +262,17 @@
             >
               <i data-lucide="folder-git-2" class="w-4 h-4 text-accent-link"></i>
               <span x-text="t.auditPbipBtn">Código .pbip no GitHub</span>
+            </a>
+
+            <a
+              x-show="isValidLink(currentProject.scriptUrl)"
+              :href="currentProject.scriptUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="touch-target inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg type-meta font-medium border border-subtle bg-canvas text-ink-secondary hover:border-accent-amber hover:text-ink transition-colors"
+            >
+              <i data-lucide="file-code-2" class="w-4 h-4 text-accent-link"></i>
+              <span x-text="t.auditScriptBtn">Script Python</span>
             </a>
 
             <a
@@ -387,12 +418,33 @@
           </p>
         </div>
 
-        <!-- Palco 16:9 com padrão Facade click-to-load -->
-        <div class="space-y-3.5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2 type-badge font-mono text-ink-secondary">
-              <i data-lucide="monitor-play" class="w-4 h-4 text-accent-link"></i>
-              <span x-text="t.stageBadge">Palco Interativo 16:9</span>
+        <!-- Palco 16:9 com preview em abas e padrão Facade click-to-load -->
+        <div id="dashboard-stage" class="space-y-3.5 scroll-mt-20">
+          <div class="flex flex-wrap items-center justify-between gap-2.5">
+            <div class="flex flex-wrap items-center gap-3">
+              <div class="flex items-center gap-2 type-badge font-mono text-ink-secondary">
+                <i data-lucide="monitor-play" class="w-4 h-4 text-accent-link"></i>
+                <span x-text="t.stageBadge">Palco Interativo 16:9</span>
+              </div>
+
+              <div
+                x-show="!isIframeLoaded && currentPreviews.length > 0"
+                class="flex flex-wrap items-center gap-1.5"
+                role="tablist"
+                :aria-label="t.previewTabsAria"
+              >
+                <template x-for="(preview, idx) in currentPreviews" :key="preview.id || idx">
+                  <button
+                    type="button"
+                    role="tab"
+                    :aria-selected="activePreviewIndex === idx"
+                    @click="selectPreview(idx)"
+                    :class="activePreviewIndex === idx ? 'bg-accent-surface text-accent-link border-accent-border' : 'bg-surface text-ink-secondary border-subtle hover:border-accent-amber hover:text-ink'"
+                    class="touch-target px-3 py-1 rounded-lg type-meta font-medium border transition-colors"
+                    x-text="preview.label"
+                  ></button>
+                </template>
+              </div>
             </div>
 
             <div class="flex items-center gap-2">
@@ -420,9 +472,33 @@
           </div>
 
           <div class="iframe-frame aspect-video w-full" :class="{ 'iframe-frame--loaded': isIframeLoaded }">
-            <!-- Capa Facade Executiva antes do clique -->
+            <!-- Preview real em imagem antes do clique -->
             <div
-              x-show="!isIframeLoaded"
+              x-show="!isIframeLoaded && activePreview"
+              class="absolute inset-0 bg-canvas"
+            >
+              <img
+                :src="activePreview ? activePreview.src : ''"
+                :alt="activePreview ? currentTitle + ' — ' + activePreview.label : currentTitle"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-full object-contain bg-canvas"
+              />
+              <button
+                type="button"
+                @click="loadIframe()"
+                @pointerenter="preconnectIframe()"
+                @focus="preconnectIframe()"
+                class="touch-target absolute bottom-3 right-3 sm:bottom-4 sm:right-4 inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-lg text-xs sm:text-sm font-bold bg-accent-cta text-on-yellow hover:bg-accent-cta-hover shadow-lg transition-colors"
+              >
+                <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+                <span x-text="t.facadeLoadBtn">Carregar Dashboard Interativo</span>
+              </button>
+            </div>
+
+            <!-- Capa Facade Executiva fallback caso o projeto ainda não tenha prints -->
+            <div
+              x-show="!isIframeLoaded && !activePreview"
               class="absolute inset-0 flex flex-col items-center justify-center p-4 sm:p-8 text-center gap-3 sm:gap-5"
             >
               <span

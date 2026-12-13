@@ -33,8 +33,10 @@ A vitrine foi desenhada para que **Tech Leads, Gestores de BI e Recrutadores** c
    - **Página do Case:** foca em contexto de negócio, **O Trabalho Feito**, **O Que Descobri** e **Perguntas Que o Painel Responde** entregando diretamente as descobertas reais, seguida pelo bloco de destaque **Bastidores Técnicos** que leva à documentação técnica.
    - **Documentação do Modelo:** em `docs/model-doc.html`, exibe a linha de raciocínio analítico por página, a estrutura dimensional e o catálogo completo de medidas DAX em acordeão exclusivo com todas as pastas inicialmente fechadas e rolagem automática ao abrir.
    - **Escrita Limpa:** use verbos de ação em primeira pessoa, arredonde percentuais no texto corrido, evite parênteses explicativos e prefira vocabulário natural de negócio como `queda` ou `menor movimento` no lugar de termos literais como `vale`.
-3. **Palco 16:9 com Facade Click-to-Load e Ajuste Dinâmico de Zoom:**
-   - O container `aspect-video` reserva a proporção 16:9 antes do carregamento com resumo e 4 KPIs reais sem montar o `<iframe>`, aplicando `preconnect` no hover ou foco e oferecendo **`Abrir Relatório em Tela Cheia`** no mobile abaixo de `640px`.
+3. **Palco 16:9 com Miniatura na Home, Preview em Abas e Facade Click-to-Load:**
+   - O card do catálogo na Home exibe a miniatura em `assets/img/thumbs/` com carregamento `loading="lazy"` para atrair atenção imediata antes mesmo de abrir o case.
+   - No topo do case, o botão âncora **`Ver Telas do Painel`** leva direto ao palco e o link **`Script Python`** aponta diretamente para o arquivo `.py` quando houver ETL versionado.
+   - Antes do clique no CTA **`Carregar Dashboard Interativo`**, o palco `aspect-video` exibe as telas reais do relatório em abas alternáveis — mantendo o `<iframe>` desmontado até a interação do usuário, aplicando `preconnect` no hover ou foco e oferecendo **`Abrir Relatório em Tela Cheia`** no mobile abaixo de `640px`.
    - Ao carregar o relatório, `.iframe-frame--loaded` compensa dinamicamente a barra inferior do Power BI Service em qualquer largura ou nível de zoom, evitando faixas brancas nas laterais.
 
 ---
@@ -125,8 +127,13 @@ Não é necessário editar `index.html` nem `app.js`. Adicione um objeto ao arra
     { value: { pt: '25,0%', en: '25.0%' }, label: { pt: 'Margem Real', en: 'Real Margin' }, accent: 'amber' },
     { value: { pt: '12 Mil', en: '12K' }, label: { pt: 'Pedidos', en: 'Orders' }, accent: 'slate' }
   ],
+  thumbPath: './assets/img/thumbs/02-nome-do-projeto.jpg',
+  previews: [
+    { id: 'estrategico', label: { pt: 'Estratégico', en: 'Strategic' }, src: './projects/02-nome-do-projeto/docs/preview_1.jpg' }
+  ],
   iframeUrl: 'https://app.powerbi.com/view?r=SEU_CODIGO_PUBLISH_TO_WEB',
   pbipFolderUrl: 'https://github.com/Habini86/habini86.github.io/tree/main/projects/02-nome-do-projeto/powerbi',
+  scriptUrl: 'https://github.com/Habini86/habini86.github.io/blob/main/projects/02-nome-do-projeto/scripts/etl.py',
   dataFolderUrl: 'https://github.com/Habini86/habini86.github.io/tree/main/projects/02-nome-do-projeto/data/raw',
   projectReadmeUrl: 'https://github.com/Habini86/habini86.github.io/blob/main/projects/02-nome-do-projeto/README.md',
   docHtmlPath: './projects/02-nome-do-projeto/docs/model-doc.html'

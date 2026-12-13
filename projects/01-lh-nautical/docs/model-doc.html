@@ -14,11 +14,11 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="../../../assets/css/style.css?v=20261216" />
+  <link rel="stylesheet" href="../../../assets/css/style.css?v=20261217" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="../../../assets/js/tailwind.config.js?v=20261216"></script>
+  <script src="../../../assets/js/tailwind.config.js?v=20261217"></script>
   <script defer src="https://unpkg.com/lucide@1.89.0/dist/umd/lucide.min.js"></script>
-  <script defer src="./model-doc.js?v=20261216"></script>
+  <script defer src="./model-doc.js?v=20261217"></script>
   <script defer src="https://unpkg.com/alpinejs@3.17.6/dist/cdn.min.js"></script>
 </head>
 <body class="bg-canvas text-ink font-sans min-h-screen flex flex-col antialiased transition-colors duration-200" x-data="modelDocApp" x-cloak>
@@ -127,7 +127,12 @@
       </h2>
       <p class="type-lead prose-measure text-ink-secondary">
         <span x-text="t.introPrefix"></span>
-        <code class="type-code px-1.5 py-0.5 rounded bg-surface border border-subtle text-accent-link">projects/01-lh-nautical/powerbi/</code>
+        <a
+          href="https://github.com/Habini86/habini86.github.io/tree/main/projects/01-lh-nautical/powerbi"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="type-code px-1.5 py-0.5 rounded bg-surface border border-subtle text-accent-link hover:border-accent-amber transition-colors"
+        >projects/01-lh-nautical/powerbi/</a>
         <span x-text="t.introSuffix"></span>
       </p>
     </section>
@@ -198,7 +203,15 @@
             <tr>
               <th class="px-4 py-3.5" x-text="t.colTable">Tabela</th>
               <th class="px-4 py-3.5" x-text="t.colType">Papel no Modelo</th>
-              <th class="px-4 py-3.5" x-text="t.colKeys">Chaves de Relacionamento em relationships.tmdl</th>
+              <th class="px-4 py-3.5">
+                <a
+                  href="https://github.com/Habini86/habini86.github.io/blob/main/projects/01-lh-nautical/powerbi/lh_nautical.SemanticModel/definition/relationships.tmdl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-accent-link hover:underline"
+                  x-text="t.colKeys"
+                >Chaves de Relacionamento em relationships.tmdl</a>
+              </th>
             </tr>
           </thead>
           <tbody class="divide-y divide-subtle text-ink-secondary">
@@ -221,7 +234,13 @@
     <!-- Medidas DAX -->
     <section class="space-y-4">
       <h3 class="type-h2 font-display text-ink">
-        <span x-text="t.daxHeadingPrefix">Catálogo Completo das 25 Medidas DAX em</span> <code class="type-code text-accent-link">_Medidas.tmdl</code>
+        <span x-text="t.daxHeadingPrefix">Catálogo Completo das 25 Medidas DAX em</span>
+        <a
+          href="https://github.com/Habini86/habini86.github.io/blob/main/projects/01-lh-nautical/powerbi/lh_nautical.SemanticModel/definition/tables/_Medidas.tmdl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="type-code text-accent-link hover:underline"
+        >_Medidas.tmdl</a>
       </h3>
       <p class="type-body text-ink-secondary prose-measure" x-text="t.daxSectionIntro"></p>
 

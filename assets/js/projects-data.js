@@ -33,8 +33,13 @@
  *   kpis: [
  *     { value: { pt: 'R$ 10 Mi', en: 'R$ 10M' }, label: { pt: 'Receita Líq.', en: 'Net Revenue' }, accent: 'gold' }
  *   ],
+ *   thumbPath: './assets/img/thumbs/02-vendas-comerciais.jpg',
+ *   previews: [
+ *     { id: 'estrategico', label: { pt: 'Estratégico', en: 'Strategic' }, src: './projects/02-vendas-comerciais/docs/preview_1.jpg' }
+ *   ],
  *   iframeUrl: 'https://app.powerbi.com/view?r=SEU_CODIGO_PUBLISH_TO_WEB',
  *   pbipFolderUrl: 'https://github.com/Habini86/habini86.github.io/tree/main/projects/02-vendas-comerciais/powerbi',
+ *   scriptUrl: '',
  *   dataFolderUrl: 'https://github.com/Habini86/habini86.github.io/tree/main/projects/02-vendas-comerciais/data/raw',
  *   projectReadmeUrl: 'https://github.com/Habini86/habini86.github.io/blob/main/projects/02-vendas-comerciais/README.md',
  *   docHtmlPath: ''
@@ -75,9 +80,12 @@ window.PORTFOLIO_CONFIG = {
       backToProjectsBtn: 'Voltar aos projetos',
       backToTopBtn: 'Voltar ao início',
       auditPbipBtn: 'Código .pbip no GitHub',
+      auditScriptBtn: 'Script Python',
       auditDataBtn: 'Bases CSV',
       auditReadmeBtn: 'README do Projeto',
       auditDocBtn: 'Documentação do Modelo',
+      jumpToStageBtn: 'Ver Telas do Painel',
+      previewTabsAria: 'Prévia das páginas do painel',
       businessTitle: 'Sobre o Negócio e os Dados',
       businessLabel: 'O Negócio',
       dataScopeLabel: 'A Base de Dados',
@@ -131,9 +139,12 @@ window.PORTFOLIO_CONFIG = {
       backToProjectsBtn: 'Back to projects',
       backToTopBtn: 'Back to top',
       auditPbipBtn: '.pbip Code on GitHub',
+      auditScriptBtn: 'Python Script',
       auditDataBtn: 'CSV Datasets',
       auditReadmeBtn: 'Project README',
       auditDocBtn: 'Model Documentation',
+      jumpToStageBtn: 'Jump to Dashboard',
+      previewTabsAria: 'Dashboard page previews',
       businessTitle: 'About the Business & Data',
       businessLabel: 'The Business',
       dataScopeLabel: 'The Dataset',
@@ -276,10 +287,30 @@ window.PORTFOLIO_CONFIG = {
         { value: { pt: '26,82%', en: '26.82%' }, label: { pt: 'Margem Real', en: 'Real Margin' }, accent: 'amber' },
         { value: { pt: '49 Mil', en: '49K' }, label: { pt: 'Pedidos', en: 'Orders' }, accent: 'slate' }
       ],
+      thumbPath: './assets/img/thumbs/01-lh-nautical.jpg',
+      previews: [
+        {
+          id: 'estrategico',
+          label: { pt: 'Estratégico', en: 'Strategic' },
+          src: './projects/01-lh-nautical/docs/preview_estrategico.jpg'
+        },
+        {
+          id: 'operacional',
+          label: { pt: 'Operacional', en: 'Operational' },
+          src: './projects/01-lh-nautical/docs/preview_operacional.jpg'
+        },
+        {
+          id: 'faturamento',
+          label: { pt: 'Faturamento', en: 'Billing' },
+          src: './projects/01-lh-nautical/docs/preview_faturamento.jpg'
+        }
+      ],
       iframeUrl:
         'https://app.powerbi.com/view?r=eyJrIjoiMmEzYjNiYzAtNDJmOS00NTE3LWE2MDctY2Q0OGQzYmQ3MDA4IiwidCI6ImJmYWNkMWU0LWM1M2EtNGEzNS04NTlmLTVhZjdmNDkwZjc2OSJ9&pageName=73cdb22a7d08270352b1',
       pbipFolderUrl:
         'https://github.com/Habini86/habini86.github.io/tree/main/projects/01-lh-nautical/powerbi',
+      scriptUrl:
+        'https://github.com/Habini86/habini86.github.io/blob/main/projects/01-lh-nautical/scripts/etl_lh_nautical.py',
       dataFolderUrl:
         'https://github.com/Habini86/habini86.github.io/tree/main/projects/01-lh-nautical/data/raw',
       projectReadmeUrl:

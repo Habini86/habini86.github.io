@@ -40,6 +40,7 @@ document.addEventListener('alpine:init', () => {
     lang: getSavedLang(),
     theme: getSavedTheme(),
     activeProjectIndex: 0,
+    activePreviewIndex: 0,
     currentView: 'home',
     isIframeLoaded: false,
     hasPreconnected: false,
@@ -135,6 +136,25 @@ document.addEventListener('alpine:init', () => {
       return `${prefix} ${this.currentTitle}`.trim();
     },
 
+    get currentPreviews() {
+      const list = this.currentProject && this.currentProject.previews;
+      if (!Array.isArray(list)) return [];
+      return list.map((item) => ({
+        id: item.id || '',
+        src: item.src || '',
+        label: typeof item.label === 'string' ? item.label : (item.label && (item.label[this.lang] || item.label.pt)) || ''
+      }));
+    },
+
+    get activePreview() {
+      return this.currentPreviews[this.activePreviewIndex] || this.currentPreviews[0] || null;
+    },
+
+    selectPreview(index) {
+      if (index < 0 || index >= this.currentPreviews.length) return;
+      this.activePreviewIndex = index;
+    },
+
     isValidLink(url) {
       return typeof url === 'string' && url.trim() !== '' && url.trim() !== '#';
     },
@@ -205,6 +225,7 @@ document.addEventListener('alpine:init', () => {
       if (index === this.activeProjectIndex) return;
       if (index < 0 || index >= this.projects.length) return;
       this.activeProjectIndex = index;
+      this.activePreviewIndex = 0;
       this.isIframeLoaded = false;
       this.hasPreconnected = false;
       this.refreshIcons();
@@ -214,6 +235,7 @@ document.addEventListener('alpine:init', () => {
       if (index < 0 || index >= this.projects.length) return;
       if (index !== this.activeProjectIndex) {
         this.activeProjectIndex = index;
+        this.activePreviewIndex = 0;
         this.isIframeLoaded = false;
         this.hasPreconnected = false;
         this.refreshIcons();
@@ -237,6 +259,7 @@ document.addEventListener('alpine:init', () => {
         const idx = this.projects.findIndex((p) => p.slug === slug || p.id === slug);
         if (idx !== -1) {
           this.activeProjectIndex = idx;
+          this.activePreviewIndex = 0;
           this.currentView = 'project';
           this.isIframeLoaded = false;
           this.hasPreconnected = false;
@@ -253,6 +276,7 @@ document.addEventListener('alpine:init', () => {
       if (index < 0 || index >= this.projects.length) return;
       const project = this.projects[index];
       this.activeProjectIndex = index;
+      this.activePreviewIndex = 0;
       this.currentView = 'project';
       this.isIframeLoaded = false;
       this.hasPreconnected = false;
