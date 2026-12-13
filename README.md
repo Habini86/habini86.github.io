@@ -68,7 +68,7 @@ Não é necessário editar `index.html` nem `app.js`. Adicione um objeto ao arra
   id: '02-nome-do-projeto',
   slug: '02-nome-do-projeto',
   category: { pt: 'Comercial e Margem', en: 'Sales and Margin' },
-  tools: ['Power BI', 'Star Schema', 'DAX', 'TMDL', 'Power Query M', 'PBIP'],
+  tools: ['Power BI', 'SQL', 'Star Schema'],
   title: {
     pt: 'Nome Direto do Projeto',
     en: 'Direct Project Title'

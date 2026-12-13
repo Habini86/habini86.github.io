@@ -119,10 +119,15 @@ button:focus-visible,
 
 .cards-subgrid-2,
 .cards-subgrid-3,
-.cards-subgrid-4 {
+.cards-subgrid-4,
+.cards-summary-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.25rem;
+}
+
+.cards-summary-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .card-sync-2,
@@ -130,7 +135,7 @@ button:focus-visible,
 .card-sync-4 {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.9rem;
 }
 
 @media (min-width: 768px) {
@@ -141,7 +146,7 @@ button:focus-visible,
 
   .cards-subgrid-3,
   .cards-subgrid-4 {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
     gap: 1.5rem;
   }
 
@@ -152,7 +157,7 @@ button:focus-visible,
       display: grid;
       grid-template-rows: subgrid;
       align-items: center;
-      row-gap: 0.75rem;
+      row-gap: 0.9rem;
     }
 
     .card-sync-2 {
@@ -178,6 +183,22 @@ button:focus-visible,
       flex-direction: column;
       justify-content: center;
     }
+  }
+}
+
+@media (min-width: 1024px) {
+  .cards-summary-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .card-sync-2,
+  .card-sync-3,
+  .card-sync-4 {
+    grid-row: auto;
+    grid-template-rows: auto;
   }
 }
 
@@ -225,6 +246,7 @@ button:focus-visible,
   line-height: 1.30;
   letter-spacing: -0.01em;
   font-weight: 600;
+  text-wrap: balance;
 }
 
 .type-h4 {
@@ -233,6 +255,7 @@ button:focus-visible,
   line-height: 1.35;
   letter-spacing: 0;
   font-weight: 600;
+  text-wrap: balance;
 }
 
 .type-lead {
@@ -247,7 +270,8 @@ button:focus-visible,
   font-weight: 400;
   text-align: justify;
   text-justify: inter-word;
-  hyphens: auto;
+  hyphens: none;
+  text-wrap: pretty;
 }
 
 .type-code {
@@ -288,4 +312,18 @@ button:focus-visible,
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px) 0 0 / 32px 32px,
     var(--bg-secondary);
   box-shadow: var(--frame-shadow);
+}
+
+.iframe-frame--loaded {
+  aspect-ratio: auto;
+  height: 0;
+  padding-bottom: calc(56.25% + 38px);
+}
+
+.iframe-frame--loaded iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
 }

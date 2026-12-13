@@ -12,7 +12,7 @@
  *   id: '02-vendas-comerciais',
  *   slug: '02-vendas-comerciais',
  *   category: { pt: 'Comercial e Margem', en: 'Sales and Margin' },
- *   tools: ['Power BI', 'Star Schema', 'DAX', 'TMDL', 'Power Query M', 'PBIP'],
+ *   tools: ['Power BI', 'SQL', 'Star Schema'],
  *   title: { pt: 'Painel Executivo de Vendas', en: 'Executive Sales Dashboard' },
  *   summary: {
  *     pt: 'Resumo de 2 linhas sobre o negócio, o período dos dados e o que o painel resolve.',
@@ -61,7 +61,7 @@ window.PORTFOLIO_CONFIG = {
       themeToggleLight: 'Claro',
       themeToggleDark: 'Escuro',
       skipToContent: 'Pular para o conteúdo principal',
-      heroEyebrow: 'Vinícius Zerbini • Business Intelligence e Dados',
+      heroEyebrow: 'Vinicius Zerbini • Business Intelligence e Dados',
       heroTitle: 'Transformo dados complexos em decisões claras de negócio.',
       heroSubtitle:
         'Sou profissional de Business Intelligence e Análise de Dados focado em estruturar bases, modelar indicadores confiáveis e construir painéis que respondem perguntas reais da operação e da diretoria. Aqui reúno meus projetos práticos, as descobertas de cada análise e a documentação técnica por trás das decisões.',
@@ -117,7 +117,7 @@ window.PORTFOLIO_CONFIG = {
       themeToggleLight: 'Light',
       themeToggleDark: 'Dark',
       skipToContent: 'Skip to main content',
-      heroEyebrow: 'Vinícius Zerbini • Business Intelligence & Data',
+      heroEyebrow: 'Vinicius Zerbini • Business Intelligence & Data',
       heroTitle: 'Turning complex data into clear business decisions.',
       heroSubtitle:
         'I am a Business Intelligence and Data Analytics professional focused on structuring raw datasets, modeling reliable metrics, and building interactive dashboards that answer real operational and executive questions. Here I share my practical cases, key findings, and the technical documentation behind each decision.',
@@ -171,7 +171,7 @@ window.PORTFOLIO_CONFIG = {
         pt: 'Varejo Náutico e Operações',
         en: 'Marine Retail & Operations'
       },
-      tools: ['Power BI', 'Star Schema', 'DAX', 'TMDL', 'Python', 'Power Query M', 'PBIP'],
+      tools: ['Power BI', 'Python', 'SQL', 'Star Schema'],
       title: {
         pt: 'LH Nautical: Margem Real, Canais e Ciclo Financeiro',
         en: 'LH Nautical: Real Margin, Channels & Cash Cycle'

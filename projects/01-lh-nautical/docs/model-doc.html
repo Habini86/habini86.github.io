@@ -14,11 +14,11 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="../../../assets/css/style.css?v=20261213" />
+  <link rel="stylesheet" href="../../../assets/css/style.css?v=20261214" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="../../../assets/js/tailwind.config.js?v=20261213"></script>
+  <script src="../../../assets/js/tailwind.config.js?v=20261214"></script>
   <script defer src="https://unpkg.com/lucide@1.89.0/dist/umd/lucide.min.js"></script>
-  <script defer src="./model-doc.js?v=20261213"></script>
+  <script defer src="./model-doc.js?v=20261214"></script>
   <script defer src="https://unpkg.com/alpinejs@3.17.6/dist/cdn.min.js"></script>
 </head>
 <body class="bg-canvas text-ink font-sans min-h-screen flex flex-col antialiased transition-colors duration-200" x-data="modelDocApp" x-cloak>
@@ -134,23 +134,23 @@
     </section>
 
     <!-- Cards Resumo -->
-    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
-      <div class="rounded-xl border border-subtle bg-surface p-5 space-y-1">
+    <section class="cards-summary-grid">
+      <div class="rounded-xl border border-subtle bg-surface p-5 card-sync-3">
         <p class="type-badge font-mono text-ink-secondary" x-text="t.dimensionsLabel">Dimensões</p>
         <p class="font-display text-2xl sm:text-3xl font-bold text-kpi-gold tabular-kpi">8</p>
         <p class="type-meta text-ink-muted" x-text="t.dimensionsDesc">Calendário, Cliente, Produto, Loja e Pedido</p>
       </div>
-      <div class="rounded-xl border border-subtle bg-surface p-5 space-y-1">
+      <div class="rounded-xl border border-subtle bg-surface p-5 card-sync-3">
         <p class="type-badge font-mono text-ink-secondary" x-text="t.factsLabel">Tabelas Fato</p>
         <p class="font-display text-2xl sm:text-3xl font-bold text-accent-link tabular-kpi">9</p>
         <p class="type-meta text-ink-muted" x-text="t.factsDesc">Vendas, Compras, Devoluções, NF-e e Estoque</p>
       </div>
-      <div class="rounded-xl border border-subtle bg-surface p-5 space-y-1">
+      <div class="rounded-xl border border-subtle bg-surface p-5 card-sync-3">
         <p class="type-badge font-mono text-ink-secondary" x-text="t.pagesLabel">Páginas do Relatório</p>
         <p class="font-display text-2xl sm:text-3xl font-bold text-semantic-success tabular-kpi">3</p>
         <p class="type-meta text-ink-muted" x-text="t.pagesDesc">Estratégico, Operacional e Faturamento</p>
       </div>
-      <div class="rounded-xl border border-subtle bg-surface p-5 space-y-1">
+      <div class="rounded-xl border border-subtle bg-surface p-5 card-sync-3">
         <p class="type-badge font-mono text-ink-secondary" x-text="t.rawLabel">Bases CSV</p>
         <p class="font-display text-2xl sm:text-3xl font-bold text-ink tabular-kpi" x-text="t.rawCount">24 CSVs</p>
         <p class="type-meta text-ink-muted" x-text="t.rawDesc">Ingestão parametrizada via Power Query M</p>
@@ -196,9 +196,12 @@
       <p class="type-body text-ink-secondary prose-measure" x-text="t.daxSectionIntro"></p>
 
       <div class="space-y-4">
-        <template x-for="(group, idx) in t.measureGroups" :key="group.folder">
-          <details class="group rounded-xl border border-subtle bg-surface overflow-hidden" :open="idx === 0">
-            <summary class="touch-target cursor-pointer list-none px-5 py-4 flex items-center justify-between gap-3 bg-surface hover:bg-elevated transition-colors">
+        <template x-for="group in t.measureGroups" :key="group.folder">
+          <details class="group rounded-xl border border-subtle bg-surface overflow-hidden" :open="openDaxFolder === group.folder">
+            <summary
+              @click.prevent="toggleDaxFolder(group.folder)"
+              class="touch-target cursor-pointer list-none px-5 py-4 flex items-center justify-between gap-3 bg-surface hover:bg-elevated transition-colors"
+            >
               <div class="flex items-center gap-2.5 min-w-0">
                 <i data-lucide="folder-open" class="w-4 h-4 shrink-0" :class="measureAccentClass(group.accent)"></i>
                 <span class="type-h4 font-display text-ink truncate" x-text="group.folder"></span>

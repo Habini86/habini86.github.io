@@ -214,7 +214,7 @@ document.addEventListener('alpine:init', () => {
         },
         {
           folder: '04 - Curva de Pareto de Devoluções',
-          accent: 'success',
+          accent: 'amber',
           items: [
             {
               name: 'Valor_Devolucao_Produto',
@@ -514,7 +514,7 @@ document.addEventListener('alpine:init', () => {
         },
         {
           folder: '04 - Returns Pareto Curve',
-          accent: 'success',
+          accent: 'amber',
           items: [
             {
               name: 'Valor_Devolucao_Produto',
@@ -642,6 +642,7 @@ document.addEventListener('alpine:init', () => {
   Alpine.data('modelDocApp', () => ({
     lang: getSavedLang(),
     theme: getSavedTheme(),
+    openDaxFolder: null,
 
     init() {
       this.syncDocumentTheme();
@@ -664,6 +665,11 @@ document.addEventListener('alpine:init', () => {
       if (role === 'format') return 'bg-canvas text-semantic-success border-subtle';
       if (role === 'audit') return 'bg-canvas text-ink-secondary border-subtle';
       return 'bg-accent-surface text-accent-link border-accent-border';
+    },
+
+    toggleDaxFolder(folder) {
+      this.openDaxFolder = this.openDaxFolder === folder ? null : folder;
+      this.refreshIcons();
     },
 
     toggleTheme() {
