@@ -36,8 +36,17 @@ document.addEventListener('alpine:init', () => {
     }
   }
 
+  const PROFILE = {
+    githubUrl: 'https://github.com/Habini86',
+    linkedinUrl: 'https://www.linkedin.com/in/vinicius-zerbini/'
+  };
+
   const I18N = {
     pt: {
+      brandTitle: 'Habini86',
+      brandSubtitle: 'BI Portfolio',
+      navGithub: 'GitHub',
+      navLinkedin: 'LinkedIn',
       documentTitle: 'LH Nautical — Documentação do Modelo Semântico',
       docBadge: 'TMDL • DAX',
       headerTitle: 'LH Nautical — Modelo Semântico',
@@ -58,19 +67,19 @@ document.addEventListener('alpine:init', () => {
       questionReasoningLabel: 'Como analisei',
       questionFindingLabel: 'Resultado obtido',
       businessSummary:
-        'A LH Nautical vende peças e equipamentos náuticos em 14 categorias e 12 marcas para clientes pessoa física e jurídica. A base cobre 7 anos entre 2020 e 2026 com 3 lojas físicas, 3 armazéns regionais e o canal de e-commerce, que concentra cerca de 70% da receita.',
+        'A LH Nautical vende peças e equipamentos náuticos em 14 categorias e 12 marcas para clientes pessoa física e jurídica. A base cobre 7 anos entre 2020 e 2026 com 3 lojas físicas, 3 armazéns regionais e o canal de e\u2011commerce, que concentra cerca de 70% da receita.',
       pagesOverview: [
         {
           name: 'Estratégico',
           question: 'Quanto sobra de lucro real, qual canal puxa a receita e existe sazonalidade?',
           answer:
-            'Sobram R$ 302,4 Mi de lucro líquido com margem estável perto de 27% nas 6 unidades. O e-commerce gera cerca de 70% da receita e a demanda segue forte sazonalidade náutica, com pico no verão em dezembro e janeiro e menor movimento no inverno em julho.',
+            'Sobram R$ 302,4 Mi de lucro líquido com margem estável perto de 27% nas 6 unidades. O e\u2011commerce gera cerca de 70% da receita e a demanda segue forte sazonalidade náutica, com pico no verão em dezembro e janeiro e menor movimento no inverno em julho.',
           reasoning:
             'Cruzei receita bruta, ICMS, IPI, devoluções concluídas e CMV na curva mensal e na matriz entre armazéns e lojas físicas.'
         },
         {
           name: 'Operacional',
-          question: 'Onde estão os gargalos de NF-e, quais dias vendem mais e quem são os clientes mais fiéis?',
+          question: 'Onde estão os gargalos de NF\u2011e, quais dias vendem mais e quem são os clientes mais fiéis?',
           answer:
             'Quase 18% dos pedidos pagos ou confirmados seguem sem nota emitida, gargalo que se repete em 2026. As vendas no balcão mantêm constância semanal com picos de quarta, sexta e sábado, e os 10 clientes mais fiéis compram em todas as 14 categorias com ticket acima de R$ 36,5 mil.',
           reasoning:
@@ -88,7 +97,7 @@ document.addEventListener('alpine:init', () => {
       dimensionsLabel: 'Dimensões',
       dimensionsDesc: 'Calendário, Cliente, Produto, Loja e Pedido',
       factsLabel: 'Tabelas Fato',
-      factsDesc: 'Vendas, Compras, Devoluções, NF-e e Estoque',
+      factsDesc: 'Vendas, Compras, Devoluções, NF\u2011e e Estoque',
       pagesLabel: 'Páginas do Relatório',
       pagesDesc: 'Estratégico, Operacional e Faturamento',
       rawLabel: 'Bases CSV',
@@ -338,6 +347,10 @@ document.addEventListener('alpine:init', () => {
       ]
     },
     en: {
+      brandTitle: 'Habini86',
+      brandSubtitle: 'BI Portfolio',
+      navGithub: 'GitHub',
+      navLinkedin: 'LinkedIn',
       documentTitle: 'LH Nautical — Semantic Model Documentation',
       docBadge: 'TMDL • DAX',
       headerTitle: 'LH Nautical — Semantic Model',
@@ -358,19 +371,19 @@ document.addEventListener('alpine:init', () => {
       questionReasoningLabel: 'How I analyzed it',
       questionFindingLabel: 'Key finding',
       businessSummary:
-        'LH Nautical retails marine equipment and parts across 14 categories and 12 brands to both individual and corporate buyers. The dataset covers 7 years from 2020 to 2026 across 3 physical stores, 3 regional warehouses, and an e-commerce channel that drives roughly 70% of revenue.',
+        'LH Nautical retails marine equipment and parts across 14 categories and 12 brands to both individual and corporate buyers. The dataset covers 7 years from 2020 to 2026 across 3 physical stores, 3 regional warehouses, and an e\u2011commerce channel that drives roughly 70% of revenue.',
       pagesOverview: [
         {
           name: 'Strategic',
           question: 'How much real profit remains, which channel leads revenue, and is there seasonality?',
           answer:
-            'Net profit reaches R$ 302.4M with a steady margin near 27% across all 6 business units. E-commerce drives roughly 70% of revenue and demand follows sharp marine seasonality, peaking in summer across December and January and dipping in winter in July.',
+            'Net profit reaches R$ 302.4M with a steady margin near 27% across all 6 business units. E\u2011commerce drives roughly 70% of revenue and demand follows sharp marine seasonality, peaking in summer across December and January and dipping in winter in July.',
           reasoning:
             'I combined gross revenue, ICMS, IPI, completed returns, and COGS across the monthly trend and the warehouse-versus-store matrix.'
         },
         {
           name: 'Operational',
-          question: 'Where are NF-e bottlenecks, which weekdays sell best, and who are the most loyal buyers?',
+          question: 'Where are NF\u2011e bottlenecks, which weekdays sell best, and who are the most loyal buyers?',
           answer:
             'Nearly 18% of paid or confirmed orders still lack an issued invoice, a recurring bottleneck into 2026. Store sales stay consistent all week with peaks on Wednesday, Friday, and Saturday, while the top 10 loyal clients buy across all 14 categories with tickets above R$ 36.5K.',
           reasoning:
@@ -654,6 +667,10 @@ document.addEventListener('alpine:init', () => {
       return I18N[this.lang] || I18N.pt;
     },
 
+    get profile() {
+      return PROFILE;
+    },
+
     measureAccentClass(accent) {
       if (accent === 'success') return 'text-semantic-success';
       if (accent === 'gold') return 'text-kpi-gold';
@@ -667,9 +684,17 @@ document.addEventListener('alpine:init', () => {
       return 'bg-accent-surface text-accent-link border-accent-border';
     },
 
-    toggleDaxFolder(folder) {
-      this.openDaxFolder = this.openDaxFolder === folder ? null : folder;
+    toggleDaxFolder(folder, detailsEl) {
+      const willOpen = this.openDaxFolder !== folder;
+      this.openDaxFolder = willOpen ? folder : null;
       this.refreshIcons();
+      if (willOpen && detailsEl) {
+        this.$nextTick(() => {
+          const headerOffset = 84;
+          const targetTop = detailsEl.getBoundingClientRect().top + window.scrollY - headerOffset;
+          window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+        });
+      }
     },
 
     toggleTheme() {

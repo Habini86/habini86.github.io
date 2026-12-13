@@ -171,13 +171,13 @@ window.PORTFOLIO_CONFIG = {
         pt: 'Varejo Náutico e Operações',
         en: 'Marine Retail & Operations'
       },
-      tools: ['Power BI', 'Python', 'SQL', 'Star Schema'],
+      tools: ['Power BI', 'Python', 'Star Schema'],
       title: {
         pt: 'LH Nautical: Margem Real, Canais e Ciclo Financeiro',
         en: 'LH Nautical: Real Margin, Channels & Cash Cycle'
       },
       summary: {
-        pt: 'Cruzei 24 tabelas do ERP de uma rede náutica entre 2020 e 2026 para medir lucro líquido real, gargalos de NF-e e ciclo de caixa.',
+        pt: 'Cruzei 24 tabelas do ERP de uma rede náutica entre 2020 e 2026 para medir lucro líquido real, gargalos de NF\u2011e e ciclo de caixa.',
         en: 'I joined 24 ERP tables from a marine retail network covering 2020 to 2026 to track real net profit, invoice gaps, and cash cycle.'
       },
       businessContext: {
@@ -197,7 +197,7 @@ window.PORTFOLIO_CONFIG = {
       storytelling: {
         pt: {
           context:
-            'As vendas no e-commerce, que puxam cerca de 70% da receita, e nas lojas físicas ficavam espalhadas em tabelas do ERP sem cruzar impostos, devoluções e custo das mercadorias. Faltava clareza sobre quanto lucro realmente sobrava e onde estavam os atrasos de emissão de nota fiscal.',
+            'As vendas no e\u2011commerce, que puxam cerca de 70% da receita, e nas lojas físicas ficavam espalhadas em tabelas do ERP sem cruzar impostos, devoluções e custo das mercadorias. Faltava clareza sobre quanto lucro realmente sobrava e onde estavam os atrasos de emissão de nota fiscal.',
           solution:
             'Unifiquei as 24 tabelas do ERP em um modelo único ligado por produto, loja, cliente, pedido e calendário, separando receita líquida real, prazos de pagamento e auditoria fiscal em três visões executivas para diretoria, operação e financeiro.',
           findings:
@@ -207,7 +207,7 @@ window.PORTFOLIO_CONFIG = {
         },
         en: {
           context:
-            'E-commerce sales, which drive around 70% of revenue, and physical store transactions lived in separate ERP tables without tying in taxes, completed returns, and product costs. Leadership lacked clarity on true net profit and where fiscal invoice bottlenecks were accumulating.',
+            'E\u2011commerce sales, which drive around 70% of revenue, and physical store transactions lived in separate ERP tables without tying in taxes, completed returns, and product costs. Leadership lacked clarity on true net profit and where fiscal invoice bottlenecks were accumulating.',
           solution:
             'I unified all 24 ERP tables into a single analytical model connected by product, unit, customer, order, and calendar, separating real net margin, payment timing, and fiscal auditing into three executive views for leadership, operations, and finance.',
           findings:
@@ -222,13 +222,13 @@ window.PORTFOLIO_CONFIG = {
             page: 'Estratégico',
             question: 'Quanto sobra de lucro real, qual canal puxa a receita e existe sazonalidade?',
             answer:
-              'Sobram R$ 302,4 Mi de lucro líquido com margem estável perto de 27% nas 6 unidades. O e-commerce gera cerca de 70% da receita e a demanda segue forte sazonalidade náutica, com pico no verão em dezembro e janeiro e menor movimento no inverno em julho.',
+              'Sobram R$ 302,4 Mi de lucro líquido com margem estável perto de 27% nas 6 unidades. O e\u2011commerce gera cerca de 70% da receita e a demanda segue forte sazonalidade náutica, com pico no verão em dezembro e janeiro e menor movimento no inverno em julho.',
             reasoning:
               'Cruzei receita bruta, ICMS, IPI, devoluções concluídas e CMV na curva mensal e na matriz entre armazéns e lojas físicas.'
           },
           {
             page: 'Operacional',
-            question: 'Onde estão os gargalos de NF-e, quais dias vendem mais e quem são os clientes mais fiéis?',
+            question: 'Onde estão os gargalos de NF\u2011e, quais dias vendem mais e quem são os clientes mais fiéis?',
             answer:
               'Quase 18% dos pedidos pagos ou confirmados seguem sem nota emitida, gargalo que se repete em 2026. As vendas no balcão mantêm constância semanal com picos de quarta, sexta e sábado, e os 10 clientes mais fiéis compram em todas as 14 categorias com ticket acima de R$ 36,5 mil.',
             reasoning:
@@ -248,13 +248,13 @@ window.PORTFOLIO_CONFIG = {
             page: 'Strategic',
             question: 'How much real profit remains, which channel leads revenue, and is there seasonality?',
             answer:
-              'Net profit reaches R$ 302.4M with a steady margin near 27% across all 6 business units. E-commerce drives roughly 70% of revenue and demand follows sharp marine seasonality, peaking in summer across December and January and dipping in winter in July.',
+              'Net profit reaches R$ 302.4M with a steady margin near 27% across all 6 business units. E\u2011commerce drives roughly 70% of revenue and demand follows sharp marine seasonality, peaking in summer across December and January and dipping in winter in July.',
             reasoning:
               'I combined gross revenue, ICMS, IPI, completed returns, and COGS across the monthly trend and the warehouse-versus-store matrix.'
           },
           {
             page: 'Operational',
-            question: 'Where are NF-e bottlenecks, which weekdays sell best, and who are the most loyal buyers?',
+            question: 'Where are NF\u2011e bottlenecks, which weekdays sell best, and who are the most loyal buyers?',
             answer:
               'Nearly 18% of paid or confirmed orders still lack an issued invoice, a recurring bottleneck into 2026. Store sales stay consistent all week with peaks on Wednesday, Friday, and Saturday, while the top 10 loyal clients buy across all 14 categories with tickets above R$ 36.5K.',
             reasoning:

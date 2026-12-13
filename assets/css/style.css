@@ -123,7 +123,8 @@ button:focus-visible,
 .cards-summary-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.25rem;
+  gap: clamp(1.25rem, 2.5vw, 1.75rem);
+  align-items: stretch;
 }
 
 .cards-summary-grid {
@@ -135,19 +136,37 @@ button:focus-visible,
 .card-sync-4 {
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 1.125rem;
+}
+
+.card-sync-2 > *,
+.card-sync-3 > *,
+.card-sync-4 > * {
+  align-self: start;
+  width: 100%;
+  margin: 0;
+}
+
+.card-badge {
+  width: auto !important;
+  align-self: start;
+}
+
+.card-footer-sync {
+  align-self: stretch !important;
+  margin-top: auto !important;
 }
 
 @media (min-width: 768px) {
   .cards-subgrid-2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem;
   }
 
   .cards-subgrid-3,
   .cards-subgrid-4 {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
-    gap: 1.5rem;
   }
 
   @supports (grid-template-rows: subgrid) {
@@ -156,8 +175,8 @@ button:focus-visible,
     .card-sync-4 {
       display: grid;
       grid-template-rows: subgrid;
-      align-items: center;
-      row-gap: 0.9rem;
+      align-items: start;
+      row-gap: 1rem;
     }
 
     .card-sync-2 {
@@ -174,14 +193,13 @@ button:focus-visible,
 
     .card-badge {
       justify-self: start;
-      align-self: center;
+      align-self: start;
+      width: auto !important;
     }
 
     .card-footer-sync {
-      align-self: stretch;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
+      align-self: stretch !important;
+      margin-top: 0 !important;
     }
   }
 }
@@ -197,6 +215,7 @@ button:focus-visible,
   .card-sync-2,
   .card-sync-3,
   .card-sync-4 {
+    display: flex;
     grid-row: auto;
     grid-template-rows: auto;
   }
@@ -246,7 +265,9 @@ button:focus-visible,
   line-height: 1.30;
   letter-spacing: -0.01em;
   font-weight: 600;
+  text-align: left;
   text-wrap: balance;
+  hyphens: none;
 }
 
 .type-h4 {
@@ -255,7 +276,9 @@ button:focus-visible,
   line-height: 1.35;
   letter-spacing: 0;
   font-weight: 600;
+  text-align: left;
   text-wrap: balance;
+  hyphens: none;
 }
 
 .type-lead {
@@ -266,12 +289,22 @@ button:focus-visible,
 
 .type-body {
   font-size: clamp(0.875rem, 0.85rem + 0.15vw, 0.96875rem);
-  line-height: 1.62;
+  line-height: 1.65;
   font-weight: 400;
   text-align: justify;
+  text-align-last: left;
   text-justify: inter-word;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  -webkit-hyphenate-limit-before: 3;
+  -webkit-hyphenate-limit-after: 3;
+  hyphenate-limit-chars: 7 3 3;
+  overflow-wrap: break-word;
+}
+
+.nowrap {
+  white-space: nowrap;
   hyphens: none;
-  text-wrap: pretty;
 }
 
 .type-code {
