@@ -14,12 +14,12 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./assets/css/style.css" />
+  <link rel="stylesheet" href="./assets/css/style.css?v=20261212" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="./assets/js/tailwind.config.js"></script>
+  <script src="./assets/js/tailwind.config.js?v=20261212"></script>
   <script defer src="https://unpkg.com/lucide@1.89.0/dist/umd/lucide.min.js"></script>
-  <script defer src="./assets/js/projects-data.js"></script>
-  <script defer src="./assets/js/app.js"></script>
+  <script defer src="./assets/js/projects-data.js?v=20261212"></script>
+  <script defer src="./assets/js/app.js?v=20261212"></script>
   <script defer src="https://unpkg.com/alpinejs@3.17.6/dist/cdn.min.js"></script>
 </head>
 <body class="bg-canvas text-ink font-sans min-h-screen flex flex-col antialiased transition-colors duration-200" x-data="portfolioApp" x-cloak>
@@ -117,13 +117,13 @@
       <section class="space-y-4 border-b border-subtle pb-8 sm:pb-10">
         <p class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-accent-surface border border-accent-border text-accent-link font-mono type-badge">
           <i data-lucide="layers" class="w-3.5 h-3.5"></i>
-          <span x-text="t.heroEyebrow">Analytics Engineering e Business Intelligence</span>
+          <span x-text="t.heroEyebrow">Vinícius Zerbini • Business Intelligence e Dados</span>
         </p>
         <h1 class="type-display font-display text-ink max-w-4xl" x-text="t.heroTitle">
-          Do dado bruto no ERP às decisões que movem o negócio.
+          Transformo dados complexos em decisões claras de negócio.
         </h1>
         <p class="type-lead prose-measure text-ink-secondary" x-text="t.heroSubtitle">
-          Projetos de Power BI construídos de ponta a ponta: trato os dados em Python e Power Query, modelo em Star Schema e versiono cada painel no Git com arquivos .pbip, DAX e bases abertas.
+          Sou profissional de Business Intelligence e Análise de Dados focado em estruturar bases, modelar indicadores confiáveis e construir painéis que respondem perguntas reais da operação e da diretoria. Aqui reúno meus projetos práticos, as descobertas de cada análise e a documentação técnica por trás das decisões.
         </p>
       </section>
 
@@ -314,7 +314,7 @@
           <article class="rounded-xl border border-subtle bg-surface p-5 sm:p-6 space-y-3">
             <div class="flex items-center gap-2 text-accent-link type-badge font-mono">
               <i data-lucide="cpu" class="w-4 h-4"></i>
-              <h3 x-text="t.starSolutionTitle">Como Construí</h3>
+              <h3 x-text="t.starSolutionTitle">O Trabalho Feito</h3>
             </div>
             <p class="type-body text-ink-secondary" x-text="currentStory.solution"></p>
           </article>
@@ -344,13 +344,37 @@
                 ></span>
                 <h3 class="type-h4 font-display text-ink" x-text="item.question"></h3>
                 <p class="type-body text-ink-secondary" x-text="item.answer"></p>
-                <div x-show="item.reasoning" class="pt-3 mt-auto border-t border-subtle space-y-1">
-                  <span class="block type-badge font-mono text-ink-muted" x-text="t.questionReasoningLabel">Como analisei</span>
-                  <p class="type-meta text-ink-muted" x-text="item.reasoning"></p>
-                </div>
               </article>
             </template>
           </div>
+        </section>
+
+        <!-- Card de Destaque Visual: Bastidores Técnicos -->
+        <section
+          x-show="isValidLink(currentProject.docHtmlPath)"
+          class="rounded-xl border border-accent-border border-l-4 border-l-accent-amber bg-surface p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4"
+        >
+          <div class="space-y-2 max-w-3xl">
+            <span
+              class="inline-flex items-center gap-1.5 type-badge font-mono text-accent-link"
+            >
+              <i data-lucide="code-2" class="w-4 h-4"></i>
+              <span x-text="t.techDeepDiveEyebrow">Bastidores Técnicos</span>
+            </span>
+            <h2 class="type-h3 font-display text-ink" x-text="t.techDeepDiveTitle">
+              Quer ver como cheguei a esses resultados?
+            </h2>
+            <p class="type-body text-ink-secondary" x-text="t.techDeepDiveDesc">
+              Separei uma página dedicada às decisões técnicas deste projeto: lá você encontra minha linha de raciocínio analítico por aba, a estrutura de tabelas dimensões e fatos, os relacionamentos e as fórmulas DAX reais usadas no modelo.
+            </p>
+          </div>
+          <a
+            :href="currentProject.docHtmlPath"
+            class="touch-target shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg type-meta font-semibold bg-accent-surface text-accent-link border border-accent-border hover:border-accent-amber transition-colors whitespace-nowrap"
+          >
+            <span x-text="t.techDeepDiveCta">Ver Detalhamento Técnico e DAX</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
         </section>
 
         <!-- Barra de dica "Como explorar" -->

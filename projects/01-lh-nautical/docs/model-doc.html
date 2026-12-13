@@ -14,11 +14,11 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="../../../assets/css/style.css" />
+  <link rel="stylesheet" href="../../../assets/css/style.css?v=20261212" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="../../../assets/js/tailwind.config.js"></script>
+  <script src="../../../assets/js/tailwind.config.js?v=20261212"></script>
   <script defer src="https://unpkg.com/lucide@1.89.0/dist/umd/lucide.min.js"></script>
-  <script defer src="./model-doc.js"></script>
+  <script defer src="./model-doc.js?v=20261212"></script>
   <script defer src="https://unpkg.com/alpinejs@3.17.6/dist/cdn.min.js"></script>
 </head>
 <body class="bg-canvas text-ink font-sans min-h-screen flex flex-col antialiased transition-colors duration-200" x-data="modelDocApp" x-cloak>
@@ -102,10 +102,10 @@
       </p>
     </section>
 
-    <!-- Seção 1: O Negócio e as Páginas do Painel -->
+    <!-- Seção 1: Decisões Analíticas e Como Cheguei aos Resultados -->
     <section class="space-y-4">
       <h3 class="type-h2 font-display text-ink" x-text="t.businessHeading">
-        O Negócio e as Páginas do Painel
+        Decisões Analíticas e Como Cheguei aos Resultados
       </h3>
 
       <div class="rounded-xl border border-subtle bg-surface p-5 sm:p-6">
@@ -120,10 +120,13 @@
               x-text="page.name"
             ></span>
             <h4 class="type-h4 font-display text-ink" x-text="page.question"></h4>
-            <p class="type-body text-ink-secondary" x-text="page.answer"></p>
-            <div x-show="page.reasoning" class="pt-3 mt-auto border-t border-subtle space-y-1">
-              <span class="block type-badge font-mono text-ink-muted" x-text="t.questionReasoningLabel">Como analisei</span>
-              <p class="type-meta text-ink-muted" x-text="page.reasoning"></p>
+            <div class="space-y-1">
+              <span class="block type-badge font-mono text-accent-link" x-text="t.questionReasoningLabel">Como analisei</span>
+              <p class="type-body text-ink-secondary" x-text="page.reasoning"></p>
+            </div>
+            <div x-show="page.answer" class="pt-3 mt-auto border-t border-subtle space-y-1">
+              <span class="block type-badge font-mono text-ink-muted" x-text="t.questionFindingLabel">Resultado obtido</span>
+              <p class="type-meta text-ink-muted" x-text="page.answer"></p>
             </div>
           </article>
         </template>

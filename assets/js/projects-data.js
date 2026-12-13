@@ -61,10 +61,10 @@ window.PORTFOLIO_CONFIG = {
       themeToggleLight: 'Claro',
       themeToggleDark: 'Escuro',
       skipToContent: 'Pular para o conteúdo principal',
-      heroEyebrow: 'Analytics Engineering e Business Intelligence',
-      heroTitle: 'Do dado bruto no ERP às decisões que movem o negócio.',
+      heroEyebrow: 'Vinícius Zerbini • Business Intelligence e Dados',
+      heroTitle: 'Transformo dados complexos em decisões claras de negócio.',
       heroSubtitle:
-        'Projetos de Power BI construídos de ponta a ponta: trato os dados em Python e Power Query, modelo em Star Schema e versiono cada painel no Git com arquivos .pbip, DAX e bases abertas.',
+        'Sou profissional de Business Intelligence e Análise de Dados focado em estruturar bases, modelar indicadores confiáveis e construir painéis que respondem perguntas reais da operação e da diretoria. Aqui reúno meus projetos práticos, as descobertas de cada análise e a documentação técnica por trás das decisões.',
       selectorLabel: 'Selecionar Case',
       catalogLabel: 'Projetos do Portfólio',
       catalogCountSingular: '1 case disponível',
@@ -82,10 +82,15 @@ window.PORTFOLIO_CONFIG = {
       businessLabel: 'O Negócio',
       dataScopeLabel: 'A Base de Dados',
       starContextTitle: 'O Contexto',
-      starSolutionTitle: 'Como Construí',
+      starSolutionTitle: 'O Trabalho Feito',
       starFindingsTitle: 'O Que Descobri',
       questionsSectionTitle: 'Perguntas Que o Painel Responde',
       questionReasoningLabel: 'Como analisei',
+      techDeepDiveEyebrow: 'Bastidores Técnicos',
+      techDeepDiveTitle: 'Quer ver como cheguei a esses resultados?',
+      techDeepDiveDesc:
+        'Separei uma página dedicada às decisões técnicas deste projeto: lá você encontra minha linha de raciocínio analítico por aba, a estrutura de tabelas dimensões e fatos, os relacionamentos e as fórmulas DAX reais usadas no modelo.',
+      techDeepDiveCta: 'Ver Detalhamento Técnico e DAX',
       tipLabel: 'Como explorar',
       stageBadge: 'Palco Interativo 16:9',
       facadeEyebrow: 'Preview Executivo • Power BI',
@@ -112,10 +117,10 @@ window.PORTFOLIO_CONFIG = {
       themeToggleLight: 'Light',
       themeToggleDark: 'Dark',
       skipToContent: 'Skip to main content',
-      heroEyebrow: 'Analytics Engineering & Business Intelligence',
-      heroTitle: 'From raw ERP data to decisions that move the business.',
+      heroEyebrow: 'Vinícius Zerbini • Business Intelligence & Data',
+      heroTitle: 'Turning complex data into clear business decisions.',
       heroSubtitle:
-        'End-to-end Power BI projects: I clean data with Python and Power Query, model Star Schemas, and version every report in Git with .pbip files, DAX, and open datasets.',
+        'I am a Business Intelligence and Data Analytics professional focused on structuring raw datasets, modeling reliable metrics, and building interactive dashboards that answer real operational and executive questions. Here I share my practical cases, key findings, and the technical documentation behind each decision.',
       selectorLabel: 'Select Case',
       catalogLabel: 'Portfolio Projects',
       catalogCountSingular: '1 case available',
@@ -133,10 +138,15 @@ window.PORTFOLIO_CONFIG = {
       businessLabel: 'The Business',
       dataScopeLabel: 'The Dataset',
       starContextTitle: 'The Context',
-      starSolutionTitle: 'How I Built It',
+      starSolutionTitle: 'What I Delivered',
       starFindingsTitle: 'What I Found',
       questionsSectionTitle: 'Questions Answered by the Dashboard',
       questionReasoningLabel: 'How I analyzed it',
+      techDeepDiveEyebrow: 'Technical Deep Dive',
+      techDeepDiveTitle: 'Want to see how I reached these results?',
+      techDeepDiveDesc:
+        'I created a dedicated page for the technical decisions behind this project, covering my analytical reasoning per view, the dimensional table structure, relationships, and the actual DAX formulas used in the model.',
+      techDeepDiveCta: 'View Technical Details & DAX',
       tipLabel: 'How to explore',
       stageBadge: '16:9 Interactive Stage',
       facadeEyebrow: 'Executive Preview • Power BI',
@@ -189,7 +199,7 @@ window.PORTFOLIO_CONFIG = {
           context:
             'As vendas no e-commerce, que puxam cerca de 70% da receita, e nas lojas físicas ficavam espalhadas em tabelas do ERP sem cruzar impostos, devoluções e custo das mercadorias. Faltava clareza sobre quanto lucro realmente sobrava e onde estavam os atrasos de emissão de nota fiscal.',
           solution:
-            'Validei o esquema dos 24 CSVs em Python com DuckDB e PostgreSQL, tratei a ingestão em Power Query M e modelei um Star Schema com 8 dimensões e 9 tabelas fato no Power BI. Escrevi medidas DAX para DRE real, prazos ponderados de caixa e auditoria de NF-e com código versionado em .pbip.',
+            'Unifiquei as 24 tabelas do ERP em um modelo único ligado por produto, loja, cliente, pedido e calendário, separando receita líquida real, prazos de pagamento e auditoria fiscal em três visões executivas para diretoria, operação e financeiro.',
           findings:
             'Consolidei R$ 1,13 Bi em receita líquida e R$ 302,4 Mi de lucro com margem próxima de 27%, identificando reação mensal acima de R$ 94 Mi no 4º trimestre. Também mapeei mais de 7,3 mil pedidos pagos ou confirmados ainda sem nota fiscal emitida e concentrei o foco nas devoluções concluídas.',
           howToTest:
@@ -199,7 +209,7 @@ window.PORTFOLIO_CONFIG = {
           context:
             'E-commerce sales, which drive around 70% of revenue, and physical store transactions lived in separate ERP tables without tying in taxes, completed returns, and product costs. Leadership lacked clarity on true net profit and where fiscal invoice bottlenecks were accumulating.',
           solution:
-            'I validated all 24 CSV schemas in Python using DuckDB and PostgreSQL, built parameterized Power Query M ingestion, and modeled a Star Schema with 8 dimensions and 9 fact tables in Power BI. I wrote DAX measures for real P&L, cash flow timing, and invoice auditing under Git .pbip version control.',
+            'I unified all 24 ERP tables into a single analytical model connected by product, unit, customer, order, and calendar, separating real net margin, payment timing, and fiscal auditing into three executive views for leadership, operations, and finance.',
           findings:
             'The model consolidated R$ 1.13B in net revenue and R$ 302.4M in net profit at a margin near 27%, revealing a strong fourth-quarter rebound above R$ 94M per month. It also exposed over 7.3K paid or confirmed orders missing fiscal invoices and isolated the impact of completed returns.',
           howToTest:

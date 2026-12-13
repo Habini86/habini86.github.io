@@ -54,8 +54,9 @@ document.addEventListener('alpine:init', () => {
       introPrefix: 'Neste documento mostro como transformei os 24 arquivos CSV do ERP versionados em',
       introSuffix:
         'em um modelo Star Schema pronto para responder perguntas de margem, operação e fluxo de caixa sem depender de planilhas soltas.',
-      businessHeading: 'O Negócio e as Páginas do Painel',
+      businessHeading: 'Decisões Analíticas e Como Cheguei aos Resultados',
       questionReasoningLabel: 'Como analisei',
+      questionFindingLabel: 'Resultado obtido',
       businessSummary:
         'A LH Nautical vende peças e equipamentos náuticos em 14 categorias e 12 marcas para clientes pessoa física e jurídica. A base cobre 7 anos entre 2020 e 2026 com 3 lojas físicas, 3 armazéns regionais e o canal de e-commerce, que concentra cerca de 70% da receita.',
       pagesOverview: [
@@ -173,8 +174,9 @@ document.addEventListener('alpine:init', () => {
       introPrefix: 'Here I document how I transformed 24 raw ERP CSV tables stored in',
       introSuffix:
         'into a Star Schema semantic model built to answer margin, operations, and cash cycle questions without relying on manual spreadsheets.',
-      businessHeading: 'The Business and Report Pages',
+      businessHeading: 'Analytical Decisions and How I Reached the Results',
       questionReasoningLabel: 'How I analyzed it',
+      questionFindingLabel: 'Key finding',
       businessSummary:
         'LH Nautical retails marine equipment and parts across 14 categories and 12 brands to both individual and corporate buyers. The dataset covers 7 years from 2020 to 2026 across 3 physical stores, 3 regional warehouses, and an e-commerce channel that drives roughly 70% of revenue.',
       pagesOverview: [
