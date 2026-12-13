@@ -21,21 +21,21 @@ Repositório hospedado no **GitHub Pages** em [habini86.github.io](https://habin
 
 ## 2. Identidade Visual, Escrita e Padrões de UX
 
-A vitrine foi desenhada para que **Tech Leads, Gestores de BI e Recrutadores** entendam primeiro o negócio por trás dos dados e depois validem a engenharia e os resultados:
+A vitrine foi desenhada para que **Tech Leads, Gestores de BI e Recrutadores** conheçam primeiro o perfil profissional e o impacto de negócio de cada projeto antes de explorar os bastidores técnicos:
 
-1. **Identidade Visual Dual sem Azul Genérico:**
+1. **Identidade Visual Dual, Header Unificado e Alinhamento Editorial:**
    - **Tema Escuro padrão — Paleta Carvão e Âmbar:** fundo em carvão `#0F1115`, cartões em grafite `#181B22` e destaques em âmbar `#F59E0B` e ouro `#FACC15`.
    - **Tema Claro Editorial — Paleta Papel Quente e Mostarda:** fundo em papel `#FAF8F5`, superfície `#F2EFE9`, texto em carvão `#1C1917` e links em âmbar escuro `#B45309`.
-   - **Tipografia:** títulos e KPIs em `Space Grotesk`, corpo em `Inter` e código ou metadados em `JetBrains Mono`, carregadas via Google Fonts.
-   - **Preferências sincronizadas:** idioma `habini86_bi_lang` e tema `habini86_bi_theme` ficam salvos em `localStorage` entre `index.html` e as documentações em `docs/model-doc.html`.
-2. **Escrita Humana e Storytelling de Negócio:**
-   - **Explique o negócio antes dos números:** cada projeto inclui resumo no catálogo e um bloco **Sobre o Negócio e os Dados** explicando o ramo da empresa, o recorte temporal e o tamanho das tabelas.
-   - **Use verbos de ação em primeira pessoa:** nos cards **O Contexto**, **Como Construí** e **O Que Descobri**, conte o que você tratou, modelou, cruzou e descobriu, evitando listas soltas de palavras-chave.
-   - **Mapeie perguntas reais dos visuais:** adicione o bloco **Perguntas Que o Painel Responde** conectando cada página do relatório às decisões de negócio.
-   - **Evite parênteses explicativos e termos literais de gráfico:** arredonde percentuais na narrativa como `cerca de 70%` ou `margem próxima de 27%`, deixando os números exatos para os cartões de KPI e tabelas, e prefira vocabulário natural de negócio como `queda` ou `menor movimento` no lugar de termos literais como `vale`.
-3. **Palco 16:9 com Facade Click-to-Load:**
-   - O container `aspect-video` reserva a proporção 16:9 desde o carregamento para evitar deslocamento de layout.
-   - Antes do clique no CTA único **`Carregar Dashboard Interativo`**, a capa exibe resumo e os 4 KPIs reais sem montar o `<iframe>`, aplicando `preconnect` no hover ou foco e oferecendo **`Abrir Relatório em Tela Cheia`** no mobile abaixo de `640px`.
+   - **Tipografia e Alinhamento de Cards:** títulos e KPIs em `Space Grotesk`, corpo em `Inter` e código em `JetBrains Mono`. Cards irmãos sincronizam suas faixas internas pelo topo com **CSS Subgrid**, títulos equilibrados via `text-wrap: balance`, parágrafos justificados com `hyphenate-limit-chars: 7 3 3`, rodapés travados na mesma régua horizontal e siglas como `NF-e` e `e-commerce` protegidas com hífen não-separável.
+   - **Header Unificado e Preferências Sincronizadas:** `index.html` e `docs/model-doc.html` compartilham o mesmo cabeçalho com retorno direto à Home, GitHub, LinkedIn na cor oficial `#0A66C2`, alternância de tema `habini86_bi_theme` e idioma `habini86_bi_lang` em `localStorage`.
+2. **Hero Pessoal e Divisão Clara entre Resultados e Bastidores Técnicos:**
+   - **Home Introdutória:** apresenta **Vinicius Zerbini** e sua atuação em Business Intelligence e Análise de Dados sem amarrar o portfólio inteiro às ferramentas de um único case.
+   - **Página do Case:** foca em contexto de negócio, **O Trabalho Feito**, **O Que Descobri** e **Perguntas Que o Painel Responde** entregando diretamente as descobertas reais, seguida pelo bloco de destaque **Bastidores Técnicos** que leva à documentação técnica.
+   - **Documentação do Modelo:** em `docs/model-doc.html`, exibe a linha de raciocínio analítico por página, a estrutura dimensional e o catálogo completo de medidas DAX em acordeão exclusivo com todas as pastas inicialmente fechadas e rolagem automática ao abrir.
+   - **Escrita Limpa:** use verbos de ação em primeira pessoa, arredonde percentuais no texto corrido, evite parênteses explicativos e prefira vocabulário natural de negócio como `queda` ou `menor movimento` no lugar de termos literais como `vale`.
+3. **Palco 16:9 com Facade Click-to-Load e Ajuste Dinâmico de Zoom:**
+   - O container `aspect-video` reserva a proporção 16:9 antes do carregamento com resumo e 4 KPIs reais sem montar o `<iframe>`, aplicando `preconnect` no hover ou foco e oferecendo **`Abrir Relatório em Tela Cheia`** no mobile abaixo de `640px`.
+   - Ao carregar o relatório, `.iframe-frame--loaded` compensa dinamicamente a barra inferior do Power BI Service em qualquer largura ou nível de zoom, evitando faixas brancas nas laterais.
 
 ---
 
@@ -68,7 +68,7 @@ Não é necessário editar `index.html` nem `app.js`. Adicione um objeto ao arra
   id: '02-nome-do-projeto',
   slug: '02-nome-do-projeto',
   category: { pt: 'Comercial e Margem', en: 'Sales and Margin' },
-  tools: ['Power BI', 'SQL', 'Star Schema'],
+  tools: ['Power BI', 'Python', 'Star Schema'],
   title: {
     pt: 'Nome Direto do Projeto',
     en: 'Direct Project Title'
@@ -90,13 +90,13 @@ Não é necessário editar `index.html` nem `app.js`. Adicione um objeto ao arra
   storytelling: {
     pt: {
       context: 'Qual problema existia nos dados antes do painel em 2 ou 3 linhas.',
-      solution: 'Como tratei os dados, modelei o Star Schema e estruturei o .pbip.',
+      solution: 'O trabalho entregue ao negócio em linguagem direta.',
       findings: 'O que descobri nos números e qual decisão isso destrava.',
       howToTest: 'Onde filtrar e quais páginas comparar dentro do dashboard.'
     },
     en: {
       context: 'What data or business problem existed prior to the report.',
-      solution: 'How I cleaned the data, built the Star Schema, and versioned the .pbip.',
+      solution: 'What I delivered for the business in direct terms.',
       findings: 'What the numbers revealed and what decision it supports.',
       howToTest: 'Which slicers and report pages to test inside the embed.'
     }
@@ -106,14 +106,16 @@ Não é necessário editar `index.html` nem `app.js`. Adicione um objeto ao arra
       {
         page: 'Estratégico',
         question: 'Pergunta de negócio respondida na primeira página?',
-        answer: 'Quais visuais e métricas criei para responder à pergunta.'
+        answer: 'Resposta com a descoberta real exibida no card do case.',
+        reasoning: 'Linha de raciocínio técnico exibida na página de documentação.'
       }
     ],
     en: [
       {
         page: 'Strategic',
         question: 'Business question answered on the first page?',
-        answer: 'Which visuals and metrics I built to answer it.'
+        answer: 'Answer with the real business finding shown on the case card.',
+        reasoning: 'Analytical reasoning shown on the technical documentation page.'
       }
     ]
   },

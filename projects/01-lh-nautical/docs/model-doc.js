@@ -176,7 +176,7 @@ document.addEventListener('alpine:init', () => {
         },
         {
           folder: '02 - Prazos Médios Ponderados — Fluxo de Caixa',
-          accent: 'gold',
+          accent: 'amber',
           items: [
             {
               name: 'PMR_Dias',
@@ -243,7 +243,7 @@ document.addEventListener('alpine:init', () => {
         },
         {
           folder: '05 - Dashboard',
-          accent: 'gold',
+          accent: 'amber',
           items: [
             {
               name: 'Total_Pedidos',
@@ -480,7 +480,7 @@ document.addEventListener('alpine:init', () => {
         },
         {
           folder: '02 - Weighted Average Terms — Cash Flow',
-          accent: 'gold',
+          accent: 'amber',
           items: [
             {
               name: 'PMR_Dias',
@@ -547,7 +547,7 @@ document.addEventListener('alpine:init', () => {
         },
         {
           folder: '05 - Dashboard',
-          accent: 'gold',
+          accent: 'amber',
           items: [
             {
               name: 'Total_Pedidos',

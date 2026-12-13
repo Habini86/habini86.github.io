@@ -117,7 +117,39 @@ erDiagram
     dFuncionario ||--o{ fCompras : "id_employees -> buyer_id"
 ```
 
-### 5.4. Principais Medidas DAX em `_Medidas.tmdl`
+### 5.4. Catálogo Completo das 25 Medidas DAX em `_Medidas.tmdl`
+
+Organizei as **25 medidas** do modelo em **5 pastas** separando KPIs exibidos diretamente nos visuais, medidas auxiliares que alimentam cálculos terceiros e medidas de formatação dinâmica e auditoria:
+
+| Medida | Pasta | Papel | O Que Alimenta ou Resolve |
+| :--- | :--- | :--- | :--- |
+| `Faturamento_Bruto` | `01 - DRE e Margem Real` | Exibida no painel | Base para `Faturamento_Liquido` e `Ticket_Medio` |
+| `Impostos_Vendas` | `01 - DRE e Margem Real` | Exibida no painel | Deduzida em `Faturamento_Liquido` |
+| `Total_Devolucoes` | `01 - DRE e Margem Real` | Exibida no painel | Deduzida em `Faturamento_Liquido` |
+| `Faturamento_Liquido` | `01 - DRE e Margem Real` | Exibida no painel | Base para `Lucro_Liquido_Real` e `Margem Lucro %` |
+| `CMV_Total` | `01 - DRE e Margem Real` | Auxiliar de cálculo | Deduzida para calcular `Lucro_Liquido_Real` |
+| `Lucro_Liquido_Real` | `01 - DRE e Margem Real` | Exibida no painel | Numerador de `Margem Lucro %` |
+| `Margem Lucro %` | `01 - DRE e Margem Real` | Exibida no painel | Rentabilidade líquida sobre vendas |
+| `PMR_Dias` | `02 - Prazos Médios Ponderados — Fluxo de Caixa` | Exibida no painel | Compõe `Diferenca_Fluxo_Caixa_Dias` |
+| `PMPF_Dias` | `02 - Prazos Médios Ponderados — Fluxo de Caixa` | Exibida no painel | Compõe `Diferenca_Fluxo_Caixa_Dias` |
+| `Diferenca_Fluxo_Caixa_Dias` | `02 - Prazos Médios Ponderados — Fluxo de Caixa` | Exibida no painel | Alimenta `Status_Ciclo_Financeiro` e `Cor_Ciclo_Financeiro` |
+| `Media_Vendas_Diaria_Real` | `03 - Operacional POS e Auditoria ERP` | Exibida no painel | Média diária de itens vendidos no período |
+| `Status_Auditoria_ERP` | `03 - Operacional POS e Auditoria ERP` | Apoio analítico | Sinaliza pedidos pagos sem NF-e em tabelas de detalhe |
+| `Valor_Devolucao_Produto` | `04 - Curva de Pareto de Devoluções` | Auxiliar de cálculo | Base para calcular `Pareto_Acumulado_Devolucoes_%` |
+| `Pareto_Acumulado_Devolucoes_%` | `04 - Curva de Pareto de Devoluções` | Apoio analítico | Concentração acumulada de devoluções por produto |
+| `Total_Pedidos` | `05 - Dashboard` | Exibida no painel | Denominador de `Ticket_Medio` |
+| `Ticket_Medio` | `05 - Dashboard` | Exibida no painel | Valor médio bruto por pedido |
+| `Qtd_Itens_Vendidos` | `05 - Dashboard` | Exibida no painel | Volume físico total vendido |
+| `Clientes_Ativos` | `05 - Dashboard` | Exibida no painel | Clientes únicos no recorte selecionado |
+| `Status_Ciclo_Financeiro` | `05 - Dashboard` | Rótulo e cor dinâmica | Texto explicativo no cartão de ciclo financeiro |
+| `Cor_Ciclo_Financeiro` | `05 - Dashboard` | Rótulo e cor dinâmica | Cor condicional no cartão de ciclo financeiro |
+| `Media_Vendas_Dia_Semana_POS` | `05 - Dashboard` | Exibida no painel | Faturamento médio diário nas lojas por dia da semana |
+| `Pedidos_Pendentes_NFe` | `05 - Dashboard` | Exibida no painel | Pedidos pagos ou confirmados sem NF-e |
+| `Pedidos_Com_NFe` | `05 - Dashboard` | Exibida no painel | Pedidos pagos ou confirmados com NF-e |
+| `% Pedidos Com NF-e` | `05 - Dashboard` | Apoio analítico | Cobertura de emissão fiscal sobre pedidos |
+| `Diversidade_Categorias` | `05 - Dashboard` | Exibida no painel | Quantidade de categorias distintas por cliente |
+
+Abaixo estão cinco fórmulas centrais extraídas literalmente do arquivo `_Medidas.tmdl`:
 
 ```dax
 measure Faturamento_Liquido =
@@ -209,6 +241,7 @@ measure Pedidos_Pendentes_NFe =
 
 ## 7. Integração na Vitrine Web
 
-- **Card do Catálogo e Visão do Case:** exibe resumo do negócio, 4 KPIs no topo, bloco **Sobre o Negócio e os Dados**, narrativa em primeira pessoa com **O Contexto**, **Como Construí** e **O Que Descobri**, além dos 3 cards de **Perguntas Que o Painel Responde**.
-- **Palco 16:9 com Facade:** carrega apenas após o clique no botão **`Carregar Dashboard Interativo`** em `bg-accent-cta` com `text-on-yellow`, respeitando o tema ativo Carvão e Âmbar ou Papel Quente e Mostarda.
-- **Documentação HTML Bilíngue:** `./docs/model-doc.html` e `./docs/model-doc.js` compartilham idioma e tema com a vitrine via `localStorage`.
+- **Tags Macro e Foco em Negócio:** o case exibe apenas pilares macro `Power BI`, `Python` e `Star Schema`, priorizando na página inicial do projeto o bloco **Sobre o Negócio e os Dados**, os cards **O Contexto**, **O Trabalho Feito** e **O Que Descobri**, além dos 3 cards de **Perguntas Que o Painel Responde** entregando diretamente as descobertas reais.
+- **Bastidores Técnicos Dedicados:** logo abaixo das perguntas, o bloco de destaque **Bastidores Técnicos** direciona para `./docs/model-doc.html`, onde ficam a linha de raciocínio por aba, o diagrama dimensional e o acordeão exclusivo das 5 pastas DAX com auto-scroll e header unificado com retorno à Home.
+- **Palco 16:9 sem Sobras Laterais:** carrega o relatório Power BI sob demanda após o clique em **`Carregar Dashboard Interativo`**, compensando dinamicamente a barra inferior do Power BI Service em qualquer largura ou nível de zoom para evitar faixas brancas nas laterais.
+- **Sincronização Bilíngue e de Tema:** `./docs/model-doc.html` e `./docs/model-doc.js` compartilham idioma e tema Carvão e Âmbar ou Papel Quente e Mostarda com a vitrine via `localStorage`.
