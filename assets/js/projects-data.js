@@ -17,7 +17,7 @@
  *     en: { problem: '...', engineering: '...', impact: '...', howToTest: '...' }
  *   },
  *   kpis: [
- *     { value: { pt: 'R$ 10 Mi', en: 'R$ 10M' }, label: { pt: 'Receita', en: 'Revenue' }, accent: 'sky' }
+ *     { value: { pt: 'R$ 10 Mi', en: 'R$ 10M' }, label: { pt: 'Receita', en: 'Revenue' }, accent: 'gold' }
  *   ],
  *   iframeUrl: 'https://app.powerbi.com/view?r=SEU_CODIGO_PUBLISH_TO_WEB',
  *   pbipFolderUrl: 'https://github.com/Habini86/habini86.github.io/tree/main/projects/02-vendas-comerciais/powerbi',
@@ -42,6 +42,10 @@ window.PORTFOLIO_CONFIG = {
       navLinkedin: 'LinkedIn',
       langToggleLabel: 'EN',
       langToggleAria: 'Alternar idioma para Inglês',
+      themeToLightAria: 'Alternar para tema claro editorial',
+      themeToDarkAria: 'Alternar para tema escuro carvão',
+      themeToggleLight: 'Claro',
+      themeToggleDark: 'Escuro',
       skipToContent: 'Pular para o conteúdo principal',
       heroEyebrow: 'Analytics Engineering & Business Intelligence',
       heroTitle: 'Dashboards auditáveis do dado bruto à decisão executiva.',
@@ -84,6 +88,10 @@ window.PORTFOLIO_CONFIG = {
       navLinkedin: 'LinkedIn',
       langToggleLabel: 'PT',
       langToggleAria: 'Switch language to Portuguese',
+      themeToLightAria: 'Switch to light editorial theme',
+      themeToDarkAria: 'Switch to dark charcoal theme',
+      themeToggleLight: 'Light',
+      themeToggleDark: 'Dark',
       skipToContent: 'Skip to main content',
       heroEyebrow: 'Analytics Engineering & Business Intelligence',
       heroTitle: 'Auditable dashboards from raw data to executive decision.',
@@ -157,7 +165,7 @@ window.PORTFOLIO_CONFIG = {
         }
       },
       kpis: [
-        { value: { pt: 'R$ 1,13 Bi', en: 'R$ 1.13B' }, label: { pt: 'Receita Líq.', en: 'Net Revenue' }, accent: 'sky' },
+        { value: { pt: 'R$ 1,13 Bi', en: 'R$ 1.13B' }, label: { pt: 'Receita Líq.', en: 'Net Revenue' }, accent: 'gold' },
         { value: { pt: 'R$ 302,42 Mi', en: 'R$ 302.42M' }, label: { pt: 'Lucro', en: 'Net Profit' }, accent: 'emerald' },
         { value: { pt: '26,82%', en: '26.82%' }, label: { pt: 'Margem', en: 'Margin' }, accent: 'amber' },
         { value: { pt: '49 Mil', en: '49K' }, label: { pt: 'Pedidos', en: 'Orders' }, accent: 'slate' }

@@ -1,5 +1,6 @@
 document.addEventListener('alpine:init', () => {
   const LANG_STORAGE_KEY = 'habini86_bi_lang';
+  const THEME_STORAGE_KEY = 'habini86_bi_theme';
 
   function getSavedLang() {
     try {
@@ -18,14 +19,33 @@ document.addEventListener('alpine:init', () => {
     }
   }
 
+  function getSavedTheme() {
+    try {
+      const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+      return saved === 'light' ? 'light' : 'dark';
+    } catch (_) {
+      return 'dark';
+    }
+  }
+
+  function saveTheme(theme) {
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch (_) {
+      // Ignore storage restrictions in private browsing modes.
+    }
+  }
+
   Alpine.data('portfolioApp', () => ({
     lang: getSavedLang(),
+    theme: getSavedTheme(),
     activeProjectIndex: 0,
     currentView: 'home',
     isIframeLoaded: false,
     hasPreconnected: false,
 
     init() {
+      this.syncDocumentTheme();
       this.syncDocumentLang();
       this.syncViewFromHash();
       window.addEventListener('hashchange', () => this.syncViewFromHash());
@@ -91,10 +111,10 @@ document.addEventListener('alpine:init', () => {
     },
 
     kpiAccentClass(accent) {
-      if (accent === 'sky') return 'text-sky-300';
-      if (accent === 'emerald') return 'text-emerald-300';
-      if (accent === 'amber') return 'text-amber-300';
-      return 'text-slate-100';
+      if (accent === 'gold' || accent === 'sky') return 'text-kpi-gold';
+      if (accent === 'emerald' || accent === 'success') return 'text-semantic-success';
+      if (accent === 'amber') return 'text-accent-link';
+      return 'text-ink';
     },
 
     preconnectIframe() {
@@ -231,6 +251,18 @@ document.addEventListener('alpine:init', () => {
     unloadIframe() {
       this.isIframeLoaded = false;
       this.refreshIcons();
+    },
+
+    toggleTheme() {
+      this.theme = this.theme === 'dark' ? 'light' : 'dark';
+      saveTheme(this.theme);
+      this.syncDocumentTheme();
+      this.refreshIcons();
+    },
+
+    syncDocumentTheme() {
+      document.documentElement.classList.toggle('dark', this.theme === 'dark');
+      document.documentElement.classList.toggle('light', this.theme === 'light');
     },
 
     toggleLang() {

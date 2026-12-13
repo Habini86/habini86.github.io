@@ -8,6 +8,12 @@
     name="description"
     content="Portfólio de Business Intelligence e Analytics Engineering de Habini86: dashboards Power BI interativos, projetos .pbip auditáveis, modelagem Star Schema, DAX e bases versionadas."
   />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="./assets/css/style.css" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="./assets/js/tailwind.config.js"></script>
@@ -16,30 +22,30 @@
   <script defer src="./assets/js/app.js"></script>
   <script defer src="https://unpkg.com/alpinejs@3.17.6/dist/cdn.min.js"></script>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased" x-data="portfolioApp" x-cloak>
+<body class="bg-canvas text-ink font-sans min-h-screen flex flex-col antialiased transition-colors duration-200" x-data="portfolioApp" x-cloak>
   <a
     href="#main-content"
-    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-amber-500 focus:text-slate-950 focus:text-sm focus:font-semibold"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-accent-cta focus:text-on-yellow focus:text-sm focus:font-semibold"
     x-text="t.skipToContent"
   >
     Pular para o conteúdo principal
   </a>
 
   <!-- Header -->
-  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-2 sm:gap-4">
+  <header class="sticky top-0 z-30 border-b border-subtle bg-header-bg backdrop-blur">
+    <div class="site-container min-h-[4rem] flex items-center justify-between gap-2 sm:gap-4">
       <a
         href="#main-content"
         @click.prevent="goHome()"
-        class="flex items-center gap-2 text-slate-100 hover:text-sky-400 transition-colors whitespace-nowrap shrink-0"
+        class="touch-target flex items-center gap-2.5 text-ink hover:text-accent-link transition-colors whitespace-nowrap shrink-0"
       >
-        <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900 border border-slate-800 text-sky-400 shrink-0">
+        <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-surface border border-subtle text-accent-link shrink-0">
           <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
         </span>
-        <span class="font-semibold tracking-tight text-sm sm:text-base">
+        <span class="font-display font-bold tracking-tight text-sm sm:text-base">
           <span x-text="t.brandTitle">Habini86</span>
-          <span class="hidden sm:inline text-slate-400 mx-1">|</span>
-          <span class="hidden sm:inline text-sky-400" x-text="t.brandSubtitle">BI Portfolio</span>
+          <span class="hidden sm:inline text-ink-muted mx-1">|</span>
+          <span class="hidden sm:inline text-accent-link font-semibold" x-text="t.brandSubtitle">BI Portfolio</span>
         </span>
       </a>
 
@@ -51,9 +57,9 @@
           :title="t.navGithub"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-1.5 p-2 sm:px-3 sm:py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-300 bg-slate-900 border border-slate-800 hover:border-slate-700 hover:text-white transition-colors whitespace-nowrap"
+          class="touch-target inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-ink-secondary bg-surface border border-subtle hover:border-accent-amber hover:text-ink transition-colors whitespace-nowrap"
         >
-          <svg class="w-4 h-4 text-slate-300 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <svg class="w-4 h-4 text-current shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
           </svg>
           <span class="hidden sm:inline" x-text="t.navGithub">GitHub</span>
@@ -66,9 +72,9 @@
           :title="t.navLinkedin"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-1.5 p-2 sm:px-3 sm:py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-300 bg-slate-900 border border-slate-800 hover:border-slate-700 hover:text-white transition-colors whitespace-nowrap"
+          class="touch-target inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-ink-secondary bg-surface border border-subtle hover:border-accent-amber hover:text-ink transition-colors whitespace-nowrap"
         >
-          <svg class="w-4 h-4 text-sky-400 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <svg class="w-4 h-4 text-accent-link shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
           </svg>
           <span class="hidden sm:inline" x-text="t.navLinkedin">LinkedIn</span>
@@ -76,11 +82,27 @@
 
         <button
           type="button"
+          @click="toggleTheme()"
+          class="touch-target inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-ink bg-surface border border-subtle hover:border-accent-amber hover:text-accent-link transition-colors whitespace-nowrap"
+          :aria-label="theme === 'dark' ? t.themeToLightAria : t.themeToDarkAria"
+          :title="theme === 'dark' ? t.themeToLightAria : t.themeToDarkAria"
+        >
+          <span x-show="theme === 'dark'" class="inline-flex text-accent-link">
+            <i data-lucide="sun" class="w-4 h-4"></i>
+          </span>
+          <span x-show="theme === 'light'" class="inline-flex text-accent-link">
+            <i data-lucide="moon" class="w-4 h-4"></i>
+          </span>
+          <span class="hidden md:inline" x-text="theme === 'dark' ? t.themeToggleLight : t.themeToggleDark">Claro</span>
+        </button>
+
+        <button
+          type="button"
           @click="toggleLang()"
-          class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-200 bg-slate-900 border border-slate-700 hover:border-sky-400/50 hover:text-sky-300 transition-colors whitespace-nowrap"
+          class="touch-target inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-ink bg-surface border border-subtle hover:border-accent-amber hover:text-accent-link transition-colors whitespace-nowrap"
           :aria-label="t.langToggleAria"
         >
-          <i data-lucide="languages" class="w-4 h-4 text-sky-400"></i>
+          <i data-lucide="languages" class="w-4 h-4 text-accent-link"></i>
           <span x-text="t.langToggleLabel">EN</span>
         </button>
       </nav>
@@ -88,63 +110,63 @@
   </header>
 
   <!-- Main -->
-  <main id="main-content" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-4 sm:py-6 space-y-5">
+  <main id="main-content" class="flex-1 site-container py-8 sm:py-12 space-y-10">
     <!-- Visão Inicial (Home): Hero + Catálogo Dinâmico de Projetos -->
-    <div x-show="currentView === 'home'" class="space-y-5">
-      <!-- Hero compacto focado em valor de negócio acima da dobra -->
-      <section class="space-y-1.5 border-b border-slate-800/70 pb-4">
-        <p class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-sky-400">
+    <div x-show="currentView === 'home'" class="space-y-10">
+      <!-- Hero editorial focado em valor de negócio -->
+      <section class="space-y-4 border-b border-subtle pb-8 sm:pb-10">
+        <p class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-accent-surface border border-accent-border text-accent-link font-mono type-badge">
           <i data-lucide="layers" class="w-3.5 h-3.5"></i>
           <span x-text="t.heroEyebrow">Analytics Engineering &amp; Business Intelligence</span>
         </p>
-        <h1 class="text-xl sm:text-3xl font-bold tracking-tight text-slate-50 max-w-3xl leading-tight" x-text="t.heroTitle">
+        <h1 class="type-display font-display text-ink max-w-4xl" x-text="t.heroTitle">
           Dashboards auditáveis do dado bruto à decisão executiva.
         </h1>
-        <p class="text-xs sm:text-sm text-slate-300 max-w-3xl leading-relaxed" x-text="t.heroSubtitle">
+        <p class="type-lead prose-measure text-ink-secondary" x-text="t.heroSubtitle">
           Cada case combina visualização interativa no Power BI com modelagem Star Schema, medidas DAX em TMDL e bases versionadas em código aberto.
         </p>
       </section>
 
       <!-- Catálogo dinâmico de projetos -->
-      <section id="catalogo-projetos" class="space-y-3" aria-label="Catálogo de projetos">
+      <section id="catalogo-projetos" class="space-y-5" aria-label="Catálogo de projetos">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-slate-300">
-            <i data-lucide="folder-kanban" class="w-4 h-4 text-amber-400"></i>
+          <div class="flex items-center gap-2 type-badge font-mono text-ink-secondary">
+            <i data-lucide="folder-kanban" class="w-4 h-4 text-accent-link"></i>
             <span x-text="t.catalogLabel">Projetos do Portfólio</span>
           </div>
           <span
-            class="text-xs font-mono text-slate-400"
+            class="type-meta font-mono text-ink-muted"
             x-text="catalogCountLabel"
           ></span>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+        <div class="projects-grid">
           <template x-for="(project, index) in projects" :key="project.id">
             <button
               type="button"
               @click="openProject(index)"
-              class="group rounded-xl border border-slate-800 bg-slate-900/60 hover:border-sky-400/50 hover:bg-slate-900 p-4 text-left transition-colors flex flex-col justify-between gap-3"
+              class="group rounded-xl border border-subtle bg-surface hover:border-accent-amber hover:bg-elevated p-5 sm:p-6 text-left transition-all flex flex-col justify-between gap-5"
             >
-              <div class="space-y-1.5">
+              <div class="space-y-2.5">
                 <span
-                  class="inline-block text-[11px] font-mono uppercase tracking-wider text-amber-300"
+                  class="inline-block type-badge font-mono text-accent-link"
                   x-text="projectCategory(project)"
                 ></span>
-                <h2 class="text-base font-semibold text-slate-100 leading-snug group-hover:text-white" x-text="projectTabLabel(project)"></h2>
+                <h2 class="type-h3 font-display text-ink group-hover:text-accent-link transition-colors" x-text="projectTabLabel(project)"></h2>
               </div>
 
-              <div class="flex items-center justify-between gap-2 pt-2.5 border-t border-slate-800/80">
-                <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+              <div class="flex items-center justify-between gap-3 pt-4 border-t border-subtle">
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs sm:text-sm">
                   <template x-for="kpi in projectPreviewKpis(project)" :key="project.id + '-' + kpi.label">
-                    <span class="inline-flex items-baseline gap-1">
-                      <strong class="font-bold" :class="kpiAccentClass(kpi.accent)" x-text="kpi.value"></strong>
-                      <span class="text-slate-400" x-text="kpi.label"></span>
+                    <span class="inline-flex items-baseline gap-1.5">
+                      <strong class="font-display font-bold tabular-kpi" :class="kpiAccentClass(kpi.accent)" x-text="kpi.value"></strong>
+                      <span class="text-ink-muted text-xs" x-text="kpi.label"></span>
                     </span>
                   </template>
                 </div>
-                <span class="shrink-0 inline-flex items-center gap-1 text-xs font-semibold text-sky-300 group-hover:text-sky-200">
+                <span class="shrink-0 inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-accent-link group-hover:text-accent-link-hover">
                   <span x-text="t.goToProjectBtn">Abrir case</span>
-                  <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
                 </span>
               </div>
             </button>
@@ -155,35 +177,35 @@
 
     <!-- Visão Dedicada do Case Selecionado -->
     <template x-if="currentView === 'project' && currentProject">
-      <section id="active-project" class="space-y-4">
+      <section id="active-project" class="space-y-6">
         <!-- Barra superior de retorno claro para os projetos -->
         <div class="flex items-center justify-between gap-3">
           <button
             type="button"
             @click="goHome()"
-            class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-sky-300 bg-slate-900 border border-slate-700 hover:border-sky-400/50 hover:text-sky-200 transition-colors"
+            class="touch-target inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-ink bg-surface border border-subtle hover:border-accent-amber hover:text-accent-link transition-colors"
           >
-            <i data-lucide="arrow-left" class="w-4 h-4 text-sky-400"></i>
+            <i data-lucide="arrow-left" class="w-4 h-4 text-accent-link"></i>
             <span x-text="t.backToProjectsBtn">Voltar aos projetos</span>
           </button>
         </div>
 
         <!-- Cabeçalho do projeto ativo + KPIs acima da dobra + Links de Auditoria -->
-        <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-4 sm:p-5 space-y-4">
-          <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-3">
-            <div class="space-y-1.5">
+        <div class="rounded-xl border border-subtle bg-surface p-5 sm:p-7 space-y-6">
+          <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+            <div class="space-y-2.5">
               <span
-                class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium bg-amber-500/10 text-amber-300 border border-amber-500/25"
+                class="inline-flex items-center px-2.5 py-1 rounded-md type-badge font-mono bg-accent-surface text-accent-link border border-accent-border"
                 x-text="currentCategory"
               ></span>
-              <h1 class="text-lg sm:text-2xl font-bold text-slate-50 tracking-tight leading-snug" x-text="currentTitle"></h1>
+              <h1 class="type-h1 font-display text-ink" x-text="currentTitle"></h1>
             </div>
 
             <!-- Badges técnicas -->
             <div class="flex flex-wrap gap-1.5 lg:max-w-md lg:justify-end">
               <template x-for="tool in currentProject.tools" :key="tool">
                 <span
-                  class="px-2 py-0.5 rounded-md text-xs font-mono bg-slate-950 text-slate-300 border border-slate-800"
+                  class="px-2.5 py-1 rounded-md text-xs font-mono bg-canvas text-ink-secondary border border-subtle"
                   x-text="tool"
                 ></span>
               </template>
@@ -191,29 +213,29 @@
           </div>
 
           <!-- KPIs de impacto imediato acima da dobra -->
-          <div x-show="currentKpis.length > 0" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+          <div x-show="currentKpis.length > 0" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             <template x-for="kpi in currentKpis" :key="kpi.label">
-              <div class="rounded-lg border border-slate-800 bg-slate-950/75 px-3 py-2 flex flex-col">
+              <div class="rounded-lg border border-subtle bg-canvas px-4 py-3 flex flex-col gap-0.5">
                 <span
-                  class="text-base sm:text-lg font-bold tracking-tight"
+                  class="font-display text-xl sm:text-2xl font-bold tracking-tight tabular-kpi"
                   :class="kpiAccentClass(kpi.accent)"
                   x-text="kpi.value"
                 ></span>
-                <span class="text-xs text-slate-300" x-text="kpi.label"></span>
+                <span class="type-meta text-ink-secondary" x-text="kpi.label"></span>
               </div>
             </template>
           </div>
 
           <!-- Links secundários técnicos agrupados e discretos -->
-          <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-800/80">
+          <div class="flex flex-wrap items-center gap-2.5 pt-4 border-t border-subtle">
             <a
               x-show="isValidLink(currentProject.pbipFolderUrl)"
               :href="currentProject.pbipFolderUrl"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-slate-800 bg-slate-900/60 text-slate-300 hover:border-slate-700 hover:text-slate-100 transition-colors"
+              class="touch-target inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-subtle bg-canvas text-ink-secondary hover:border-accent-amber hover:text-ink transition-colors"
             >
-              <i data-lucide="folder-git-2" class="w-4 h-4 text-sky-400"></i>
+              <i data-lucide="folder-git-2" class="w-4 h-4 text-accent-link"></i>
               <span x-text="t.auditPbipBtn">Auditar Projeto .pbip</span>
             </a>
 
@@ -222,9 +244,9 @@
               :href="currentProject.projectReadmeUrl"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-slate-800 bg-slate-900/60 text-slate-300 hover:border-slate-700 hover:text-slate-100 transition-colors"
+              class="touch-target inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-subtle bg-canvas text-ink-secondary hover:border-accent-amber hover:text-ink transition-colors"
             >
-              <i data-lucide="file-text" class="w-4 h-4 text-slate-300"></i>
+              <i data-lucide="file-text" class="w-4 h-4 text-ink-secondary"></i>
               <span x-text="t.auditReadmeBtn">README Técnico</span>
             </a>
 
@@ -233,65 +255,65 @@
               :href="currentProject.dataFolderUrl"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-slate-800 bg-slate-900/60 text-slate-300 hover:border-slate-700 hover:text-slate-100 transition-colors"
+              class="touch-target inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-subtle bg-canvas text-ink-secondary hover:border-accent-amber hover:text-ink transition-colors"
             >
-              <i data-lucide="file-spreadsheet" class="w-4 h-4 text-amber-400"></i>
+              <i data-lucide="file-spreadsheet" class="w-4 h-4 text-accent-link"></i>
               <span x-text="t.auditDataBtn">Dados Raw</span>
             </a>
 
             <a
               x-show="isValidLink(currentProject.docHtmlPath)"
               :href="currentProject.docHtmlPath"
-              class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-slate-800 bg-slate-900/60 text-slate-300 hover:border-slate-700 hover:text-slate-100 transition-colors"
+              class="touch-target inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-subtle bg-canvas text-ink-secondary hover:border-accent-amber hover:text-ink transition-colors"
             >
-              <i data-lucide="book-open" class="w-4 h-4 text-sky-400"></i>
+              <i data-lucide="book-open" class="w-4 h-4 text-accent-link"></i>
               <span x-text="t.auditDocBtn">Documentação HTML</span>
             </a>
           </div>
         </div>
 
         <!-- Grid STAR de 3 colunas -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-          <article class="rounded-xl border border-slate-800 bg-slate-900/50 p-4 space-y-2">
-            <div class="flex items-center gap-2 text-amber-400 text-xs font-semibold uppercase tracking-wider">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+          <article class="rounded-xl border border-subtle bg-surface p-5 sm:p-6 space-y-3">
+            <div class="flex items-center gap-2 text-semantic-warning type-badge font-mono">
               <i data-lucide="alert-circle" class="w-4 h-4"></i>
               <h3 x-text="t.starProblemTitle">Dor de Negócio</h3>
             </div>
-            <p class="text-sm text-slate-300 leading-relaxed" x-text="currentStory.problem"></p>
+            <p class="text-sm sm:text-base text-ink-secondary leading-[1.65]" x-text="currentStory.problem"></p>
           </article>
 
-          <article class="rounded-xl border border-slate-800 bg-slate-900/50 p-4 space-y-2">
-            <div class="flex items-center gap-2 text-sky-400 text-xs font-semibold uppercase tracking-wider">
+          <article class="rounded-xl border border-subtle bg-surface p-5 sm:p-6 space-y-3">
+            <div class="flex items-center gap-2 text-accent-link type-badge font-mono">
               <i data-lucide="cpu" class="w-4 h-4"></i>
               <h3 x-text="t.starEngineeringTitle">Engenharia &amp; Modelagem</h3>
             </div>
-            <p class="text-sm text-slate-300 leading-relaxed" x-text="currentStory.engineering"></p>
+            <p class="text-sm sm:text-base text-ink-secondary leading-[1.65]" x-text="currentStory.engineering"></p>
           </article>
 
-          <article class="rounded-xl border border-slate-800 bg-slate-900/50 p-4 space-y-2">
-            <div class="flex items-center gap-2 text-emerald-400 text-xs font-semibold uppercase tracking-wider">
+          <article class="rounded-xl border border-subtle bg-surface p-5 sm:p-6 space-y-3">
+            <div class="flex items-center gap-2 text-semantic-success type-badge font-mono">
               <i data-lucide="trending-up" class="w-4 h-4"></i>
               <h3 x-text="t.starImpactTitle">Resultado &amp; Insight</h3>
             </div>
-            <p class="text-sm text-slate-300 leading-relaxed" x-text="currentStory.impact"></p>
+            <p class="text-sm sm:text-base text-ink-secondary leading-[1.65]" x-text="currentStory.impact"></p>
           </article>
         </div>
 
         <!-- Barra de dica "Onde clicar" -->
-        <div class="rounded-xl border border-sky-500/25 bg-sky-950/20 px-4 py-2.5 flex items-start sm:items-center gap-3">
-          <i data-lucide="mouse-pointer-click" class="w-4 h-4 text-sky-400 shrink-0 mt-0.5 sm:mt-0"></i>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            <strong class="text-sky-300 font-semibold" x-text="t.tipLabel">Onde clicar</strong>
-            <span class="text-slate-400 mx-1.5">—</span>
-            <span x-text="currentStory.howToTest"></span>
+        <div class="rounded-xl bg-accent-surface border border-accent-border border-l-4 border-l-accent-yellow px-4 sm:px-5 py-3.5 flex items-start sm:items-center gap-3">
+          <i data-lucide="mouse-pointer-click" class="w-4 h-4 text-accent-link shrink-0 mt-0.5 sm:mt-0"></i>
+          <p class="text-xs sm:text-sm text-ink leading-relaxed">
+            <strong class="text-accent-link font-semibold" x-text="t.tipLabel">Onde clicar</strong>
+            <span class="text-ink-muted mx-1.5">—</span>
+            <span class="text-ink-secondary" x-text="currentStory.howToTest"></span>
           </p>
         </div>
 
         <!-- Palco 16:9 com padrão Facade click-to-load -->
-        <div class="space-y-3">
+        <div class="space-y-3.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-slate-300">
-              <i data-lucide="monitor-play" class="w-4 h-4 text-sky-400"></i>
+            <div class="flex items-center gap-2 type-badge font-mono text-ink-secondary">
+              <i data-lucide="monitor-play" class="w-4 h-4 text-accent-link"></i>
               <span x-text="t.stageBadge">Palco Interativo 16:9</span>
             </div>
 
@@ -300,9 +322,9 @@
                 x-show="isIframeLoaded"
                 type="button"
                 @click="unloadIframe()"
-                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-800 bg-slate-900/60 text-slate-300 hover:border-slate-700 hover:text-slate-100 transition-colors"
+                class="touch-target inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-subtle bg-surface text-ink-secondary hover:border-accent-amber hover:text-ink transition-colors"
               >
-                <i data-lucide="power" class="w-3.5 h-3.5 text-amber-400"></i>
+                <i data-lucide="power" class="w-3.5 h-3.5 text-semantic-warning"></i>
                 <span x-text="t.unloadBtn">Encerrar Embed</span>
               </button>
 
@@ -311,7 +333,7 @@
                 :href="currentProject.iframeUrl"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-800 bg-slate-900/60 text-slate-300 hover:border-slate-700 hover:text-slate-100 transition-colors"
+                class="touch-target hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-subtle bg-surface text-ink-secondary hover:border-accent-amber hover:text-ink transition-colors"
               >
                 <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                 <span x-text="t.openFullscreenBtn">Abrir em Tela Cheia</span>
@@ -323,48 +345,48 @@
             <!-- Capa Facade Executiva antes do clique -->
             <div
               x-show="!isIframeLoaded"
-              class="absolute inset-0 flex flex-col items-center justify-center p-3 sm:p-6 text-center gap-2 sm:gap-4"
+              class="absolute inset-0 flex flex-col items-center justify-center p-4 sm:p-8 text-center gap-3 sm:gap-5"
             >
               <span
-                class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono uppercase tracking-wider bg-slate-950/90 text-sky-300 border border-slate-700/80"
+                class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full type-badge font-mono bg-canvas text-accent-link border border-subtle"
                 x-text="t.facadeEyebrow"
               >
                 Preview Executivo • Power BI
               </span>
 
-              <div class="space-y-1 max-w-xl">
-                <h3 class="text-sm sm:text-xl font-bold text-slate-50" x-text="t.facadeTitle">
+              <div class="space-y-1.5 max-w-xl">
+                <h3 class="type-h3 font-display text-ink" x-text="t.facadeTitle">
                   Relatório Power BI sob demanda
                 </h3>
-                <p class="hidden sm:block text-xs sm:text-sm text-slate-300 leading-relaxed" x-text="t.facadeSubtitle">
+                <p class="hidden sm:block type-meta text-ink-secondary leading-relaxed" x-text="t.facadeSubtitle">
                   Carregue o dashboard apenas quando quiser explorar — zero peso inicial no navegador.
                 </p>
               </div>
 
-              <!-- Pílulas dos KPIs reais da LH Nautical -->
+              <!-- Pílulas dos KPIs reais do projeto ativo -->
               <div
                 x-show="currentKpis.length > 0"
-                class="grid grid-cols-2 sm:flex sm:flex-wrap sm:justify-center gap-1.5 sm:gap-2.5 w-full max-w-2xl"
+                class="grid grid-cols-2 sm:flex sm:flex-wrap sm:justify-center gap-2 sm:gap-3 w-full max-w-2xl"
               >
                 <template x-for="kpi in currentKpis" :key="'facade-' + kpi.label">
-                  <div class="rounded-lg border border-slate-700/80 bg-slate-950/85 px-2.5 py-1 sm:px-3.5 sm:py-2 flex items-center justify-center gap-1.5">
+                  <div class="rounded-lg border border-subtle bg-canvas px-3 py-1.5 sm:px-4 sm:py-2 flex items-center justify-center gap-1.5">
                     <span
-                      class="text-xs sm:text-sm font-bold whitespace-nowrap"
+                      class="font-display text-xs sm:text-sm font-bold whitespace-nowrap tabular-kpi"
                       :class="kpiAccentClass(kpi.accent)"
                       x-text="kpi.value"
                     ></span>
-                    <span class="text-[11px] sm:text-xs text-slate-300 whitespace-nowrap" x-text="kpi.label"></span>
+                    <span class="text-[11px] sm:text-xs text-ink-secondary whitespace-nowrap" x-text="kpi.label"></span>
                   </div>
                 </template>
               </div>
 
-              <!-- Único CTA Primário de alto contraste (amber-500 texto escuro) -->
+              <!-- Único CTA Primário de alto contraste -->
               <button
                 type="button"
                 @click="loadIframe()"
                 @pointerenter="preconnectIframe()"
                 @focus="preconnectIframe()"
-                class="inline-flex items-center gap-2 px-4 py-2 sm:px-6 sm:py-3 rounded-lg text-xs sm:text-sm font-bold bg-amber-500 text-slate-950 hover:bg-amber-400 shadow-lg shadow-amber-500/20 transition-colors"
+                class="touch-target inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-lg text-xs sm:text-sm font-bold bg-accent-cta text-on-yellow hover:bg-accent-cta-hover shadow-sm transition-colors"
               >
                 <i data-lucide="play" class="w-4 h-4 fill-current"></i>
                 <span x-text="t.facadeLoadBtn">Carregar Dashboard Interativo</span>
@@ -386,16 +408,16 @@
           <!-- Destaque mobile (< 640px) para Tela Cheia -->
           <div
             x-show="isValidLink(currentProject.iframeUrl)"
-            class="sm:hidden rounded-xl border border-sky-500/30 bg-slate-900/70 p-3 space-y-2"
+            class="sm:hidden rounded-xl border border-accent-border bg-accent-surface p-4 space-y-2.5"
           >
-            <p class="text-xs text-slate-300 text-center" x-text="t.mobileStageHint">
+            <p class="text-xs text-ink-secondary text-center" x-text="t.mobileStageHint">
               Melhor visualização interativa no celular:
             </p>
             <a
               :href="currentProject.iframeUrl"
               target="_blank"
               rel="noopener noreferrer"
-              class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold bg-sky-500/15 text-sky-300 border border-sky-400/40 hover:bg-sky-500/25 transition-colors"
+              class="touch-target w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold bg-canvas text-accent-link border border-accent-border hover:border-accent-amber transition-colors"
             >
               <i data-lucide="external-link" class="w-4 h-4"></i>
               <span x-text="t.openFullscreenMobileBtn">Abrir Relatório em Tela Cheia</span>
@@ -407,9 +429,9 @@
           <button
             type="button"
             @click="goHome()"
-            class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-slate-800 bg-slate-900/60 text-slate-300 hover:border-sky-400/50 hover:text-sky-300 transition-colors"
+            class="touch-target inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-subtle bg-surface text-ink-secondary hover:border-accent-amber hover:text-accent-link transition-colors"
           >
-            <i data-lucide="arrow-left" class="w-4 h-4 text-sky-400"></i>
+            <i data-lucide="arrow-left" class="w-4 h-4 text-accent-link"></i>
             <span x-text="t.backToProjectsBtn">Voltar aos projetos</span>
           </button>
         </div>
@@ -418,12 +440,12 @@
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-slate-800/80 bg-slate-950">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+  <footer class="border-t border-subtle bg-canvas">
+    <div class="site-container py-6 flex flex-col sm:flex-row items-center justify-between gap-2 type-meta text-ink-muted">
       <p x-text="t.footerBuiltWith">
         Arquitetura estática pura para GitHub Pages • HTML5, Tailwind, Alpine.js &amp; Power BI (.pbip)
       </p>
-      <p class="font-mono text-slate-300">
+      <p class="font-mono text-ink-secondary">
         © <span x-text="profile.username">Habini86</span>
       </p>
     </div>

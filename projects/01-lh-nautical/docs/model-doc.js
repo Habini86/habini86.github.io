@@ -1,5 +1,6 @@
 document.addEventListener('alpine:init', () => {
   const LANG_STORAGE_KEY = 'habini86_bi_lang';
+  const THEME_STORAGE_KEY = 'habini86_bi_theme';
 
   function getSavedLang() {
     try {
@@ -18,6 +19,23 @@ document.addEventListener('alpine:init', () => {
     }
   }
 
+  function getSavedTheme() {
+    try {
+      const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+      return saved === 'light' ? 'light' : 'dark';
+    } catch (_) {
+      return 'dark';
+    }
+  }
+
+  function saveTheme(theme) {
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch (_) {
+      // Ignore storage restrictions in private browsing modes.
+    }
+  }
+
   const I18N = {
     pt: {
       documentTitle: 'LH Nautical — Documentação do Modelo Semântico (TMDL / DAX)',
@@ -27,6 +45,10 @@ document.addEventListener('alpine:init', () => {
       backPortfolioBtn: 'Voltar ao Portfólio',
       langToggleLabel: 'EN',
       langToggleAria: 'Alternar idioma para Inglês',
+      themeToLightAria: 'Alternar para tema claro editorial',
+      themeToDarkAria: 'Alternar para tema escuro carvão',
+      themeToggleLight: 'Claro',
+      themeToggleDark: 'Escuro',
       eyebrow: 'lh_nautical.SemanticModel • Auditável',
       pageTitle: 'LH Nautical — Documentação do Modelo Semântico (TMDL / DAX)',
       introPrefix: 'Especificação técnica extraída diretamente dos arquivos TMDL e PBIR em',
@@ -79,6 +101,10 @@ document.addEventListener('alpine:init', () => {
       backPortfolioBtn: 'Back to Portfolio',
       langToggleLabel: 'PT',
       langToggleAria: 'Switch language to Portuguese',
+      themeToLightAria: 'Switch to light editorial theme',
+      themeToDarkAria: 'Switch to dark charcoal theme',
+      themeToggleLight: 'Light',
+      themeToggleDark: 'Dark',
       eyebrow: 'lh_nautical.SemanticModel • Auditable',
       pageTitle: 'LH Nautical — Semantic Model Documentation (TMDL / DAX)',
       introPrefix: 'Technical specification extracted directly from the TMDL and PBIR files in',
@@ -127,14 +153,28 @@ document.addEventListener('alpine:init', () => {
 
   Alpine.data('modelDocApp', () => ({
     lang: getSavedLang(),
+    theme: getSavedTheme(),
 
     init() {
+      this.syncDocumentTheme();
       this.syncDocumentMeta();
       this.refreshIcons();
     },
 
     get t() {
       return I18N[this.lang] || I18N.pt;
+    },
+
+    toggleTheme() {
+      this.theme = this.theme === 'dark' ? 'light' : 'dark';
+      saveTheme(this.theme);
+      this.syncDocumentTheme();
+      this.refreshIcons();
+    },
+
+    syncDocumentTheme() {
+      document.documentElement.classList.toggle('dark', this.theme === 'dark');
+      document.documentElement.classList.toggle('light', this.theme === 'light');
     },
 
     toggleLang() {

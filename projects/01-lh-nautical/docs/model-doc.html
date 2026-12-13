@@ -8,6 +8,12 @@
     name="description"
     content="Documentação técnica auditável do modelo semântico Star Schema, relacionamentos TMDL e medidas DAX do projeto LH Nautical."
   />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="../../../assets/css/style.css" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="../../../assets/js/tailwind.config.js"></script>
@@ -15,17 +21,17 @@
   <script defer src="./model-doc.js"></script>
   <script defer src="https://unpkg.com/alpinejs@3.17.6/dist/cdn.min.js"></script>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased" x-data="modelDocApp" x-cloak>
-  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-2 sm:gap-4">
+<body class="bg-canvas text-ink font-sans min-h-screen flex flex-col antialiased transition-colors duration-200" x-data="modelDocApp" x-cloak>
+  <header class="sticky top-0 z-30 border-b border-subtle bg-header-bg backdrop-blur">
+    <div class="site-container min-h-[4rem] flex items-center justify-between gap-2 sm:gap-4">
       <div class="flex items-center gap-2 sm:gap-3 min-w-0">
         <span
-          class="px-2 py-0.5 rounded-md text-[11px] sm:text-xs font-mono bg-amber-500/10 text-amber-300 border border-amber-500/25 shrink-0"
+          class="px-2.5 py-1 rounded-md type-badge font-mono bg-accent-surface text-accent-link border border-accent-border shrink-0"
           x-text="t.docBadge"
         >
           TMDL / DAX
         </span>
-        <h1 class="font-semibold tracking-tight text-xs sm:text-base text-slate-50 truncate" x-text="t.headerTitle">
+        <h1 class="font-display font-semibold tracking-tight text-xs sm:text-base text-ink truncate" x-text="t.headerTitle">
           LH Nautical — Modelo Semântico
         </h1>
       </div>
@@ -35,98 +41,115 @@
           href="https://github.com/Habini86/habini86.github.io/tree/main/projects/01-lh-nautical/powerbi"
           target="_blank"
           rel="noopener noreferrer"
-          class="hidden sm:inline-flex items-center px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-300 bg-slate-900/60 border border-slate-800 hover:border-slate-700 hover:text-slate-100 transition-colors whitespace-nowrap"
+          class="touch-target hidden sm:inline-flex items-center px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-ink-secondary bg-surface border border-subtle hover:border-accent-amber hover:text-ink transition-colors whitespace-nowrap"
           x-text="t.repoPbipBtn"
         >
           Repositório .pbip
         </a>
+
+        <button
+          type="button"
+          @click="toggleTheme()"
+          class="touch-target inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-ink bg-surface border border-subtle hover:border-accent-amber hover:text-accent-link transition-colors whitespace-nowrap"
+          :aria-label="theme === 'dark' ? t.themeToLightAria : t.themeToDarkAria"
+          :title="theme === 'dark' ? t.themeToLightAria : t.themeToDarkAria"
+        >
+          <span x-show="theme === 'dark'" class="inline-flex text-accent-link">
+            <i data-lucide="sun" class="w-4 h-4"></i>
+          </span>
+          <span x-show="theme === 'light'" class="inline-flex text-accent-link">
+            <i data-lucide="moon" class="w-4 h-4"></i>
+          </span>
+          <span class="hidden md:inline" x-text="theme === 'dark' ? t.themeToggleLight : t.themeToggleDark">Claro</span>
+        </button>
+
         <button
           type="button"
           @click="toggleLang()"
-          class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-200 bg-slate-900 border border-slate-700 hover:border-sky-400/50 hover:text-sky-300 transition-colors whitespace-nowrap"
+          class="touch-target inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-ink bg-surface border border-subtle hover:border-accent-amber hover:text-accent-link transition-colors whitespace-nowrap"
           :aria-label="t.langToggleAria"
         >
-          <i data-lucide="languages" class="w-4 h-4 text-sky-400"></i>
+          <i data-lucide="languages" class="w-4 h-4 text-accent-link"></i>
           <span x-text="t.langToggleLabel">EN</span>
         </button>
       </div>
     </div>
   </header>
 
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-4 sm:py-6 space-y-5">
+  <main class="flex-1 site-container py-8 sm:py-10 space-y-8">
     <!-- Retorno alinhado à esquerda (mesmo padrão UX/UI de Voltar aos projetos) -->
     <div class="flex items-center justify-start">
       <a
         href="../../../index.html#case/01-lh-nautical"
-        class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-sky-300 bg-slate-900 border border-slate-700 hover:border-sky-400/50 hover:text-sky-200 transition-colors"
+        class="touch-target inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-ink bg-surface border border-subtle hover:border-accent-amber hover:text-accent-link transition-colors"
       >
-        <i data-lucide="arrow-left" class="w-4 h-4 text-sky-400"></i>
+        <i data-lucide="arrow-left" class="w-4 h-4 text-accent-link"></i>
         <span x-text="t.backPortfolioBtn">Voltar ao Portfólio</span>
       </a>
     </div>
 
-    <section class="space-y-2.5 border-b border-slate-800/70 pb-5">
-      <p class="text-xs font-mono uppercase tracking-wider text-sky-400" x-text="t.eyebrow">
+    <section class="space-y-3 border-b border-subtle pb-7">
+      <p class="type-badge font-mono text-accent-link" x-text="t.eyebrow">
         lh_nautical.SemanticModel &bull; Auditável
       </p>
-      <h2 class="text-xl sm:text-3xl font-bold tracking-tight text-slate-50" x-text="t.pageTitle">
+      <h2 class="type-h1 font-display text-ink" x-text="t.pageTitle">
         LH Nautical — Documentação do Modelo Semântico (TMDL / DAX)
       </h2>
-      <p class="text-sm sm:text-base text-slate-300 max-w-3xl leading-relaxed">
+      <p class="type-lead prose-measure text-ink-secondary">
         <span x-text="t.introPrefix"></span>
-        <code class="text-sky-300">projects/01-lh-nautical/powerbi/</code><span class="text-slate-300">,</span>
+        <code class="font-mono text-sm px-1.5 py-0.5 rounded bg-surface border border-subtle text-accent-link">projects/01-lh-nautical/powerbi/</code><span class="text-ink-secondary">,</span>
         <span x-text="t.introSuffix"></span>
       </p>
     </section>
 
     <!-- Cards Resumo -->
-    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-      <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-1">
-        <p class="text-xs font-mono uppercase tracking-wider text-slate-300" x-text="t.dimensionsLabel">Dimensões</p>
-        <p class="text-2xl font-bold text-sky-400">8</p>
-        <p class="text-xs text-slate-400" x-text="t.dimensionsDesc">Calendário, Cliente, Produto, Loja, Pedido</p>
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
+      <div class="rounded-xl border border-subtle bg-surface p-5 space-y-1">
+        <p class="type-badge font-mono text-ink-secondary" x-text="t.dimensionsLabel">Dimensões</p>
+        <p class="font-display text-2xl sm:text-3xl font-bold text-kpi-gold tabular-kpi">8</p>
+        <p class="text-xs sm:text-sm text-ink-muted" x-text="t.dimensionsDesc">Calendário, Cliente, Produto, Loja, Pedido</p>
       </div>
-      <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-1">
-        <p class="text-xs font-mono uppercase tracking-wider text-slate-300" x-text="t.factsLabel">Tabelas Fato</p>
-        <p class="text-2xl font-bold text-amber-400">9</p>
-        <p class="text-xs text-slate-400" x-text="t.factsDesc">Vendas, Compras, Devoluções, NF-e, Estoque</p>
+      <div class="rounded-xl border border-subtle bg-surface p-5 space-y-1">
+        <p class="type-badge font-mono text-ink-secondary" x-text="t.factsLabel">Tabelas Fato</p>
+        <p class="font-display text-2xl sm:text-3xl font-bold text-accent-link tabular-kpi">9</p>
+        <p class="text-xs sm:text-sm text-ink-muted" x-text="t.factsDesc">Vendas, Compras, Devoluções, NF-e, Estoque</p>
       </div>
-      <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-1">
-        <p class="text-xs font-mono uppercase tracking-wider text-slate-300" x-text="t.pagesLabel">Páginas PBIR</p>
-        <p class="text-2xl font-bold text-emerald-400">3</p>
-        <p class="text-xs text-slate-400" x-text="t.pagesDesc">Estratégico, Operacional, Faturamento</p>
+      <div class="rounded-xl border border-subtle bg-surface p-5 space-y-1">
+        <p class="type-badge font-mono text-ink-secondary" x-text="t.pagesLabel">Páginas PBIR</p>
+        <p class="font-display text-2xl sm:text-3xl font-bold text-semantic-success tabular-kpi">3</p>
+        <p class="text-xs sm:text-sm text-ink-muted" x-text="t.pagesDesc">Estratégico, Operacional, Faturamento</p>
       </div>
-      <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-1">
-        <p class="text-xs font-mono uppercase tracking-wider text-slate-300" x-text="t.rawLabel">Bases Raw</p>
-        <p class="text-2xl font-bold text-slate-100" x-text="t.rawCount">24 CSVs</p>
-        <p class="text-xs text-slate-400" x-text="t.rawDesc">Ingestão parametrizada via Power Query M</p>
+      <div class="rounded-xl border border-subtle bg-surface p-5 space-y-1">
+        <p class="type-badge font-mono text-ink-secondary" x-text="t.rawLabel">Bases Raw</p>
+        <p class="font-display text-2xl sm:text-3xl font-bold text-ink tabular-kpi" x-text="t.rawCount">24 CSVs</p>
+        <p class="text-xs sm:text-sm text-ink-muted" x-text="t.rawDesc">Ingestão parametrizada via Power Query M</p>
       </div>
     </section>
 
     <!-- Tabelas e Chaves -->
     <section class="space-y-4">
-      <h3 class="text-lg font-semibold text-slate-100" x-text="t.structureHeading">
+      <h3 class="type-h2 font-display text-ink" x-text="t.structureHeading">
         Estrutura Dimensional (8 Dimensões &amp; 9 Fatos)
       </h3>
-      <div class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-900/50">
+      <div class="overflow-x-auto rounded-xl border border-subtle bg-surface">
         <table class="w-full text-left text-xs sm:text-sm">
-          <thead class="border-b border-slate-800 bg-slate-900 text-slate-300 font-mono uppercase text-xs">
+          <thead class="border-b border-subtle bg-elevated text-ink-secondary font-mono uppercase text-xs">
             <tr>
-              <th class="px-4 py-3" x-text="t.colTable">Tabela</th>
-              <th class="px-4 py-3" x-text="t.colType">Tipo</th>
-              <th class="px-4 py-3" x-text="t.colKeys">Chaves de Junção (relationships.tmdl)</th>
+              <th class="px-4 py-3.5" x-text="t.colTable">Tabela</th>
+              <th class="px-4 py-3.5" x-text="t.colType">Tipo</th>
+              <th class="px-4 py-3.5" x-text="t.colKeys">Chaves de Junção (relationships.tmdl)</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-slate-800/70 text-slate-300">
+          <tbody class="divide-y divide-subtle text-ink-secondary">
             <template x-for="row in t.tables" :key="row.name">
-              <tr>
+              <tr class="hover:bg-elevated transition-colors">
                 <td
-                  class="px-4 py-2.5 font-mono"
-                  :class="row.isFact ? 'text-amber-300' : 'text-sky-300'"
+                  class="px-4 py-3 font-mono"
+                  :class="row.isFact ? 'text-accent-link font-semibold' : 'text-ink font-medium'"
                   x-text="row.name"
                 ></td>
-                <td class="px-4 py-2.5" x-text="row.type"></td>
-                <td class="px-4 py-2.5 font-mono text-xs" x-text="row.keys"></td>
+                <td class="px-4 py-3" x-text="row.type"></td>
+                <td class="px-4 py-3 font-mono text-xs text-ink-muted" x-text="row.keys"></td>
               </tr>
             </template>
           </tbody>
@@ -136,24 +159,24 @@
 
     <!-- Medidas DAX -->
     <section class="space-y-4">
-      <h3 class="text-lg font-semibold text-slate-100">
-        <span x-text="t.daxHeadingPrefix">Principais Medidas DAX</span> (<code class="text-sky-300">_Medidas.tmdl</code>)
+      <h3 class="type-h2 font-display text-ink">
+        <span x-text="t.daxHeadingPrefix">Principais Medidas DAX</span> (<code class="font-mono text-base text-accent-link">_Medidas.tmdl</code>)
       </h3>
 
       <div class="space-y-4">
-        <article class="rounded-xl border border-slate-800 bg-slate-900/50 p-4 space-y-2">
-          <p class="text-xs font-mono text-amber-300">
+        <article class="rounded-xl border border-subtle bg-surface p-5 space-y-3">
+          <p class="text-xs font-mono font-semibold text-accent-link">
             <span x-text="t.daxFolderDre">01 - DRE &amp; Margem Real</span> &bull; Faturamento_Liquido
           </p>
-          <pre class="overflow-x-auto rounded-lg bg-slate-950 p-3 text-xs font-mono text-slate-200 border border-slate-800"><code>Faturamento_Liquido =
+          <pre class="overflow-x-auto rounded-lg bg-code-bg p-4 type-code text-ink border border-subtle"><code>Faturamento_Liquido =
     [Faturamento_Bruto] - [Impostos_Vendas] - [Total_Devolucoes]</code></pre>
         </article>
 
-        <article class="rounded-xl border border-slate-800 bg-slate-900/50 p-4 space-y-2">
-          <p class="text-xs font-mono text-amber-300">
+        <article class="rounded-xl border border-subtle bg-surface p-5 space-y-3">
+          <p class="text-xs font-mono font-semibold text-accent-link">
             <span x-text="t.daxFolderDre">01 - DRE &amp; Margem Real</span> &bull; Margem Lucro (%)
           </p>
-          <pre class="overflow-x-auto rounded-lg bg-slate-950 p-3 text-xs font-mono text-slate-200 border border-slate-800"><code>Margem Lucro (%) =
+          <pre class="overflow-x-auto rounded-lg bg-code-bg p-4 type-code text-ink border border-subtle"><code>Margem Lucro (%) =
 VAR vFatLiquido = [Faturamento_Liquido]
 VAR vLucroLiquido = [Lucro_Liquido_Real]
 RETURN
@@ -164,11 +187,11 @@ IF(
 )</code></pre>
         </article>
 
-        <article class="rounded-xl border border-slate-800 bg-slate-900/50 p-4 space-y-2">
-          <p class="text-xs font-mono text-sky-300">
+        <article class="rounded-xl border border-subtle bg-surface p-5 space-y-3">
+          <p class="text-xs font-mono font-semibold text-accent-link">
             <span x-text="t.daxFolderCashflow">02 - Prazos Médios Ponderados (Fluxo de Caixa)</span> &bull; PMR_Dias
           </p>
-          <pre class="overflow-x-auto rounded-lg bg-slate-950 p-3 text-xs font-mono text-slate-200 border border-slate-800"><code>PMR_Dias =
+          <pre class="overflow-x-auto rounded-lg bg-code-bg p-4 type-code text-ink border border-subtle"><code>PMR_Dias =
 VAR TabPag =
     FILTER(
         fPagamentos,
@@ -191,11 +214,11 @@ DIVIDE(
 )</code></pre>
         </article>
 
-        <article class="rounded-xl border border-slate-800 bg-slate-900/50 p-4 space-y-2">
-          <p class="text-xs font-mono text-emerald-300">
+        <article class="rounded-xl border border-subtle bg-surface p-5 space-y-3">
+          <p class="text-xs font-mono font-semibold text-semantic-success">
             <span x-text="t.daxFolderPareto">04 - Curva de Pareto (Devoluções)</span> &bull; Pareto_Acumulado_Devolucoes_%
           </p>
-          <pre class="overflow-x-auto rounded-lg bg-slate-950 p-3 text-xs font-mono text-slate-200 border border-slate-800"><code>Pareto_Acumulado_Devolucoes_% =
+          <pre class="overflow-x-auto rounded-lg bg-code-bg p-4 type-code text-ink border border-subtle"><code>Pareto_Acumulado_Devolucoes_% =
 VAR ValorAtual = [Valor_Devolucao_Produto]
 
 RETURN
@@ -221,11 +244,11 @@ IF(
 )</code></pre>
         </article>
 
-        <article class="rounded-xl border border-slate-800 bg-slate-900/50 p-4 space-y-2">
-          <p class="text-xs font-mono text-sky-300">
+        <article class="rounded-xl border border-subtle bg-surface p-5 space-y-3">
+          <p class="text-xs font-mono font-semibold text-accent-link">
             <span x-text="t.daxFolderDashboard">05 - Dashboard</span> &bull; Pedidos_Pendentes_NFe
           </p>
-          <pre class="overflow-x-auto rounded-lg bg-slate-950 p-3 text-xs font-mono text-slate-200 border border-slate-800"><code>Pedidos_Pendentes_NFe =
+          <pre class="overflow-x-auto rounded-lg bg-code-bg p-4 type-code text-ink border border-subtle"><code>Pedidos_Pendentes_NFe =
 VAR vPedidosPagos =
     CALCULATETABLE(
         VALUES(fVendas[order_id]),
@@ -244,16 +267,18 @@ COUNTROWS(vPedidosSemNF)</code></pre>
     <div class="flex justify-start pt-1">
       <a
         href="../../../index.html#case/01-lh-nautical"
-        class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-slate-800 bg-slate-900/60 text-slate-300 hover:border-sky-400/50 hover:text-sky-300 transition-colors"
+        class="touch-target inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-subtle bg-surface text-ink-secondary hover:border-accent-amber hover:text-accent-link transition-colors"
       >
-        <i data-lucide="arrow-left" class="w-4 h-4 text-sky-400"></i>
+        <i data-lucide="arrow-left" class="w-4 h-4 text-accent-link"></i>
         <span x-text="t.backPortfolioBtn">Voltar ao Portfólio</span>
       </a>
     </div>
   </main>
 
-  <footer class="border-t border-slate-800/80 py-5 px-4 text-center text-xs text-slate-400" x-text="t.footerText">
-    LH Nautical &bull; Documentação gerada a partir do modelo TMDL versionado em GitHub Pages
+  <footer class="border-t border-subtle bg-canvas">
+    <div class="site-container py-6 text-center type-meta text-ink-muted" x-text="t.footerText">
+      LH Nautical &bull; Documentação gerada a partir do modelo TMDL versionado em GitHub Pages
+    </div>
   </footer>
 </body>
 </html>
