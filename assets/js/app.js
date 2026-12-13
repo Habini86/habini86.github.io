@@ -87,8 +87,31 @@ document.addEventListener('alpine:init', () => {
 
     get currentStory() {
       const story = this.currentProject && this.currentProject.storytelling;
-      if (!story) return { problem: '', engineering: '', impact: '', howToTest: '' };
-      return story[this.lang] || story.pt || {};
+      if (!story) return { context: '', solution: '', findings: '', howToTest: '' };
+      const localized = story[this.lang] || story.pt || {};
+      return {
+        context: localized.context || localized.problem || '',
+        solution: localized.solution || localized.engineering || '',
+        findings: localized.findings || localized.impact || '',
+        howToTest: localized.howToTest || ''
+      };
+    },
+
+    get currentBusinessContext() {
+      const biz = this.currentProject && this.currentProject.businessContext;
+      if (!biz) return { aboutBusiness: '', aboutData: '' };
+      const localized = biz[this.lang] || biz.pt || {};
+      return {
+        aboutBusiness: localized.aboutBusiness || '',
+        aboutData: localized.aboutData || ''
+      };
+    },
+
+    get currentQuestions() {
+      const qs = this.currentProject && this.currentProject.questions;
+      if (!qs) return [];
+      const localized = qs[this.lang] || qs.pt || [];
+      return Array.isArray(localized) ? localized : [];
     },
 
     get currentKpis() {
@@ -146,6 +169,13 @@ document.addEventListener('alpine:init', () => {
       return typeof project.category === 'string'
         ? project.category
         : (project.category[this.lang] || project.category.pt || '');
+    },
+
+    projectSummary(project) {
+      if (!project || !project.summary) return '';
+      return typeof project.summary === 'string'
+        ? project.summary
+        : (project.summary[this.lang] || project.summary.pt || '');
     },
 
     projectPreviewKpis(project) {

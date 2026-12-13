@@ -1,122 +1,149 @@
 # Portfólio BI | Habini86
 
-Repositório híbrido hospedado no **GitHub Pages** ([habini86.github.io](https://habini86.github.io)) que une uma **vitrine web 100% estática** (HTML5 + Tailwind Play CDN + Alpine.js + Lucide, sem Node.js ou etapa de build) e um **monorepo auditável de Business Intelligence** em `./projects/` (bases `.xlsx`/`.csv`, projetos `.pbip` em TMDL/PBIR, scripts e documentações bilíngues).
+Repositório hospedado no **GitHub Pages** em [habini86.github.io](https://habini86.github.io) que reúne uma **vitrine web 100% estática** e um **monorepo de Business Intelligence** em `./projects/` com bases abertas, projetos `.pbip` em TMDL e PBIR, scripts e documentações bilíngues.
 
 ---
 
-## 1. Arquitetura & Separação de Responsabilidades (SoC)
+## 1. Arquitetura e Separação de Responsabilidades
 
-| Arquivo / Pasta | Responsabilidade Única |
+| Arquivo ou Pasta | Responsabilidade Única |
 | :--- | :--- |
-| `./index.html` | Marcação HTML5 semântica, skip link, catálogo dinâmico de projetos, seção `#active-project` e palco 16:9 com diretivas Alpine. |
-| `./assets/css/style.css` | Tokens CSS (`:root`), `[x-cloak]`, scrollbar customizada, foco visível (`:focus-visible`) e acabamento `.iframe-frame`. |
-| `./assets/js/tailwind.config.js` | Configuração do tema escuro executivo (`slate`, `sky`, `amber`) para o Tailwind Play CDN. |
-| `./assets/js/projects-data.js` | **Fonte única de verdade (`window.PORTFOLIO_CONFIG`)**: perfil, dicionário bilíngue (`pt`/`en`) e array `projects`. |
-| `./assets/js/app.js` | Lógica reativa Alpine (`portfolioApp`): seleção de projeto, rolagem suave até `#active-project`, `isValidLink()`, Facade + `preconnect` e sincronização de idioma. |
+| `./index.html` | Marcação HTML5 semântica, skip link, catálogo de projetos, seção `#active-project` e palco 16:9 com diretivas Alpine. |
+| `./assets/css/style.css` | Tokens CSS para os temas Carvão e Âmbar e Papel Quente e Mostarda, escala tipográfica fluida com `clamp`, `[x-cloak]`, scrollbar e `.iframe-frame`. |
+| `./assets/js/tailwind.config.js` | Configuração do Tailwind Play CDN ligando tokens semânticos como `canvas`, `surface`, `elevated`, `ink` e `accent-*` às variáveis CSS, além das fontes `Space Grotesk`, `Inter` e `JetBrains Mono`. |
+| `./assets/js/projects-data.js` | **Fonte única de verdade `window.PORTFOLIO_CONFIG`**: perfil, dicionário bilíngue `pt`/`en` e array `projects`. |
+| `./assets/js/app.js` | Lógica reativa Alpine em `portfolioApp`: seleção de case, navegação por hash `#case/<slug>`, alternância de tema e idioma, `isValidLink` e Facade com `preconnect`. |
 | `./projects/<slug>/` | Artefatos isolados de cada case: `data/raw/`, `data/processed/`, `powerbi/`, `scripts/`, `docs/` e `README.md`. |
 
-> **Regra de caminhos:** utilize apenas caminhos relativos explícitos (`./assets/...`, `./projects/...` ou `../../../` dentro de `docs/`). Nunca use caminhos iniciados por `/` e nunca versione `cache.abf`, `localSettings.json`, `.pbix` pesados ou arquivos temporários `~$*`.
+> **Regra de caminhos e versionamento:** utilize apenas caminhos relativos explícitos começando com `./assets/...`, `./projects/...` ou `../../../` dentro de `docs/`. Nunca use caminhos iniciados por `/` e nunca versione `cache.abf`, `localSettings.json`, `.pbix` pesados ou arquivos temporários `~$*`.
 
 ---
 
-## 2. Padrões de UX/UI, Performance & Acessibilidade
+## 2. Identidade Visual, Escrita e Padrões de UX
 
-A vitrine foi desenhada para **Tech Leads, Gestores de BI e Recrutadores** validarem impacto de negócio e rigor técnico em segundos:
+A vitrine foi desenhada para que **Tech Leads, Gestores de BI e Recrutadores** entendam primeiro o negócio por trás dos dados e depois validem a engenharia e os resultados:
 
-1. **Escaneabilidade Executiva (F-Pattern & Dobra Compacta):**
-   - Header fixo compacto (`h-14`) com ícones SVG inline para marcas (`GitHub` e `LinkedIn` de [Vinícius Zerbini](https://www.linkedin.com/in/vinicius-zerbini/)) e alternância de idioma `PT / EN`.
-   - Hero enxuto seguido imediatamente pelo **Catálogo Dinâmico de Projetos (`#catalogo-projetos`)**, exibindo categoria, título e os 2 KPIs principais de cada case.
-   - Ao clicar em qualquer card do catálogo (`Abrir case`), `openProject(index)` navega para a visão dedicada do projeto (`#case/<slug>`), ocultando o catálogo e preenchendo dinamicamente título, KPIs, links de auditoria, cards STAR, dica `Onde clicar` e palco 16:9, com botão explícito **Voltar aos projetos** (`goHome()`) e suporte ao botão Voltar do navegador.
-2. **Lei de Hick & Hierarquia Visual:**
-   - **1 único CTA Primário** de alto contraste (`bg-amber-500 text-slate-950`): **`Carregar Dashboard Interativo`**.
-   - **Links Secundários Técnicos** discretos e agrupados (`border-slate-800 bg-slate-900/60`): `Auditar Projeto .pbip`, `README Técnico`, `Dados Raw` e `Documentação HTML`.
-   - Controles vazios, placeholder `'#'` ou fora de contexto são ocultados automaticamente (`isValidLink()` para links externos e `x-show="isIframeLoaded"` para `Encerrar Embed`).
-3. **Padrão de Embed Power BI (`web.dev/articles/embed-best-practices`):**
-   - **Container 16:9 (`aspect-video`)** reservado desde o carregamento inicial para **zero CLS** (*Cumulative Layout Shift*).
-   - **Facade Executiva (Click-to-Load):** antes do clique, exibe título, resumo e 4 pílulas com os KPIs reais do case dentro do palco — mantendo o `<iframe>` desmontado até a interação do usuário.
-   - **`preconnect` sob demanda + `loading="lazy"` + `title` descritivo:** ao passar o mouse ou focar o CTA (`@pointerenter` / `@focus`), injeta `<link rel="preconnect">` para a origem do Power BI reduzindo latência no clique.
-   - **Experiência Mobile (`< 640px`):** destaca o botão **`Abrir Relatório em Tela Cheia`** logo abaixo do palco para evitar frustração de toque em iframes reduzidos.
-4. **WCAG AA em Dark Mode & Bilíngue Sincronizado (`PT / EN`):**
-   - Textos secundários em `slate-300` e `slate-400` sobre `slate-950`/`slate-900`, anel de foco `:focus-visible` em âmbar (`2px solid #f59e0b`) e link *skip-to-content* (`#main-content`).
-   - Preferência de idioma salva em `localStorage` (`habini86_bi_lang`), compartilhada entre `index.html` e as documentações HTML (`docs/model-doc.html`).
+1. **Identidade Visual Dual sem Azul Genérico:**
+   - **Tema Escuro padrão — Paleta Carvão e Âmbar:** fundo em carvão `#0F1115`, cartões em grafite `#181B22` e destaques em âmbar `#F59E0B` e ouro `#FACC15`.
+   - **Tema Claro Editorial — Paleta Papel Quente e Mostarda:** fundo em papel `#FAF8F5`, superfície `#F2EFE9`, texto em carvão `#1C1917` e links em âmbar escuro `#B45309`.
+   - **Tipografia:** títulos e KPIs em `Space Grotesk`, corpo em `Inter` e código ou metadados em `JetBrains Mono`, carregadas via Google Fonts.
+   - **Preferências sincronizadas:** idioma `habini86_bi_lang` e tema `habini86_bi_theme` ficam salvos em `localStorage` entre `index.html` e as documentações em `docs/model-doc.html`.
+2. **Escrita Humana e Storytelling de Negócio:**
+   - **Explique o negócio antes dos números:** cada projeto inclui resumo no catálogo e um bloco **Sobre o Negócio e os Dados** explicando o ramo da empresa, o recorte temporal e o tamanho das tabelas.
+   - **Use verbos de ação em primeira pessoa:** nos cards **O Contexto**, **Como Construí** e **O Que Descobri**, conte o que você tratou, modelou, cruzou e descobriu, evitando listas soltas de palavras-chave.
+   - **Mapeie perguntas reais dos visuais:** adicione o bloco **Perguntas Que o Painel Responde** conectando cada página do relatório às decisões de negócio.
+   - **Evite parênteses explicativos e excesso de decimais no texto corrido:** arredonde percentuais na narrativa como `cerca de 70%` ou `margem próxima de 27%`, deixando os números exatos para os cartões de KPI e tabelas.
+3. **Palco 16:9 com Facade Click-to-Load:**
+   - O container `aspect-video` reserva a proporção 16:9 desde o carregamento para evitar deslocamento de layout.
+   - Antes do clique no CTA único **`Carregar Dashboard Interativo`**, a capa exibe resumo e os 4 KPIs reais sem montar o `<iframe>`, aplicando `preconnect` no hover ou foco e oferecendo **`Abrir Relatório em Tela Cheia`** no mobile abaixo de `640px`.
 
 ---
 
 ## 3. Como Criar Cada Componente de um Novo Projeto
 
 ### Passo 1 — Criar a estrutura da pasta do case
-Duplique `./projects/01-template-bi/` (sem alterar o template original) para `./projects/XX-nome-do-projeto/`, mantendo a estrutura padrão:
+Duplique `./projects/01-template-bi/` sem alterar o template original para `./projects/XX-nome-do-projeto/`, mantendo a estrutura padrão:
 
 ```text
 projects/XX-nome-do-projeto/
 ├── data/
-│   ├── raw/          # Bases .csv / .xlsx originais consumidas via GitHub Raw
-│   └── processed/    # Saídas intermediárias (se aplicável)
-├── powerbi/          # Projeto salvo em .pbip (SemanticModel TMDL + Report PBIR)
-├── scripts/          # Scripts Python / SQL / notebooks de EDA e ETL
-├── docs/             # Documentação HTML bilíngue (model-doc.html + model-doc.js) e imagens
-└── README.md         # Documentação técnica e executiva do case
+│   ├── raw/          # Bases .csv ou .xlsx originais consumidas via GitHub Raw
+│   └── processed/    # Saídas intermediárias se aplicável
+├── powerbi/          # Projeto salvo em .pbip com SemanticModel TMDL e Report PBIR
+├── scripts/          # Scripts Python, SQL ou notebooks de EDA e ETL
+├── docs/             # Documentação HTML bilíngue e imagens de apoio
+└── README.md         # Documentação executiva e técnica do case
 ```
 
-### Passo 2 — Versionar dados Raw e Power BI (`.pbip`)
-1. Coloque as bases `.csv`/`.xlsx` em `data/raw/` (consumidas via conector Web pela URL `https://raw.githubusercontent.com/Habini86/habini86.github.io/main/projects/XX-nome-do-projeto/data/raw/<arquivo>` para atualizar sem Gateway).
-2. No Power BI Desktop, habilite **Salvar projeto do Power BI (.pbip)**, **TMDL** e **PBIR** e salve em `powerbi/`.
-3. Documente no `README.md` do projeto a dor de negócio, tabela de KPIs auditados, diagrama ER em Mermaid, medidas DAX reais e instruções locais.
+### Passo 2 — Versionar dados Raw e Power BI em `.pbip`
+1. Coloque as bases `.csv` ou `.xlsx` em `data/raw/`, que podem ser consumidas via conector Web pela URL `https://raw.githubusercontent.com/Habini86/habini86.github.io/main/projects/XX-nome-do-projeto/data/raw/<arquivo>` sem precisar de Gateway local.
+2. No Power BI Desktop, habilite **Salvar projeto do Power BI**, **TMDL** e **PBIR** em *Arquivo > Opções > Recursos de visualização* e salve em `powerbi/`.
+3. Documente no `README.md` do projeto o contexto do negócio, o que cada página do painel responde, os KPIs conferidos, o diagrama ER em Mermaid, as medidas DAX reais e os passos para abrir localmente.
 
-### Passo 3 — Cadastrar dinamicamente na vitrine (`./assets/js/projects-data.js`)
-Não é necessário editar `index.html` nem `app.js`. Basta adicionar um novo objeto ao array `window.PORTFOLIO_CONFIG.projects` em `./assets/js/projects-data.js` seguindo os limites de escaneabilidade (**2 a 3 linhas por card STAR** e **4 KPIs**):
+### Passo 3 — Cadastrar dinamicamente na vitrine em `./assets/js/projects-data.js`
+Não é necessário editar `index.html` nem `app.js`. Adicione um objeto ao array `window.PORTFOLIO_CONFIG.projects` em `./assets/js/projects-data.js` com `accent` usando `'gold'`, `'emerald'`, `'amber'` ou `'slate'`:
 
 ```js
 {
   id: '02-nome-do-projeto',
   slug: '02-nome-do-projeto',
-  category: { pt: 'Comercial & Margem', en: 'Sales & Margin' },
-  tools: ['Power BI', 'Star Schema', 'DAX / TMDL', 'Power Query M', 'PBIP'],
+  category: { pt: 'Comercial e Margem', en: 'Sales and Margin' },
+  tools: ['Power BI', 'Star Schema', 'DAX', 'TMDL', 'Power Query M', 'PBIP'],
   title: {
-    pt: 'Nome Executivo do Projeto',
-    en: 'Executive Project Title'
+    pt: 'Nome Direto do Projeto',
+    en: 'Direct Project Title'
+  },
+  summary: {
+    pt: 'Resumo de 2 linhas sobre a empresa, o período dos dados e o objetivo do painel.',
+    en: '2-line summary covering the company, data period, and report goal.'
+  },
+  businessContext: {
+    pt: {
+      aboutBusiness: 'O que a empresa faz, quais canais opera e para quem vende.',
+      aboutData: 'Quantos arquivos e tabelas foram usados, período histórico e volume.'
+    },
+    en: {
+      aboutBusiness: 'What the company does, its channels, and its customer profile.',
+      aboutData: 'How many files and tables were used, date range, and data volume.'
+    }
   },
   storytelling: {
     pt: {
-      problem: 'Resumo objetivo da dor de negócio em 2-3 linhas.',
-      engineering: 'Resumo da pipeline, Star Schema, DAX e .pbip em 2-3 linhas.',
-      impact: 'Métricas principais e insight de decisão em 2-3 linhas.',
-      howToTest: 'Instrução prática de onde filtrar e comparar no dashboard.'
+      context: 'Qual problema existia nos dados antes do painel em 2 ou 3 linhas.',
+      solution: 'Como tratei os dados, modelei o Star Schema e estruturei o .pbip.',
+      findings: 'O que descobri nos números e qual decisão isso destrava.',
+      howToTest: 'Onde filtrar e quais páginas comparar dentro do dashboard.'
     },
     en: {
-      problem: 'Concise 2-3 line business pain summary.',
-      engineering: 'Concise 2-3 line pipeline, Star Schema, DAX & .pbip summary.',
-      impact: 'Core metrics and executive insight in 2-3 lines.',
-      howToTest: 'Practical guide on which slicers and pages to explore.'
+      context: 'What data or business problem existed prior to the report.',
+      solution: 'How I cleaned the data, built the Star Schema, and versioned the .pbip.',
+      findings: 'What the numbers revealed and what decision it supports.',
+      howToTest: 'Which slicers and report pages to test inside the embed.'
     }
   },
+  questions: {
+    pt: [
+      {
+        page: 'Estratégico',
+        question: 'Pergunta de negócio respondida na primeira página?',
+        answer: 'Quais visuais e métricas criei para responder à pergunta.'
+      }
+    ],
+    en: [
+      {
+        page: 'Strategic',
+        question: 'Business question answered on the first page?',
+        answer: 'Which visuals and metrics I built to answer it.'
+      }
+    ]
+  },
   kpis: [
-    { value: { pt: 'R$ 10 Mi', en: 'R$ 10M' }, label: { pt: 'Receita Líq.', en: 'Net Revenue' }, accent: 'sky' },
-    { value: { pt: 'R$ 2,5 Mi', en: 'R$ 2.5M' }, label: { pt: 'Lucro', en: 'Net Profit' }, accent: 'emerald' },
-    { value: { pt: '25,0%', en: '25.0%' }, label: { pt: 'Margem', en: 'Margin' }, accent: 'amber' },
+    { value: { pt: 'R$ 10 Mi', en: 'R$ 10M' }, label: { pt: 'Receita Líq.', en: 'Net Revenue' }, accent: 'gold' },
+    { value: { pt: 'R$ 2,5 Mi', en: 'R$ 2.5M' }, label: { pt: 'Lucro Líq.', en: 'Net Profit' }, accent: 'emerald' },
+    { value: { pt: '25,0%', en: '25.0%' }, label: { pt: 'Margem Real', en: 'Real Margin' }, accent: 'amber' },
     { value: { pt: '12 Mil', en: '12K' }, label: { pt: 'Pedidos', en: 'Orders' }, accent: 'slate' }
   ],
   iframeUrl: 'https://app.powerbi.com/view?r=SEU_CODIGO_PUBLISH_TO_WEB',
   pbipFolderUrl: 'https://github.com/Habini86/habini86.github.io/tree/main/projects/02-nome-do-projeto/powerbi',
   dataFolderUrl: 'https://github.com/Habini86/habini86.github.io/tree/main/projects/02-nome-do-projeto/data/raw',
   projectReadmeUrl: 'https://github.com/Habini86/habini86.github.io/blob/main/projects/02-nome-do-projeto/README.md',
-  docHtmlPath: './projects/02-nome-do-projeto/docs/model-doc.html' // ou '' para ocultar o botão
+  docHtmlPath: './projects/02-nome-do-projeto/docs/model-doc.html'
 }
 ```
 
-### Passo 4 — Criar a Documentação HTML Bilíngue (`docs/model-doc.html` + `docs/model-doc.js`)
-Para manter a mesma experiência `PT / EN` sincronizada da vitrine:
+### Passo 4 — Criar a Documentação HTML Bilíngue em `docs/`
+Para manter tema e idioma sincronizados com a vitrine:
 1. Copie `./projects/01-lh-nautical/docs/model-doc.html` e `./projects/01-lh-nautical/docs/model-doc.js` para a pasta `docs/` do novo projeto.
 2. Mantenha os caminhos relativos `../../../assets/css/style.css`, `../../../assets/js/tailwind.config.js` e `../../../index.html`.
-3. Atualize os dicionários `I18N.pt` e `I18N.en` em `model-doc.js` (que lê a chave `habini86_bi_lang` do `localStorage`) e mantenha o código DAX bruto nos blocos `<pre><code>` de `model-doc.html`.
+3. Atualize o dicionário `I18N.pt` e `I18N.en` em `model-doc.js`, incluindo o resumo do negócio, o papel de cada página do relatório e as medidas DAX acompanhadas da pergunta que cada uma resolve.
 
 ---
 
-## 4. Como Testar Localmente (Checklist)
+## 4. Como Testar Localmente
 
-1. Abra o repositório no **VS Code** e inicie o **Live Server** (`ritwickdey.LiveServer`) sobre `index.html`.
-2. Valide em Desktop (`1440×900`) e Mobile (`390×844`):
-   - **0 erros no Console JS** e **0 overflow horizontal** no Mobile.
-   - Clique no card do projeto no catálogo e confirme a atualização dinâmica + rolagem suave até `#active-project`.
-   - Teste a troca **`PT / EN`** na página principal e dentro de `docs/model-doc.html`.
-   - Teste **`Carregar Dashboard Interativo`**, **`Encerrar Embed`** e todos os links de auditoria.
+1. Abra o repositório no **VS Code** e inicie o **Live Server** sobre `index.html`.
+2. Valide em Desktop `1440×900` e Mobile `390×844`:
+   - Zero erros no Console JS e zero rolagem horizontal no Mobile.
+   - Clique no card do projeto no catálogo e confirme a abertura de `#active-project` com o bloco de negócio, narrativa e perguntas.
+   - Teste a troca de tema **`Claro / Escuro`** e idioma **`PT / EN`** na página principal e dentro de `docs/model-doc.html`.
+   - Teste **`Carregar Dashboard Interativo`**, **`Encerrar Embed`** e todos os links de código e bases.

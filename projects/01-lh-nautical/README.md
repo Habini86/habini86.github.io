@@ -1,66 +1,78 @@
-# 01 — LH Nautical — Performance Estratégica, Operacional & Faturamento (`01-lh-nautical`)
+# 01 — LH Nautical: Margem Real, Canais e Ciclo Financeiro
 
-> **Dashboard ao vivo:** Teste a vitrine interativa em [https://habini86.github.io](https://habini86.github.io) (ou acesse diretamente o relatório no [Power BI Service](https://app.powerbi.com/view?r=eyJrIjoiMmEzYjNiYzAtNDJmOS00NTE3LWE2MDctY2Q0OGQzYmQ3MDA4IiwidCI6ImJmYWNkMWU0LWM1M2EtNGEzNS04NTlmLTVhZjdmNDkwZjc2OSJ9&pageName=73cdb22a7d08270352b1)).
-> **Documentação HTML do Modelo (PT/EN):** [https://habini86.github.io/projects/01-lh-nautical/docs/model-doc.html](https://habini86.github.io/projects/01-lh-nautical/docs/model-doc.html)
-
-Documentação técnica e executiva estruturada para auditoria rápida por Tech Leads, Gestores de BI e Recrutadores.
+> **Vitrine interativa:** acesse o case em [habini86.github.io](https://habini86.github.io/#case/01-lh-nautical) ou abra direto o relatório no [Power BI Service](https://app.powerbi.com/view?r=eyJrIjoiMmEzYjNiYzAtNDJmOS00NTE3LWE2MDctY2Q0OGQzYmQ3MDA4IiwidCI6ImJmYWNkMWU0LWM1M2EtNGEzNS04NTlmLTVhZjdmNDkwZjc2OSJ9&pageName=73cdb22a7d08270352b1).
+> **Documentação HTML do modelo:** [habini86.github.io/projects/01-lh-nautical/docs/model-doc.html](https://habini86.github.io/projects/01-lh-nautical/docs/model-doc.html)
 
 ---
 
-## 1. Contexto & Dor de Negócio
+## 1. Sobre o Negócio e os Dados
 
-- **Objetivo:** Consolidar em nível executivo (C-Level) a operação de vendas multicanal da **LH Nautical** — comparando **E-commerce (29,54%)** e **Lojas Físicas & Armazéns (70,46%)** — para monitorar receita bruta e líquida, erosão de margem por impostos/devoluções/CMV, sazonalidade mensal e eficiência comercial e fiscal.
-- **Público-alvo:** Diretoria Executiva, Gerência Comercial, Operações/Logística e Controladoria Financeira.
-- **Decisões suportadas:**
-  - Rastrear a composição entre Faturamento Bruto, Impostos (`ICMS` + `IPI`), Devoluções concluídas e CMV na formação da Margem Líquida por canal e unidade.
-  - Identificar sazonalidade mensal e desvios de faturamento frente à média histórica (destaque para recuperação acima de **R$ 94,0 Mi/mês** no 4º trimestre).
-  - Auditar fluxo de caixa ponderado (`PMR_Dias` vs. `PMPF_Dias`), gargalos de emissão fiscal (`Pedidos_Pendentes_NFe`) e concentração de devoluções por produto (Curva de Pareto).
+- **Quem é a empresa:** a **LH Nautical** é uma rede brasileira de varejo e distribuição de equipamentos náuticos. O catálogo cobre **14 categorias** — entre elas Motores, Eletrônica Náutica, Equipamentos, Velas, Âncoras, Hélices, Coletes Salva-Vidas, Pesca, Acessórios de Convés, Iluminação, Pintura Marítima, Manutenção, Cabos e Segurança — com **12 marcas** como Yamaha Marine, Mercury Marine, Garmin, Raymarine e Volvo Penta.
+- **Como opera:** atende clientes pessoa física e jurídica através do **e-commerce**, que concentra **cerca de 70% da receita bruta**, e de unidades físicas divididas entre **3 lojas** e **3 armazéns regionais**, que respondem pelos **cerca de 30%** restantes no canal de balcão.
+- **O que há na base:** trabalhei sobre **24 arquivos CSV** exportados do ERP cobrindo **7 anos de 2020 a 2026**. Os dados reúnem **49 mil pedidos**, **810 mil itens vendidos**, **500 produtos em 1.009 variantes**, **2 mil clientes**, **25 fornecedores**, além de pagamentos, notas fiscais, pedidos de compra, recebimentos, estoque e devoluções.
 
 ---
 
-## 2. Indicadores-Chave Auditados
+## 2. O Contexto, Como Construí e O Que Descobri
 
-| Indicador | Valor Auditado | Regra / Medida Principal (`_Medidas.tmdl`) |
+- **O Contexto:** as vendas digitais e de balcão ficavam em tabelas separadas do ERP sem cruzar automaticamente impostos de ICMS e IPI, devoluções concluídas e custo dos produtos vendidos. Sem essa amarração, não havia clareza sobre a margem real por canal e unidade nem visibilidade sobre pedidos pagos que seguiam sem nota fiscal emitida.
+- **Como Construí:** validei o esquema e o volume dos 24 CSVs em Python com DuckDB e PostgreSQL, estruturei a ingestão parametrizada em Power Query M e modelei um **Star Schema com 8 dimensões e 9 tabelas fato** no Power BI. Escrevi medidas DAX para DRE real, prazos ponderados de caixa e auditoria fiscal, versionando todo o projeto no Git em formato `.pbip` com TMDL e PBIR.
+- **O Que Descobri:** consolidei **R$ 1,13 Bi de receita líquida** e **R$ 302,4 Mi de lucro líquido** com margem próxima de **27%**, identificando aceleração acima de **R$ 94 Mi por mês** no quarto trimestre. Na operação fiscal, expus **7.335 pedidos pagos ou confirmados** ainda pendentes de emissão de NF-e frente a **34.365 notas autorizadas**, além de **777 devoluções concluídas**.
+
+---
+
+## 3. Perguntas Que o Painel Responde
+
+### Página Estratégico
+- **Pergunta principal:** quanto sobra de lucro líquido real após impostos, devoluções e custo das mercadorias, e qual canal puxa o resultado?
+- **Como respondi nos visuais:** montei a curva mensal de faturamento bruto, líquido e lucro, o gráfico de faturamento por canal comparando e-commerce e loja física, a matriz de performance separando lojas físicas e armazéns por receita, lucro e margem, e os cartões executivos de pedidos, itens vendidos, ticket médio e clientes ativos.
+
+### Página Operacional
+- **Pergunta principal:** onde estão os gargalos de emissão de NF-e e qual é o ritmo de vendas no balcão ao longo da semana?
+- **Como respondi nos visuais:** cruzei pedidos pagos ou confirmados com as notas autorizadas para exibir a divisão entre notas emitidas e pendentes, tracei a média diária de vendas POS por dia da semana e listei os 10 clientes mais fiéis que compram em 13 ou mais categorias náuticas.
+
+### Página Faturamento
+- **Pergunta principal:** como os clientes pagam, quais categorias geram mais receita líquida e o caixa recebe antes de pagar fornecedores?
+- **Como respondi nos visuais:** quebrei o faturamento bruto pelos meios de pagamento como Pix, cartão de crédito, débito, boleto, dinheiro e transferência, ranqueei as 14 categorias por receita líquida, montei a matriz de faturamento bruto, impostos e líquido por unidade e coloquei no topo os indicadores de prazo médio de recebimento, prazo de fornecedores e diferença no fluxo de caixa.
+
+---
+
+## 4. Indicadores Conferidos no Modelo
+
+| Indicador | Valor | Medida Principal em `_Medidas.tmdl` |
 | :--- | :--- | :--- |
-| **Faturamento Bruto** | `R$ 1,44 Bi` | `Faturamento_Bruto` (`SUM(fVendas[line_total])`) |
-| **Faturamento Líquido** | `R$ 1,13 Bi` | `Faturamento_Liquido` (`[Faturamento_Bruto] - [Impostos_Vendas] - [Total_Devolucoes]`) |
-| **Lucro Líquido** | `R$ 302,42 Mi` | `Lucro_Liquido_Real` (`[Faturamento_Liquido] - [CMV_Total]`) |
-| **Margem Líquida** | `26,82%` | `Margem Lucro (%)` (`DIVIDE([Lucro_Liquido_Real], [Faturamento_Liquido], 0)`) |
-| **Pedidos** | `49 mil` | `Total_Pedidos` (`DISTINCTCOUNT(fVendas[order_id])`) |
-| **Itens Vendidos** | `810 mil` | `Qtd_Itens_Vendidos` (`SUM(fVendas[quantity])`) |
-| **Ticket Médio** | `R$ 29,33 mil` | `Ticket_Medio` (`DIVIDE([Faturamento_Bruto], [Total_Pedidos], 0)`) |
-| **Clientes Ativos** | `2 mil` | `Clientes_Ativos` (`DISTINCTCOUNT(fVendas[customer_id])`) |
-| **Média Mensal (Q4)** | `> R$ 94,0 Mi/mês` | Recuperação de faturamento acima da média no 4º trimestre |
+| **Faturamento Bruto** | `R$ 1,44 Bi` | `Faturamento_Bruto` |
+| **Faturamento Líquido** | `R$ 1,13 Bi` | `Faturamento_Liquido` |
+| **Lucro Líquido Real** | `R$ 302,42 Mi` | `Lucro_Liquido_Real` |
+| **Margem Líquida Real** | `26,82%` | `Margem Lucro (%)` |
+| **Pedidos** | `49 mil` | `Total_Pedidos` |
+| **Itens Vendidos** | `810 mil` | `Qtd_Itens_Vendidos` |
+| **Ticket Médio** | `R$ 29,33 mil` | `Ticket_Medio` |
+| **Clientes Ativos** | `2 mil` | `Clientes_Ativos` |
+| **Notas Fiscais Emitidas** | `34.365` | `Pedidos_Com_NFe` |
+| **Pedidos Pendentes de NF-e** | `7.335` | `Pedidos_Pendentes_NFe` |
 
 ---
 
-## 3. Arquitetura & Engenharia de Dados
+## 5. Arquitetura e Engenharia de Dados
 
-### 3.1. Dados Brutos (`./data/raw/`)
+### 5.1. Bases Brutas em `./data/raw/`
+Conjunto de **24 arquivos `.csv`**, todos abaixo de 10 MB, refletindo o ERP da LH Nautical:
+- **Comercial e Fiscal:** `orders.csv`, `order_items.csv`, `customers.csv`, `addresses.csv`, `payments.csv`, `fiscal_invoices.csv`, `returns.csv`, `return_items.csv`.
+- **Produtos e Catálogo:** `products.csv`, `product_variants.csv`, `brands.csv`, `categories.csv`, `attributes.csv`, `variant_attribute_values.csv`, `product_suppliers.csv`.
+- **Operações, Compras e Estoque:** `locations.csv`, `employees.csv`, `suppliers.csv`, `purchase_orders.csv`, `purchase_order_items.csv`, `goods_receipts.csv`, `goods_receipt_items.csv`, `stock_levels.csv`, `stock_movements.csv`.
 
-Conjunto de **24 arquivos `.csv`** (todos abaixo de 10 MB, maior arquivo `stock_movements.csv` com `9,10 MB`) refletindo o domínio completo do ERP:
+### 5.2. Pipeline Python e Análise Exploratória em `./scripts/`
+O script [scripts/etl_lh_nautical.py](https://github.com/Habini86/habini86.github.io/blob/main/projects/01-lh-nautical/scripts/etl_lh_nautical.py) e o notebook [scripts/indicium.ipynb](https://github.com/Habini86/habini86.github.io/blob/main/projects/01-lh-nautical/scripts/indicium.ipynb) cobrem:
+1. Análise exploratória via SQL no **DuckDB** sobre `orders.csv`.
+2. Inferência automática de tipos SQL para geração de DDL **PostgreSQL**.
+3. Carga e checagem de integridade das tabelas no banco relacional.
+4. Consultas analíticas de perfil de clientes, série temporal, previsão de demanda e recomendação de produtos.
+5. Geração programática dos fundos visuais usados nas três páginas em `./docs/`.
 
-- **Comercial & Fiscal:** `orders.csv`, `order_items.csv`, `customers.csv`, `addresses.csv`, `payments.csv`, `fiscal_invoices.csv`, `returns.csv`, `return_items.csv`.
-- **Produtos & Catálogo:** `products.csv`, `product_variants.csv`, `brands.csv`, `categories.csv`, `attributes.csv`, `variant_attribute_values.csv`, `product_suppliers.csv`.
-- **Operações, Compras & Estoque:** `locations.csv`, `employees.csv`, `suppliers.csv`, `purchase_orders.csv`, `purchase_order_items.csv`, `goods_receipts.csv`, `goods_receipt_items.csv`, `stock_levels.csv`, `stock_movements.csv`.
-
-### 3.2. Pipeline Python & Análise Exploratória (`./scripts/`)
-
-O script [scripts/etl_lh_nautical.py](https://github.com/Habini86/habini86.github.io/blob/main/projects/01-lh-nautical/scripts/etl_lh_nautical.py) e o notebook [scripts/indicium.ipynb](https://github.com/Habini86/habini86.github.io/blob/main/projects/01-lh-nautical/scripts/indicium.ipynb) estruturam o pipeline analítico ponta a ponta em 7 blocos + geração de layout:
-
-1. **Análise Exploratória com DuckDB (`gerar_e_testar_eda`):** consulta SQL direta sobre `orders.csv` (`COUNT(*)`, `MIN/MAX(created_at)`, `MIN/MAX/AVG(total)`) para auditoria volumétrica e financeira.
-2. **Inferência Automática de Schema SQL (`inferir_tipo_dado`, `definir_tipo_coluna`, `gerar_schema_sql`):** varredura de tipos sobre os CSVs (`INTEGER`, `BIGINT`, `NUMERIC`, `TIMESTAMP`, `BOOLEAN`, `TEXT`) para geração de DDL PostgreSQL.
-3. **Carga & Checagem de Conformidade (`carregar_dados_postgres`, `full_compliance_check`):** ingestão automatizada no PostgreSQL e validação integral de consistência dos dados.
-4. **Análise de Clientes & Dimensão Calendário (`compliance_e_download_q4`, `compliance_e_download_q5`):** geração e validação de consultas analíticas de perfil de clientes e série temporal.
-5. **Previsão de Demanda & Recomendação (`executar_previsao_demanda`, `gerar_e_executar_recomendacao`, `recomendar_produtos`):** módulos analíticos avançados para projeção de demanda e recomendação de produtos.
-6. **Geração de Fundos Executivos (`gerar_fundo_dashboard_fiel`):** criação programática dos templates visuais salvos em `./docs/`.
-
-### 3.3. Camada Semântica & Modelagem Dimensional (`./powerbi/lh_nautical.pbip`)
-
-Projeto versionado em **`.pbip`** (**TMDL** em `lh_nautical.SemanticModel/` e **PBIR** em `lh_nautical.Report/`):
-
-- **Power Query M (`definition/expressions.tmdl`):** Ingestão parametrizada via `CaminhoPasta` e `00_Base_Arquivos` (`Folder.Files` + `Csv.Document` com encoding UTF-8 e tipagem explícita).
-- **Constelação de Fatos / Star Schema (`definition/relationships.tmdl`):** **8 Dimensões** (`dCalendario`, `dCliente`, `dProduto`, `dCaracteristicasProduto`, `dLoja`, `dFuncionario`, `dFornecedor`, `dPedido`) conectadas a **9 Tabelas Fato** (`fVendas`, `fCompras`, `fDevolucoes`, `fNotasFiscais`, `fPagamentos`, `fMovimentacaoEstoque`, `fPosicaoEstoque`, `fRecebimentos`, `fCatalogoFornecedor`).
+### 5.3. Modelagem Dimensional em `./powerbi/lh_nautical.pbip`
+- **Power Query M:** ingestão parametrizada via `CaminhoPasta` e `00_Base_Arquivos` com `Folder.Files` e `Csv.Document` em UTF-8.
+- **Star Schema:** **8 Dimensões** conectadas a **9 Tabelas Fato**, conforme `definition/relationships.tmdl`:
 
 ```mermaid
 erDiagram
@@ -102,9 +114,7 @@ erDiagram
     dFuncionario ||--o{ fCompras : "id_employees -> buyer_id"
 ```
 
-### 3.4. Medidas DAX Auditadas (`_Medidas.tmdl`)
-
-As regras de negócio ficam versionadas em `lh_nautical.SemanticModel/definition/tables/_Medidas.tmdl` e organizadas em 5 pastas (`01 - DRE & Margem Real`, `02 - Prazos Médios Ponderados (Fluxo de Caixa)`, `03 - Operacional POS & Auditoria ERP`, `04 - Curva de Pareto (Devoluções)`, `05 - Dashboard`). Abaixo estão **5 medidas reais** extraídas literalmente do modelo:
+### 5.4. Principais Medidas DAX em `_Medidas.tmdl`
 
 ```dax
 measure Faturamento_Liquido =
@@ -180,33 +190,22 @@ measure Pedidos_Pendentes_NFe =
     COUNTROWS(vPedidosSemNF)
 ```
 
-### 3.5. Camada Visual PBIR & Templates (`./docs/` e `./powerbi/lh_nautical.Report/`)
-
-O relatório possui **3 visões analíticas** com fundos dedicados em `./docs/`:
-
-- **Estratégico** (`fundo_dashboard_lh_nautical_estrategico.jpg`) — Visão executiva de canais, rentabilidade, sazonalidade e matriz Armazéns vs. Lojas Físicas.
-- **Operacional** (`fundo_dashboard_lh_nautical_operacional.jpg`) — Performance POS, auditoria de emissão de NF-e e Pareto de devoluções.
-- **Faturamento** (`fundo_dashboard_lh_nautical_faturamento.jpg`) — Detalhamento de receita bruta, deduções fiscais, CMV e ciclo financeiro.
-
 ---
 
-## 4. Como Abrir Localmente
+## 6. Como Abrir Localmente
 
 1. Clone o repositório:
    ```bash
    git clone https://github.com/Habini86/habini86.github.io.git
    ```
-2. No **Power BI Desktop**, habilite em *Arquivo > Opções > Recursos de visualização* as opções **Salvar projeto do Power BI (.pbip)**, **TMDL** e **PBIR**.
+2. No **Power BI Desktop**, habilite em *Arquivo > Opções > Recursos de visualização* as opções **Salvar projeto do Power BI**, **TMDL** e **PBIR**.
 3. Abra `./projects/01-lh-nautical/powerbi/lh_nautical.pbip`.
-4. Para atualizar os dados localmente, ajuste o parâmetro `CaminhoPasta` no Power Query para apontar para o diretório local `./projects/01-lh-nautical/data/raw`.
+4. Para atualizar os dados na sua máquina, ajuste o parâmetro `CaminhoPasta` no Power Query apontando para a pasta local `./projects/01-lh-nautical/data/raw`.
 
 ---
 
-## 5. Padrões de UX/UI & Integração na Vitrine
+## 7. Integração na Vitrine Web
 
-Este case serve de referência prática para os padrões de UX/UI e acessibilidade do portfólio:
-
-- **Catálogo Dinâmico & Salto Direto (`#catalogo-projetos` → `#active-project`):** O card do projeto exibe categoria, título e os 2 KPIs principais (`R$ 1,13 Bi` e `R$ 302,42 Mi`), com botão **Ver detalhes** que carrega dinamicamente o case e rola até os detalhes sem rolagem manual excessiva.
-- **Dobra Superior & KPIs Acima da Dobra:** Ao selecionar o case, os 4 KPIs executivos (`R$ 1,13 Bi`, `R$ 302,42 Mi`, `26,82%`, `49 Mil`) e os links discretos de auditoria (`.pbip`, `README`, `Dados Raw`, `Documentação HTML`) aparecem imediatamente antes dos 3 cards STAR concisos.
-- **Palco 16:9 com Facade Executiva (`web.dev`):** O `<iframe>` do Power BI permanece suspenso até o clique no CTA único (`bg-amber-500` — **Carregar Dashboard Interativo**), exibindo antes do carregamento as 4 pílulas de KPI reais, aplicando `preconnect` sob demanda e oferecendo **Abrir Relatório em Tela Cheia** em destaque no mobile (`< 640px`).
-- **Documentação HTML Bilíngue (`./docs/model-doc.html` + `./docs/model-doc.js`):** Tradução completa `PT / EN` sincronizada via `localStorage` (`habini86_bi_lang`), contraste WCAG AA (`slate-300`/`slate-400` sobre `slate-950`) e zero overflow horizontal no mobile.
+- **Card do Catálogo e Visão do Case:** exibe resumo do negócio, 4 KPIs no topo, bloco **Sobre o Negócio e os Dados**, narrativa em primeira pessoa com **O Contexto**, **Como Construí** e **O Que Descobri**, além dos 3 cards de **Perguntas Que o Painel Responde**.
+- **Palco 16:9 com Facade:** carrega apenas após o clique no botão **`Carregar Dashboard Interativo`** em `bg-accent-cta` com `text-on-yellow`, respeitando o tema ativo Carvão e Âmbar ou Papel Quente e Mostarda.
+- **Documentação HTML Bilíngue:** `./docs/model-doc.html` e `./docs/model-doc.js` compartilham idioma e tema com a vitrine via `localStorage`.
