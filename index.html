@@ -555,6 +555,7 @@
               <!-- Único CTA Primário de alto contraste -->
               <button
                 type="button"
+                x-show="isValidLink(currentProject.iframeUrl)"
                 @click="loadIframe()"
                 @pointerenter="preconnectIframe()"
                 @focus="preconnectIframe()"

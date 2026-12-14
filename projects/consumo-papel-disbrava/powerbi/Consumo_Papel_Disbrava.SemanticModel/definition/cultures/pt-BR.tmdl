@@ -1,0 +1,3427 @@
+cultureInfo pt-BR
+
+	linguisticMetadata =
+			{
+			  "Version": "4.1.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "dados_papeis": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Dados_Papeis"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "dados papeis": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "dado papeis": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "Dados_Papeis": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "dados_papeis.localidade": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Dados_Papeis",
+			          "ConceptualProperty": "Localidade"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "localidade": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "dados_papeis.data_relátorio": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Dados_Papeis",
+			          "ConceptualProperty": "Data relátorio"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "data relátorio": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date": {
+			            "State": "Generated",
+			            "Weight": 0.7
+			          }
+			        },
+			        {
+			          "information relátorio": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "fact relátorio": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "info relátorio": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "statistic relátorio": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "document relátorio": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "figure relátorio": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "record relátorio": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "dados_papeis.data_relátorio.hierarquia_de_data": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Dados_Papeis",
+			          "VariationSource": "Data relátorio",
+			          "VariationSet": "Variação",
+			          "Hierarchy": "Hierarquia de datas"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "hierarquia de data": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "hierarquia de information": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "hierarquia de fact": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "hierarquia de info": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "hierarquia de statistic": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "hierarquia de document": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "hierarquia de figure": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "hierarquia de record": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        }
+			      ]
+			    },
+			    "dados_papeis.data_relátorio.ano": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Dados_Papeis",
+			          "VariationSource": "Data relátorio",
+			          "VariationSet": "Variação",
+			          "Hierarchy": "Hierarquia de datas",
+			          "HierarchyLevel": "Ano"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ano": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "data relátorio ano": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "information relátorio ano": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "fact relátorio ano": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "info relátorio ano": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "statistic relátorio ano": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "document relátorio ano": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "figure relátorio ano": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "record relátorio ano": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        }
+			      ]
+			    },
+			    "dados_papeis.data_relátorio.trimestre": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Dados_Papeis",
+			          "VariationSource": "Data relátorio",
+			          "VariationSet": "Variação",
+			          "Hierarchy": "Hierarquia de datas",
+			          "HierarchyLevel": "Trimestre"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "trimestre": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "data relátorio trimestre": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "information relátorio trimestre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "fact relátorio trimestre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "info relátorio trimestre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "statistic relátorio trimestre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "document relátorio trimestre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "figure relátorio trimestre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "record relátorio trimestre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        }
+			      ]
+			    },
+			    "dados_papeis.data_relátorio.mê": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Dados_Papeis",
+			          "VariationSource": "Data relátorio",
+			          "VariationSet": "Variação",
+			          "Hierarchy": "Hierarquia de datas",
+			          "HierarchyLevel": "Mês"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "mê": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "data relátorio mê": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "information relátorio mê": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "fact relátorio mê": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "info relátorio mê": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "statistic relátorio mê": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "document relátorio mê": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "figure relátorio mê": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "record relátorio mê": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        }
+			      ]
+			    },
+			    "dados_papeis.data_relátorio.dia": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Dados_Papeis",
+			          "VariationSource": "Data relátorio",
+			          "VariationSet": "Variação",
+			          "Hierarchy": "Hierarquia de datas",
+			          "HierarchyLevel": "Dia"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "dia": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "data relátorio dia": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "information relátorio dia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "fact relátorio dia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "info relátorio dia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "statistic relátorio dia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "document relátorio dia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "figure relátorio dia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "record relátorio dia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        }
+			      ]
+			    },
+			    "dados_papeis.contagem_de_cópia": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Dados_Papeis",
+			          "ConceptualProperty": "Contagem de cópias"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "contagem de cópia": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "dados_papeis.contagem_de_impressões_em_PC": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Dados_Papeis",
+			          "ConceptualProperty": "Contagem de impressões em PC"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "contagem de impressões em PC": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "contagem de impressõe em PC": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "contagem de impressõe em processer": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.52
+			          }
+			        },
+			        {
+			          "contagem de impressõe em processor": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.52
+			          }
+			        },
+			        {
+			          "contagem de impressõe em notebook": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.52
+			          }
+			        },
+			        {
+			          "contagem de impressõe em laptop": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.52
+			          }
+			        },
+			        {
+			          "contagem de impressõe em computer": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.504
+			          }
+			        },
+			        {
+			          "contagem de impressõe em machine": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.504
+			          }
+			        }
+			      ]
+			    },
+			    "dados_papeis.contagem_total_de_página": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Dados_Papeis",
+			          "ConceptualProperty": "Contagem total de páginas"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "contagem total de página": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "contagem aggregate de página": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "contagem overall de página": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        }
+			      ]
+			    },
+			    "dados_papeis.gasto_de_folhas_mensais_em_relação_ao_mê_anterior": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Dados_Papeis",
+			          "ConceptualProperty": "Gasto de folhas mensais em relação ao mês anterior"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "gasto de folhas mensais em relação ao mê anterior": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "gasto de folha mensais em relação ao mê anterior": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        }
+			      ]
+			    },
+			    "dados_papeis.gasto_de_folhas_em_relação_ao_mês_inicial": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Dados_Papeis",
+			          "ConceptualProperty": "Gasto de folhas em relação ao mês inicial"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "gasto de folhas em relação ao mês inicial": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "gasto de folha em relação ao mê inicial": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        }
+			      ]
+			    },
+			    "dados_papeis.data_relátorio_ano": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Dados_Papeis",
+			          "ConceptualProperty": "Data relátorio (Ano)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "data relátorio (ano)": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "data relátorio": {
+			            "State": "Generated",
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "information relátorio (ano)": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.624
+			          }
+			        },
+			        {
+			          "fact relátorio (ano)": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.624
+			          }
+			        },
+			        {
+			          "info relátorio (ano)": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.624
+			          }
+			        },
+			        {
+			          "statistic relátorio (ano)": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.624
+			          }
+			        },
+			        {
+			          "document relátorio (ano)": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.605
+			          }
+			        },
+			        {
+			          "figure relátorio (ano)": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.605
+			          }
+			        },
+			        {
+			          "record relátorio (ano)": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.605
+			          }
+			        }
+			      ]
+			    },
+			    "dados_papeis.diff_dias": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Dados_Papeis",
+			          "ConceptualProperty": "Diff Dias"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "diff dias": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "dias": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        }
+			      ]
+			    },
+			    "dados_papeis.entity_3_0d": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Dados_Papeis",
+			          "ConceptualProperty": "30D"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "3 0d": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "30D": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "dados_papeis.mes_ano": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Dados_Papeis",
+			          "ConceptualProperty": "Mes/Ano"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "mes/ano": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "me/ano": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "mes": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "me": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.7566
+			          }
+			        },
+			        {
+			          "mes ano": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "me ano": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.7566
+			          }
+			        },
+			        {
+			          "Mês/Ano": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dados_papeis.AnoMes_ordem": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Dados_Papeis",
+			          "ConceptualProperty": "AnoMes Ordem"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "AnoMes ordem": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "AnoMe ordem": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        }
+			      ]
+			    },
+			    "entity__medida": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_medidas"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "_medida": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__medida.soma_de_30D": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_medidas",
+			          "ConceptualProperty": "Soma de 30D"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "soma de 30D": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Páginas (30 dias)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "entity__medida.total_impressões": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_medidas",
+			          "ConceptualProperty": "Total Impressões"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "total impressões": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "aggregate impressõe": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "overall impressõe": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "PÁGINAS TOTAIS": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Páginas Brutas": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "entity__medida.texto_do_intervalo": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_medidas",
+			          "ConceptualProperty": "Texto do Intervalo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "texto do intervalo": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__medida.subtitulo_dias": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_medidas",
+			          "ConceptualProperty": "Subtitulo Dias"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "subtitulo dias": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__medida.setor_líder": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_medidas",
+			          "ConceptualProperty": "% Setor Líder"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "% setor líder": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "percentage setor líder": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "pct setor líder": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "CONCENTRAÇÃO DO SETOR": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "entity__medida.nome_setor_líder": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_medidas",
+			          "ConceptualProperty": "Nome Setor Líder"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "nome setor líder": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__medida.resmas_estimadas_máx": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_medidas",
+			          "ConceptualProperty": "Resmas Estimadas Máx"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "resmas estimadas máx": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "RESMAS (500 FOLHAS POR RESMA)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "entity__medida.subtitulo_resmas_min": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_medidas",
+			          "ConceptualProperty": "Subtitulo Resmas Min"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "subtitulo resmas min": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "subtitulo resma minimum": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        }
+			      ]
+			    },
+			    "entity__medida.custo_papel_máx": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_medidas",
+			          "ConceptualProperty": "Custo Papel Máx"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "custo papel máx": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "CUSTO PAPEL (R$ 29,90/RESMA)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Custo (Só Frente)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "entity__medida.subtitulo_custo_min": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_medidas",
+			          "ConceptualProperty": "Subtitulo Custo Min"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "subtitulo custo min": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "subtitulo custo minimum": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        }
+			      ]
+			    },
+			    "entity__medida.do_total": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_medidas",
+			          "ConceptualProperty": "% do Total"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "% do total": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "% do aggregate": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "% do overall": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "percentage do total": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "pct do total": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        }
+			      ]
+			    },
+			    "entity__medida.consumo_impressão_PC": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_medidas",
+			          "ConceptualProperty": "Consumo Impressão PC"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "consumo impressão PC": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "consumo impressão processer": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "consumo impressão processor": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "consumo impressão notebook": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "consumo impressão laptop": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "consumo impressão computer": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "consumo impressão machine": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "Impressão PC": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "entity__medida.consumo_cópias": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_medidas",
+			          "ConceptualProperty": "Consumo Cópias"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "consumo cópias": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Cópia (Xerox)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "entity__medida.sintese_executiva": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_medidas",
+			          "ConceptualProperty": "Sintese Executiva"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "sintese executiva": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__medida.média_mensal_30d": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_medidas",
+			          "ConceptualProperty": "Média Mensal 30d"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "média mensal 30d": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "MÉDIA MENSAL (30 DIAS)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "entity__medida.subtitulo_leituras": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_medidas",
+			          "ConceptualProperty": "Subtitulo Leituras"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "subtitulo leituras": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__medida.média_per_capita_30d": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_medidas",
+			          "ConceptualProperty": "Média Per Capita 30d"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "média per capita 30d": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "FOLHAS / PESSOA (MÊS)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "entity__medida.subtitulo_per_capita_min": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_medidas",
+			          "ConceptualProperty": "Subtitulo Per Capita Min"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "subtitulo per capita min": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "subtitulo per capita minimum": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        }
+			      ]
+			    },
+			    "entity__medida.média_per_capita_dia_útil": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_medidas",
+			          "ConceptualProperty": "Média Per Capita Dia Útil"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "média per capita dia útil": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "FOLHAS / PESSOA (DIA ÚTIL)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "entity__medida.subtitulo_dia_util_min": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_medidas",
+			          "ConceptualProperty": "Subtitulo Dia Util Min"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "subtitulo dia util min": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "subtitulo dia util minimum": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.748
+			          }
+			        }
+			      ]
+			    },
+			    "entity__medida.subtitulo_pico_min": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_medidas",
+			          "ConceptualProperty": "Subtitulo Pico Min"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "subtitulo pico min": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "subtitulo pico minimum": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        }
+			      ]
+			    },
+			    "entity__medida.pico_per_capita_30d": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_medidas",
+			          "ConceptualProperty": "Pico Per Capita 30d"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "pico per capita 30d": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "PICO PER CAPITA (30 DIAS)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "entity__medida.per_capita_30d_mês": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_medidas",
+			          "ConceptualProperty": "Per Capita 30d Mês"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "per capita 30d mês": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Folhas/Pessoa (30d)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "entity__medida.cor_per_capita": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_medidas",
+			          "ConceptualProperty": "Cor Per Capita"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "cor per capita": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__medida.insight_faixa_1_pico": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_medidas",
+			          "ConceptualProperty": "Insight Faixa 1 Pico"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "insight faixa 1 pico": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__medida.insight_faixa_2_queda": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_medidas",
+			          "ConceptualProperty": "Insight Faixa 2 Queda"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "insight faixa 2 queda": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__medida.insight_faixa_3_silo": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_medidas",
+			          "ConceptualProperty": "Insight Faixa 3 Silo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "insight faixa 3 silo": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "insight faixa 3 storage tower": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.514
+			          }
+			        }
+			      ]
+			    }
+			  },
+			  "Relationships": {
+			    "dados_papeis_data_relátorio_mê_has_dados_papeis_data_relátorio_dia": {
+			      "Binding": {
+			        "ConceptualEntity": "Dados_Papeis"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dados_papeis.data_relátorio.mê": {
+			          "Target": {
+			            "Entity": "dados_papeis.data_relátorio.mê"
+			          }
+			        },
+			        "dados_papeis.data_relátorio.dia": {
+			          "Target": {
+			            "Entity": "dados_papeis.data_relátorio.dia"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dados_papeis.data_relátorio.mê"
+			            },
+			            "Object": {
+			              "Role": "dados_papeis.data_relátorio.dia"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mê_have_dias"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dados_papeis.data_relátorio.dia"
+			            },
+			            "Object": {
+			              "Role": "dados_papeis.data_relátorio.mê"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dias_have_mê"
+			        },
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "dados_papeis.data_relátorio.dia"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "dados_papeis.data_relátorio.mê"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dias_are_in_mê"
+			        }
+			      ]
+			    },
+			    "dados_papeis_data_relátorio_trimestre_has_dados_papeis_data_relátorio_mê": {
+			      "Binding": {
+			        "ConceptualEntity": "Dados_Papeis"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dados_papeis.data_relátorio.trimestre": {
+			          "Target": {
+			            "Entity": "dados_papeis.data_relátorio.trimestre"
+			          }
+			        },
+			        "dados_papeis.data_relátorio.mê": {
+			          "Target": {
+			            "Entity": "dados_papeis.data_relátorio.mê"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dados_papeis.data_relátorio.trimestre"
+			            },
+			            "Object": {
+			              "Role": "dados_papeis.data_relátorio.mê"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "trimestres_have_mê"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dados_papeis.data_relátorio.mê"
+			            },
+			            "Object": {
+			              "Role": "dados_papeis.data_relátorio.trimestre"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mê_have_trimestres"
+			        },
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "dados_papeis.data_relátorio.mê"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "dados_papeis.data_relátorio.trimestre"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mê_are_in_trimestres"
+			        }
+			      ]
+			    },
+			    "dados_papeis_data_relátorio_ano_has_dados_papeis_data_relátorio_trimestre": {
+			      "Binding": {
+			        "ConceptualEntity": "Dados_Papeis"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dados_papeis.data_relátorio.ano": {
+			          "Target": {
+			            "Entity": "dados_papeis.data_relátorio.ano"
+			          }
+			        },
+			        "dados_papeis.data_relátorio.trimestre": {
+			          "Target": {
+			            "Entity": "dados_papeis.data_relátorio.trimestre"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dados_papeis.data_relátorio.ano"
+			            },
+			            "Object": {
+			              "Role": "dados_papeis.data_relátorio.trimestre"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "anos_have_trimestres"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dados_papeis.data_relátorio.trimestre"
+			            },
+			            "Object": {
+			              "Role": "dados_papeis.data_relátorio.ano"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "trimestres_have_anos"
+			        },
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "dados_papeis.data_relátorio.trimestre"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "dados_papeis.data_relátorio.ano"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "trimestres_are_in_anos"
+			        }
+			      ]
+			    },
+			    "dados_papeis_data_relátorio_hierarquia_de_data_has_dados_papeis_data_relátorio_dia": {
+			      "Binding": {
+			        "ConceptualEntity": "Dados_Papeis"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dados_papeis.data_relátorio.hierarquia_de_data": {
+			          "Target": {
+			            "Entity": "dados_papeis.data_relátorio.hierarquia_de_data"
+			          }
+			        },
+			        "dados_papeis.data_relátorio.dia": {
+			          "Target": {
+			            "Entity": "dados_papeis.data_relátorio.dia"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dados_papeis.data_relátorio.hierarquia_de_data"
+			            },
+			            "Object": {
+			              "Role": "dados_papeis.data_relátorio.dia"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hierarquia_de_data_have_dias"
+			        }
+			      ]
+			    },
+			    "dados_papeis_data_relátorio_hierarquia_de_data_has_dados_papeis_data_relátorio_mê": {
+			      "Binding": {
+			        "ConceptualEntity": "Dados_Papeis"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dados_papeis.data_relátorio.hierarquia_de_data": {
+			          "Target": {
+			            "Entity": "dados_papeis.data_relátorio.hierarquia_de_data"
+			          }
+			        },
+			        "dados_papeis.data_relátorio.mê": {
+			          "Target": {
+			            "Entity": "dados_papeis.data_relátorio.mê"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dados_papeis.data_relátorio.hierarquia_de_data"
+			            },
+			            "Object": {
+			              "Role": "dados_papeis.data_relátorio.mê"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hierarquia_de_data_have_mê"
+			        }
+			      ]
+			    },
+			    "dados_papeis_data_relátorio_hierarquia_de_data_has_dados_papeis_data_relátorio_trimestre": {
+			      "Binding": {
+			        "ConceptualEntity": "Dados_Papeis"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dados_papeis.data_relátorio.hierarquia_de_data": {
+			          "Target": {
+			            "Entity": "dados_papeis.data_relátorio.hierarquia_de_data"
+			          }
+			        },
+			        "dados_papeis.data_relátorio.trimestre": {
+			          "Target": {
+			            "Entity": "dados_papeis.data_relátorio.trimestre"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dados_papeis.data_relátorio.hierarquia_de_data"
+			            },
+			            "Object": {
+			              "Role": "dados_papeis.data_relátorio.trimestre"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hierarquia_de_data_have_trimestres"
+			        }
+			      ]
+			    },
+			    "dados_papeis_data_relátorio_hierarquia_de_data_has_dados_papeis_data_relátorio_ano": {
+			      "Binding": {
+			        "ConceptualEntity": "Dados_Papeis"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dados_papeis.data_relátorio.hierarquia_de_data": {
+			          "Target": {
+			            "Entity": "dados_papeis.data_relátorio.hierarquia_de_data"
+			          }
+			        },
+			        "dados_papeis.data_relátorio.ano": {
+			          "Target": {
+			            "Entity": "dados_papeis.data_relátorio.ano"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dados_papeis.data_relátorio.hierarquia_de_data"
+			            },
+			            "Object": {
+			              "Role": "dados_papeis.data_relátorio.ano"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hierarquia_de_data_have_anos"
+			        }
+			      ]
+			    },
+			    "dados_papeis_data_relátorio_has_hierarquia_de_data": {
+			      "Binding": {
+			        "ConceptualEntity": "Dados_Papeis"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dados_papeis.data_relátorio": {
+			          "Target": {
+			            "Entity": "dados_papeis.data_relátorio"
+			          }
+			        },
+			        "dados_papeis.data_relátorio.hierarquia_de_data": {
+			          "Target": {
+			            "Entity": "dados_papeis.data_relátorio.hierarquia_de_data"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dados_papeis.data_relátorio"
+			            },
+			            "Object": {
+			              "Role": "dados_papeis.data_relátorio.hierarquia_de_data"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "data_relátorios_have_hierarquia_de_data"
+			        }
+			      ]
+			    },
+			    "dados_papeis_has_entity__medida_insight_faixa_3_silo": {
+			      "Binding": {
+			        "ConceptualEntity": "Dados_Papeis"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dados_papeis": {
+			          "Target": {
+			            "Entity": "dados_papeis"
+			          }
+			        },
+			        "entity__medida.insight_faixa_3_silo": {
+			          "Target": {
+			            "Entity": "entity__medida.insight_faixa_3_silo"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dados_papeis"
+			            },
+			            "Object": {
+			              "Role": "entity__medida.insight_faixa_3_silo"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dados_papeises_have_insight_faixa_3_silo"
+			        }
+			      ]
+			    },
+			    "dados_papeis_has_entity__medida_insight_faixa_2_queda": {
+			      "Binding": {
+			        "ConceptualEntity": "Dados_Papeis"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dados_papeis": {
+			          "Target": {
+			            "Entity": "dados_papeis"
+			          }
+			        },
+			        "entity__medida.insight_faixa_2_queda": {
+			          "Target": {
+			            "Entity": "entity__medida.insight_faixa_2_queda"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dados_papeis"
+			            },
+			            "Object": {
+			              "Role": "entity__medida.insight_faixa_2_queda"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dados_papeises_have_insight_faixa_2_queda"
+			        }
+			      ]
+			    },
+			    "dados_papeis_has_entity__medida_insight_faixa_1_pico": {
+			      "Binding": {
+			        "ConceptualEntity": "Dados_Papeis"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dados_papeis": {
+			          "Target": {
+			            "Entity": "dados_papeis"
+			          }
+			        },
+			        "entity__medida.insight_faixa_1_pico": {
+			          "Target": {
+			            "Entity": "entity__medida.insight_faixa_1_pico"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dados_papeis"
+			            },
+			            "Object": {
+			              "Role": "entity__medida.insight_faixa_1_pico"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dados_papeises_have_insight_faixa_1_pico"
+			        }
+			      ]
+			    },
+			    "dados_papeis_has_entity__medida_cor_per_capita": {
+			      "Binding": {
+			        "ConceptualEntity": "Dados_Papeis"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dados_papeis": {
+			          "Target": {
+			            "Entity": "dados_papeis"
+			          }
+			        },
+			        "entity__medida.cor_per_capita": {
+			          "Target": {
+			            "Entity": "entity__medida.cor_per_capita"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dados_papeis"
+			            },
+			            "Object": {
+			              "Role": "entity__medida.cor_per_capita"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dados_papeises_have_cor_per_capita"
+			        }
+			      ]
+			    },
+			    "dados_papeis_has_entity__medida_per_capita_30d_mês": {
+			      "Binding": {
+			        "ConceptualEntity": "Dados_Papeis"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dados_papeis": {
+			          "Target": {
+			            "Entity": "dados_papeis"
+			          }
+			        },
+			        "entity__medida.per_capita_30d_mês": {
+			          "Target": {
+			            "Entity": "entity__medida.per_capita_30d_mês"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dados_papeis"
+			            },
+			            "Object": {
+			              "Role": "entity__medida.per_capita_30d_mês"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dados_papeises_have_per_capita_30d_mês"
+			        }
+			      ]
+			    },
+			    "dados_papeis_has_entity__medida_pico_per_capita_30d": {
+			      "Binding": {
+			        "ConceptualEntity": "Dados_Papeis"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dados_papeis": {
+			          "Target": {
+			            "Entity": "dados_papeis"
+			          }
+			        },
+			        "entity__medida.pico_per_capita_30d": {
+			          "Target": {
+			            "Entity": "entity__medida.pico_per_capita_30d"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dados_papeis"
+			            },
+			            "Object": {
+			              "Role": "entity__medida.pico_per_capita_30d"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dados_papeises_have_pico_per_capita_30d"
+			        }
+			      ]
+			    },
+			    "dados_papeis_has_entity__medida_subtitulo_pico_min": {
+			      "Binding": {
+			        "ConceptualEntity": "Dados_Papeis"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dados_papeis": {
+			          "Target": {
+			            "Entity": "dados_papeis"
+			          }
+			        },
+			        "entity__medida.subtitulo_pico_min": {
+			          "Target": {
+			            "Entity": "entity__medida.subtitulo_pico_min"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dados_papeis"
+			            },
+			            "Object": {
+			              "Role": "entity__medida.subtitulo_pico_min"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dados_papeises_have_subtitulo_pico_min"
+			        }
+			      ]
+			    },
+			    "dados_papeis_has_entity__medida_subtitulo_dia_util_min": {
+			      "Binding": {
+			        "ConceptualEntity": "Dados_Papeis"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dados_papeis": {
+			          "Target": {
+			            "Entity": "dados_papeis"
+			          }
+			        },
+			        "entity__medida.subtitulo_dia_util_min": {
+			          "Target": {
+			            "Entity": "entity__medida.subtitulo_dia_util_min"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dados_papeis"
+			            },
+			            "Object": {
+			              "Role": "entity__medida.subtitulo_dia_util_min"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dados_papeises_have_subtitulo_dia_util_min"
+			        }
+			      ]
+			    },
+			    "dados_papeis_has_entity__medida_média_per_capita_dia_útil": {
+			      "Binding": {
+			        "ConceptualEntity": "Dados_Papeis"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dados_papeis": {
+			          "Target": {
+			            "Entity": "dados_papeis"
+			          }
+			        },
+			        "entity__medida.média_per_capita_dia_útil": {
+			          "Target": {
+			            "Entity": "entity__medida.média_per_capita_dia_útil"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dados_papeis"
+			            },
+			            "Object": {
+			              "Role": "entity__medida.média_per_capita_dia_útil"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dados_papeises_have_média_per_capita_dia_útil"
+			        }
+			      ]
+			    },
+			    "dados_papeis_has_entity__medida_subtitulo_per_capita_min": {
+			      "Binding": {
+			        "ConceptualEntity": "Dados_Papeis"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dados_papeis": {
+			          "Target": {
+			            "Entity": "dados_papeis"
+			          }
+			        },
+			        "entity__medida.subtitulo_per_capita_min": {
+			          "Target": {
+			            "Entity": "entity__medida.subtitulo_per_capita_min"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dados_papeis"
+			            },
+			            "Object": {
+			              "Role": "entity__medida.subtitulo_per_capita_min"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dados_papeises_have_subtitulo_per_capita_min"
+			        }
+			      ]
+			    },
+			    "dados_papeis_has_entity__medida_média_per_capita_30d": {
+			      "Binding": {
+			        "ConceptualEntity": "Dados_Papeis"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dados_papeis": {
+			          "Target": {
+			            "Entity": "dados_papeis"
+			          }
+			        },
+			        "entity__medida.média_per_capita_30d": {
+			          "Target": {
+			            "Entity": "entity__medida.média_per_capita_30d"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dados_papeis"
+			            },
+			            "Object": {
+			              "Role": "entity__medida.média_per_capita_30d"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dados_papeises_have_média_per_capita_30d"
+			        }
+			      ]
+			    },
+			    "dados_papeis_has_entity__medida_subtitulo_leituras": {
+			      "Binding": {
+			        "ConceptualEntity": "Dados_Papeis"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dados_papeis": {
+			          "Target": {
+			            "Entity": "dados_papeis"
+			          }
+			        },
+			        "entity__medida.subtitulo_leituras": {
+			          "Target": {
+			            "Entity": "entity__medida.subtitulo_leituras"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dados_papeis"
+			            },
+			            "Object": {
+			              "Role": "entity__medida.subtitulo_leituras"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dados_papeises_have_subtitulo_leituras"
+			        }
+			      ]
+			    },
+			    "dados_papeis_has_entity__medida_média_mensal_30d": {
+			      "Binding": {
+			        "ConceptualEntity": "Dados_Papeis"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dados_papeis": {
+			          "Target": {
+			            "Entity": "dados_papeis"
+			          }
+			        },
+			        "entity__medida.média_mensal_30d": {
+			          "Target": {
+			            "Entity": "entity__medida.média_mensal_30d"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dados_papeis"
+			            },
+			            "Object": {
+			              "Role": "entity__medida.média_mensal_30d"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dados_papeises_have_média_mensal_30d"
+			        }
+			      ]
+			    },
+			    "dados_papeis_has_entity__medida_sintese_executiva": {
+			      "Binding": {
+			        "ConceptualEntity": "Dados_Papeis"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dados_papeis": {
+			          "Target": {
+			            "Entity": "dados_papeis"
+			          }
+			        },
+			        "entity__medida.sintese_executiva": {
+			          "Target": {
+			            "Entity": "entity__medida.sintese_executiva"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dados_papeis"
+			            },
+			            "Object": {
+			              "Role": "entity__medida.sintese_executiva"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dados_papeises_have_sintese_executiva"
+			        }
+			      ]
+			    },
+			    "dados_papeis_has_entity__medida_consumo_cópias": {
+			      "Binding": {
+			        "ConceptualEntity": "Dados_Papeis"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dados_papeis": {
+			          "Target": {
+			            "Entity": "dados_papeis"
+			          }
+			        },
+			        "entity__medida.consumo_cópias": {
+			          "Target": {
+			            "Entity": "entity__medida.consumo_cópias"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dados_papeis"
+			            },
+			            "Object": {
+			              "Role": "entity__medida.consumo_cópias"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dados_papeises_have_consumo_cópias"
+			        }
+			      ]
+			    },
+			    "dados_papeis_has_entity__medida_consumo_impressão_PC": {
+			      "Binding": {
+			        "ConceptualEntity": "Dados_Papeis"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dados_papeis": {
+			          "Target": {
+			            "Entity": "dados_papeis"
+			          }
+			        },
+			        "entity__medida.consumo_impressão_PC": {
+			          "Target": {
+			            "Entity": "entity__medida.consumo_impressão_PC"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dados_papeis"
+			            },
+			            "Object": {
+			              "Role": "entity__medida.consumo_impressão_PC"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dados_papeises_have_consumo_impressão_PC"
+			        }
+			      ]
+			    },
+			    "dados_papeis_has_entity__medida_do_total": {
+			      "Binding": {
+			        "ConceptualEntity": "Dados_Papeis"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dados_papeis": {
+			          "Target": {
+			            "Entity": "dados_papeis"
+			          }
+			        },
+			        "entity__medida.do_total": {
+			          "Target": {
+			            "Entity": "entity__medida.do_total"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dados_papeis"
+			            },
+			            "Object": {
+			              "Role": "entity__medida.do_total"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dados_papeises_have__do_total"
+			        }
+			      ]
+			    },
+			    "dados_papeis_has_entity__medida_subtitulo_custo_min": {
+			      "Binding": {
+			        "ConceptualEntity": "Dados_Papeis"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dados_papeis": {
+			          "Target": {
+			            "Entity": "dados_papeis"
+			          }
+			        },
+			        "entity__medida.subtitulo_custo_min": {
+			          "Target": {
+			            "Entity": "entity__medida.subtitulo_custo_min"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dados_papeis"
+			            },
+			            "Object": {
+			              "Role": "entity__medida.subtitulo_custo_min"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dados_papeises_have_subtitulo_custo_min"
+			        }
+			      ]
+			    },
+			    "dados_papeis_has_entity__medida_custo_papel_máx": {
+			      "Binding": {
+			        "ConceptualEntity": "Dados_Papeis"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dados_papeis": {
+			          "Target": {
+			            "Entity": "dados_papeis"
+			          }
+			        },
+			        "entity__medida.custo_papel_máx": {
+			          "Target": {
+			            "Entity": "entity__medida.custo_papel_máx"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dados_papeis"
+			            },
+			            "Object": {
+			              "Role": "entity__medida.custo_papel_máx"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dados_papeises_have_custo_papel_máx"
+			        }
+			      ]
+			    },
+			    "dados_papeis_has_entity__medida_subtitulo_resmas_min": {
+			      "Binding": {
+			        "ConceptualEntity": "Dados_Papeis"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dados_papeis": {
+			          "Target": {
+			            "Entity": "dados_papeis"
+			          }
+			        },
+			        "entity__medida.subtitulo_resmas_min": {
+			          "Target": {
+			            "Entity": "entity__medida.subtitulo_resmas_min"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dados_papeis"
+			            },
+			            "Object": {
+			              "Role": "entity__medida.subtitulo_resmas_min"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dados_papeises_have_subtitulo_resmas_min"
+			        }
+			      ]
+			    },
+			    "dados_papeis_has_entity__medida_resmas_estimadas_máx": {
+			      "Binding": {
+			        "ConceptualEntity": "Dados_Papeis"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dados_papeis": {
+			          "Target": {
+			            "Entity": "dados_papeis"
+			          }
+			        },
+			        "entity__medida.resmas_estimadas_máx": {
+			          "Target": {
+			            "Entity": "entity__medida.resmas_estimadas_máx"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dados_papeis"
+			            },
+			            "Object": {
+			              "Role": "entity__medida.resmas_estimadas_máx"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dados_papeises_have_resmas_estimadas_máx"
+			        }
+			      ]
+			    },
+			    "dados_papeis_has_entity__medida_nome_setor_líder": {
+			      "Binding": {
+			        "ConceptualEntity": "Dados_Papeis"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dados_papeis": {
+			          "Target": {
+			            "Entity": "dados_papeis"
+			          }
+			        },
+			        "entity__medida.nome_setor_líder": {
+			          "Target": {
+			            "Entity": "entity__medida.nome_setor_líder"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dados_papeis"
+			            },
+			            "Object": {
+			              "Role": "entity__medida.nome_setor_líder"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dados_papeises_have_nome_setor_líder"
+			        }
+			      ]
+			    },
+			    "dados_papeis_has_entity__medida_setor_líder": {
+			      "Binding": {
+			        "ConceptualEntity": "Dados_Papeis"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dados_papeis": {
+			          "Target": {
+			            "Entity": "dados_papeis"
+			          }
+			        },
+			        "entity__medida.setor_líder": {
+			          "Target": {
+			            "Entity": "entity__medida.setor_líder"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dados_papeis"
+			            },
+			            "Object": {
+			              "Role": "entity__medida.setor_líder"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dados_papeises_have__setor_líder"
+			        }
+			      ]
+			    },
+			    "dados_papeis_has_entity__medida_subtitulo_dias": {
+			      "Binding": {
+			        "ConceptualEntity": "Dados_Papeis"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dados_papeis": {
+			          "Target": {
+			            "Entity": "dados_papeis"
+			          }
+			        },
+			        "entity__medida.subtitulo_dias": {
+			          "Target": {
+			            "Entity": "entity__medida.subtitulo_dias"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dados_papeis"
+			            },
+			            "Object": {
+			              "Role": "entity__medida.subtitulo_dias"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dados_papeises_have_subtitulo_dias"
+			        }
+			      ]
+			    },
+			    "dados_papeis_has_entity__medida_texto_do_intervalo": {
+			      "Binding": {
+			        "ConceptualEntity": "Dados_Papeis"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dados_papeis": {
+			          "Target": {
+			            "Entity": "dados_papeis"
+			          }
+			        },
+			        "entity__medida.texto_do_intervalo": {
+			          "Target": {
+			            "Entity": "entity__medida.texto_do_intervalo"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dados_papeis"
+			            },
+			            "Object": {
+			              "Role": "entity__medida.texto_do_intervalo"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dados_papeises_have_texto_do_intervalo"
+			        }
+			      ]
+			    },
+			    "dados_papeis_has_entity__medida_total_impressões": {
+			      "Binding": {
+			        "ConceptualEntity": "Dados_Papeis"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dados_papeis": {
+			          "Target": {
+			            "Entity": "dados_papeis"
+			          }
+			        },
+			        "entity__medida.total_impressões": {
+			          "Target": {
+			            "Entity": "entity__medida.total_impressões"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dados_papeis"
+			            },
+			            "Object": {
+			              "Role": "entity__medida.total_impressões"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dados_papeises_have_total_impressões"
+			        }
+			      ]
+			    },
+			    "dados_papeis_has_entity__medida_soma_de_30D": {
+			      "Binding": {
+			        "ConceptualEntity": "Dados_Papeis"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dados_papeis": {
+			          "Target": {
+			            "Entity": "dados_papeis"
+			          }
+			        },
+			        "entity__medida.soma_de_30D": {
+			          "Target": {
+			            "Entity": "entity__medida.soma_de_30D"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dados_papeis"
+			            },
+			            "Object": {
+			              "Role": "entity__medida.soma_de_30D"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dados_papeises_have_soma_de_30D"
+			        }
+			      ]
+			    },
+			    "dados_papeis_has_mes_ano": {
+			      "Binding": {
+			        "ConceptualEntity": "Dados_Papeis"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dados_papeis": {
+			          "Target": {
+			            "Entity": "dados_papeis"
+			          }
+			        },
+			        "dados_papeis.mes_ano": {
+			          "Target": {
+			            "Entity": "dados_papeis.mes_ano"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dados_papeis"
+			            },
+			            "Object": {
+			              "Role": "dados_papeis.mes_ano"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dados_papeises_have_mes_anos"
+			        }
+			      ]
+			    },
+			    "dados_papeis_has_entity_3_0d": {
+			      "Binding": {
+			        "ConceptualEntity": "Dados_Papeis"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dados_papeis": {
+			          "Target": {
+			            "Entity": "dados_papeis"
+			          }
+			        },
+			        "dados_papeis.entity_3_0d": {
+			          "Target": {
+			            "Entity": "dados_papeis.entity_3_0d"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dados_papeis"
+			            },
+			            "Object": {
+			              "Role": "dados_papeis.entity_3_0d"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dados_papeises_have_3_0ds"
+			        }
+			      ]
+			    },
+			    "dados_papeis_has_diff_dias": {
+			      "Binding": {
+			        "ConceptualEntity": "Dados_Papeis"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dados_papeis": {
+			          "Target": {
+			            "Entity": "dados_papeis"
+			          }
+			        },
+			        "dados_papeis.diff_dias": {
+			          "Target": {
+			            "Entity": "dados_papeis.diff_dias"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dados_papeis"
+			            },
+			            "Object": {
+			              "Role": "dados_papeis.diff_dias"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dados_papeises_have_diff_dias"
+			        }
+			      ]
+			    },
+			    "dados_papeis_has_data_relátorio_ano": {
+			      "Binding": {
+			        "ConceptualEntity": "Dados_Papeis"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dados_papeis": {
+			          "Target": {
+			            "Entity": "dados_papeis"
+			          }
+			        },
+			        "dados_papeis.data_relátorio_ano": {
+			          "Target": {
+			            "Entity": "dados_papeis.data_relátorio_ano"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dados_papeis"
+			            },
+			            "Object": {
+			              "Role": "dados_papeis.data_relátorio_ano"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dados_papeises_have_data_relátorio_ano"
+			        }
+			      ]
+			    },
+			    "dados_papeis_has_gasto_de_folhas_em_relação_ao_mês_inicial": {
+			      "Binding": {
+			        "ConceptualEntity": "Dados_Papeis"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dados_papeis": {
+			          "Target": {
+			            "Entity": "dados_papeis"
+			          }
+			        },
+			        "dados_papeis.gasto_de_folhas_em_relação_ao_mês_inicial": {
+			          "Target": {
+			            "Entity": "dados_papeis.gasto_de_folhas_em_relação_ao_mês_inicial"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dados_papeis"
+			            },
+			            "Object": {
+			              "Role": "dados_papeis.gasto_de_folhas_em_relação_ao_mês_inicial"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dados_papeises_have_gasto_de_folhas_em_relação_ao_mês_inicials"
+			        }
+			      ]
+			    },
+			    "dados_papeis_has_gasto_de_folhas_mensais_em_relação_ao_mê_anterior": {
+			      "Binding": {
+			        "ConceptualEntity": "Dados_Papeis"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dados_papeis": {
+			          "Target": {
+			            "Entity": "dados_papeis"
+			          }
+			        },
+			        "dados_papeis.gasto_de_folhas_mensais_em_relação_ao_mê_anterior": {
+			          "Target": {
+			            "Entity": "dados_papeis.gasto_de_folhas_mensais_em_relação_ao_mê_anterior"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dados_papeis"
+			            },
+			            "Object": {
+			              "Role": "dados_papeis.gasto_de_folhas_mensais_em_relação_ao_mê_anterior"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dados_papeises_have_gasto_de_folhas_mensais_em_relação_ao_mê_anterior"
+			        }
+			      ]
+			    },
+			    "dados_papeis_has_contagem_total_de_página": {
+			      "Binding": {
+			        "ConceptualEntity": "Dados_Papeis"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dados_papeis": {
+			          "Target": {
+			            "Entity": "dados_papeis"
+			          }
+			        },
+			        "dados_papeis.contagem_total_de_página": {
+			          "Target": {
+			            "Entity": "dados_papeis.contagem_total_de_página"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dados_papeis"
+			            },
+			            "Object": {
+			              "Role": "dados_papeis.contagem_total_de_página"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dados_papeises_have_contagem_total_de_páginas"
+			        }
+			      ]
+			    },
+			    "dados_papeis_has_contagem_de_impressões_em_PC": {
+			      "Binding": {
+			        "ConceptualEntity": "Dados_Papeis"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dados_papeis": {
+			          "Target": {
+			            "Entity": "dados_papeis"
+			          }
+			        },
+			        "dados_papeis.contagem_de_impressões_em_PC": {
+			          "Target": {
+			            "Entity": "dados_papeis.contagem_de_impressões_em_PC"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dados_papeis"
+			            },
+			            "Object": {
+			              "Role": "dados_papeis.contagem_de_impressões_em_PC"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dados_papeises_have_contagem_de_impressões_em_PCs"
+			        }
+			      ]
+			    },
+			    "dados_papeis_has_contagem_de_cópia": {
+			      "Binding": {
+			        "ConceptualEntity": "Dados_Papeis"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dados_papeis": {
+			          "Target": {
+			            "Entity": "dados_papeis"
+			          }
+			        },
+			        "dados_papeis.contagem_de_cópia": {
+			          "Target": {
+			            "Entity": "dados_papeis.contagem_de_cópia"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dados_papeis"
+			            },
+			            "Object": {
+			              "Role": "dados_papeis.contagem_de_cópia"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dados_papeises_have_contagem_de_cópias"
+			        }
+			      ]
+			    },
+			    "dados_papeis_has_data_relátorio": {
+			      "Binding": {
+			        "ConceptualEntity": "Dados_Papeis"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dados_papeis": {
+			          "Target": {
+			            "Entity": "dados_papeis"
+			          }
+			        },
+			        "dados_papeis.data_relátorio": {
+			          "Target": {
+			            "Entity": "dados_papeis.data_relátorio"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dados_papeis"
+			            },
+			            "Object": {
+			              "Role": "dados_papeis.data_relátorio"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dados_papeises_have_data_relátorios"
+			        }
+			      ]
+			    },
+			    "dados_papeis_has_localidade": {
+			      "Binding": {
+			        "ConceptualEntity": "Dados_Papeis"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dados_papeis": {
+			          "Target": {
+			            "Entity": "dados_papeis"
+			          }
+			        },
+			        "dados_papeis.localidade": {
+			          "Target": {
+			            "Entity": "dados_papeis.localidade"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dados_papeis"
+			            },
+			            "Object": {
+			              "Role": "dados_papeis.localidade"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dados_papeises_have_localidades"
+			        }
+			      ]
+			    }
+			  },
+			  "Agents": {
+			    "Internal": {
+			      "Version": "1.1.0"
+			    }
+			  }
+			}
+		contentType: json
+

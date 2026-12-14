@@ -325,6 +325,125 @@ window.PORTFOLIO_CONFIG = {
       projectReadmeUrl:
         'https://github.com/Habini86/habini86.github.io/blob/main/projects/01-lh-nautical/README.md',
       docHtmlPath: './projects/01-lh-nautical/docs/model-doc.html'
+    },
+    {
+      id: 'consumo-papel-disbrava',
+      slug: 'consumo-papel-disbrava',
+      category: {
+        pt: 'Eficiência Operacional e Custos',
+        en: 'Operational Efficiency & Costs'
+      },
+      tools: ['Power BI', 'DAX', 'Power Query'],
+      title: {
+        pt: 'Grupo Disbrava: Diagnóstico de Consumo de Papel e Processos Manuais',
+        en: 'Grupo Disbrava: Paper Consumption & Manual Process Diagnostics'
+      },
+      summary: {
+        pt: 'Diagnostiquei 191.695 páginas impressas em 396 dias para localizar gargalos manuais, normalizar leituras irregulares e medir carga per capita.',
+        en: 'I diagnosed 191,695 printed pages over 396 days to locate manual bottlenecks, normalize irregular meter cycles, and measure per-capita load.'
+      },
+      businessContext: {
+        pt: {
+          aboutBusiness:
+            'O Grupo Disbrava atua no setor automotivo em Araguaína e acompanha o uso físico de papel como indicador direto de rotinas manuais e dispersão de informações entre os setores Financeiro Ford, Pós-Venda Ford e Hyundai Venda.',
+          aboutData:
+            'Estruturei 13 leituras acumuladas das impressoras formando 12 ciclos de medição ao longo de 396 dias corridos, de julho de 2024 a agosto de 2025. A base reúne contadores separados de impressões via PC e cópias físicas para as 3 localidades e os 32 colaboradores do setor líder.'
+        },
+        en: {
+          aboutBusiness:
+            'Grupo Disbrava operates automotive dealerships in Araguaína and tracks physical paper consumption as a direct indicator of manual routines and scattered data across Financeiro Ford, Pós-Venda Ford, and Hyundai Venda.',
+          aboutData:
+            'I structured 13 cumulative printer meter readings covering 12 measurement cycles over 396 calendar days from July 2024 to August 2025. The dataset separates PC print counters from physical photocopy counters across the 3 units and the 32 employees in the leading department.'
+        }
+      },
+      storytelling: {
+        pt: {
+          context:
+            'Os relatórios das impressoras eram coletados em intervalos irregulares de 25 a 55 dias corridos, distorcendo a comparação mensal e escondendo se o gasto vinha de documentos externos ou de retrabalho digital impresso diariamente.',
+          solution:
+            'Padronizei as leituras para ciclos equivalentes de 30 dias via coluna calculada em DAX, separei impressões de PC de cópias físicas e criei um painel em duas páginas para auditar custo por resma e carga diária por colaborador.',
+          findings:
+            'Identifiquei que o Financeiro Ford concentra 66% das 191.695 páginas e que 99% do volume total nasce no computador, comprovando processos manuais internos com custo entre R$ 5.732 no uso frente e verso e R$ 11.463 só frente.',
+          howToTest:
+            'Filtre por Localidade, Ano e Mês/Ano no topo das páginas, compare os cenários só frente e frente e verso na Visão Geral e audite cada leitura bruta versus normalizada na Análise Per Capita.'
+        },
+        en: {
+          context:
+            'Printer meter readings were collected at irregular intervals ranging from 25 to 55 calendar days, distorting monthly comparisons and hiding whether paper spend came from external paperwork or daily digital rework.',
+          solution:
+            'I standardized all readings onto a 30-day equivalent baseline using a DAX calculated column, separated PC prints from physical copies, and built a two-page report to audit ream costs and per-employee daily load.',
+          findings:
+            'I found that Financeiro Ford concentrates 66% of all 191,695 pages and that 99% of total volume originates on PCs, proving internal manual bottlenecks costing between R$ 5,732 with duplex printing and R$ 11,463 single-sided.',
+          howToTest:
+            'Filter by Location, Year, and Month/Year at the top of each page, compare single-sided versus duplex savings in Overview, and audit raw versus normalized readings in Per Capita Analysis.'
+        }
+      },
+      questions: {
+        pt: [
+          {
+            page: 'Visão Geral',
+            question: 'Onde o processo manual se concentra, quanto custa e qual é a origem do papel?',
+            answer:
+              'O Financeiro Ford responde por 66% com 127.250 páginas, seguido por Pós-Venda Ford com 25% e Hyundai Venda com 8%. Como 99% são impressões de PC contra 1% de cópias, a adoção de frente e verso ou digitalização corta até metade das 383 resmas e dos R$ 11.463 estimados.',
+            reasoning:
+              'Somei os incrementos mensais por localidade ao longo de 396 dias, calculei a diferença acumulada entre contadores de PC e xerox e precifiquei o custo de R$ 29,90 por resma de 500 folhas.'
+          },
+          {
+            page: 'Análise Per Capita',
+            question: 'Qual é o ritmo real por colaborador no Financeiro Ford após corrigir intervalos desiguais?',
+            answer:
+              'Após normalizar para 30 dias, o pico real surgiu em fevereiro de 2025 com 384 folhas por pessoa, 29% acima da média de 297, enquanto julho registrou menor uso com 185 folhas. O setor mantém média de 9.490 páginas mensais e ritmo de 13,5 folhas por pessoa por dia útil.',
+            reasoning:
+              'Normalizei cada ciclo proporcionalmente para 30 dias, dividi o volume pelos 32 colaboradores e por 22 dias úteis e cruzei os valores brutos e ajustados na tabela mensal de auditoria.'
+          }
+        ],
+        en: [
+          {
+            page: 'Overview',
+            question: 'Where are manual processes concentrated, what do they cost, and where do sheets originate?',
+            answer:
+              'Financeiro Ford accounts for 66% with 127,250 pages, followed by Pós-Venda Ford at 25% and Hyundai Venda at 8%. Because 99% come from PC prints versus 1% physical copies, duplex defaults or digital workflows can cut up to half of the 383 reams and R$ 11,463 estimated cost.',
+            reasoning:
+              'I summed monthly meter increments per location across 396 days, compared cumulative deltas between PC and copy counters, and modeled costs at R$ 29.90 per 500-sheet ream.'
+          },
+          {
+            page: 'Per Capita Analysis',
+            question: 'What is the true workload per employee in Financeiro Ford after fixing uneven intervals?',
+            answer:
+              'Once normalized to 30 days, the real peak occurred in February 2025 at 384 sheets per person, 29% above the 297 average, while July dropped to 185 sheets. The unit averages 9,490 pages per 30-day cycle and 13.5 sheets per employee per business day.',
+            reasoning:
+              'I scaled each reading cycle proportionally to 30 days, divided across 32 employees and 22 business days, and paired raw and normalized metrics inside the monthly audit table.'
+          }
+        ]
+      },
+      kpis: [
+        { value: { pt: '191.695', en: '191,695' }, label: { pt: 'Páginas Totais', en: 'Total Pages' }, accent: 'gold' },
+        { value: { pt: '66%', en: '66%' }, label: { pt: 'Financeiro Ford', en: 'Ford Finance' }, accent: 'amber' },
+        { value: { pt: '99%', en: '99%' }, label: { pt: 'Impressão PC', en: 'PC Prints' }, accent: 'emerald' },
+        { value: { pt: 'R$ 11.463', en: 'R$ 11,463' }, label: { pt: 'Custo Máximo', en: 'Max Paper Cost' }, accent: 'slate' }
+      ],
+      thumbPath: './assets/img/thumbs/consumo-papel-disbrava.jpg?v=20261214',
+      previews: [
+        {
+          id: 'visao-geral',
+          label: { pt: 'Visão Geral', en: 'Overview' },
+          src: './projects/consumo-papel-disbrava/docs/preview_visao_geral.jpg?v=20261214'
+        },
+        {
+          id: 'per-capita',
+          label: { pt: 'Análise Per Capita', en: 'Per Capita Analysis' },
+          src: './projects/consumo-papel-disbrava/docs/preview_per_capita.jpg?v=20261214'
+        }
+      ],
+      iframeUrl:
+        'https://app.powerbi.com/view?r=eyJrIjoiNmQ0MjE2ZmMtZDlkOS00N2I0LWI3ODAtZGIzNzY0ZWFkN2VkIiwidCI6ImJmYWNkMWU0LWM1M2EtNGEzNS04NTlmLTVhZjdmNDkwZjc2OSJ9',
+      pbipFolderUrl:
+        'https://github.com/Habini86/habini86.github.io/tree/main/projects/consumo-papel-disbrava/powerbi',
+      scriptUrl: '',
+      dataFolderUrl: '',
+      projectReadmeUrl:
+        'https://github.com/Habini86/habini86.github.io/blob/main/projects/consumo-papel-disbrava/README.md',
+      docHtmlPath: './projects/consumo-papel-disbrava/docs/model-doc.html'
     }
   ]
 };

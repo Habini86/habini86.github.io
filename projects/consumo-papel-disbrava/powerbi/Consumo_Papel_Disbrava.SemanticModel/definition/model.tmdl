@@ -1,0 +1,21 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Dados_Papeis","_medidas"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Dados_Papeis
+ref table DateTableTemplate_cf189100-d491-4dab-b6fe-709bd9bd37cc
+ref table LocalDateTable_e758c7e7-7cb1-4723-a4bd-42646a96f2ac
+ref table _medidas
+
+ref cultureInfo pt-BR
+

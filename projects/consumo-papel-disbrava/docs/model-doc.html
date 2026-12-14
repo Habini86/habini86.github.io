@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Consumo de Papel Disbrava — Documentação do Modelo Semântico</title>
+  <meta
+    name="description"
+    content="Documentação do modelo semântico, coluna normalizada de 30 dias, relacionamentos TMDL e 30 medidas DAX do projeto Diagnóstico de Consumo de Papel do Grupo Disbrava."
+  />
+  <link rel="icon" type="image/svg+xml" href="../../../assets/img/favicon.svg?v=20261221" />
+  <link rel="apple-touch-icon" href="../../../assets/img/favicon.png?v=20261221" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../../../assets/css/style.css?v=20261221" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../../assets/js/tailwind.config.js?v=20261221"></script>
+  <script defer src="https://unpkg.com/lucide@1.89.0/dist/umd/lucide.min.js"></script>
+  <script defer src="./model-doc.js?v=20261221"></script>
+  <script defer src="https://unpkg.com/alpinejs@3.17.6/dist/cdn.min.js"></script>
+</head>
+<body class="bg-canvas text-ink font-sans min-h-screen flex flex-col antialiased transition-colors duration-200" x-data="modelDocApp" x-cloak>
+  <header class="sticky top-0 z-30 border-b border-subtle bg-header-bg backdrop-blur">
+    <div class="site-container min-h-[4rem] flex items-center justify-between gap-2 sm:gap-4">
+      <a
+        href="../../../index.html"
+        class="touch-target flex items-center gap-2.5 text-ink hover:text-accent-link transition-colors whitespace-nowrap shrink-0"
+      >
+        <img
+          src="../../../assets/img/favicon.svg?v=20261221"
+          alt="Habini86"
+          class="h-9 w-9 shrink-0"
+        />
+        <span class="font-display font-bold tracking-tight text-sm sm:text-base">
+          <span x-text="t.brandTitle">Habini86</span>
+          <span class="hidden sm:inline text-ink-muted mx-1">|</span>
+          <span class="hidden sm:inline text-accent-link font-semibold" x-text="t.brandSubtitle">BI Portfolio</span>
+        </span>
+      </a>
+
+      <nav class="flex items-center gap-1.5 sm:gap-2.5 shrink-0" aria-label="Links principais">
+        <a
+          :href="profile.githubUrl"
+          :aria-label="t.navGithub"
+          :title="t.navGithub"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="touch-target inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-ink-secondary bg-surface border border-subtle hover:border-accent-amber hover:text-ink transition-colors whitespace-nowrap"
+        >
+          <svg class="w-4 h-4 text-current shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+          </svg>
+          <span class="hidden sm:inline" x-text="t.navGithub">GitHub</span>
+        </a>
+
+        <a
+          :href="profile.linkedinUrl"
+          :aria-label="t.navLinkedin"
+          :title="t.navLinkedin"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="touch-target inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-ink-secondary bg-surface border border-subtle hover:border-accent-amber hover:text-ink transition-colors whitespace-nowrap"
+        >
+          <svg class="w-4 h-4 text-[#0A66C2] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+          </svg>
+          <span class="hidden sm:inline" x-text="t.navLinkedin">LinkedIn</span>
+        </a>
+
+        <button
+          type="button"
+          @click="toggleTheme()"
+          class="touch-target inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-ink bg-surface border border-subtle hover:border-accent-amber hover:text-accent-link transition-colors whitespace-nowrap"
+          :aria-label="theme === 'dark' ? t.themeToLightAria : t.themeToDarkAria"
+          :title="theme === 'dark' ? t.themeToLightAria : t.themeToDarkAria"
+        >
+          <span x-show="theme === 'dark'" class="inline-flex text-accent-link">
+            <i data-lucide="sun" class="w-4 h-4"></i>
+          </span>
+          <span x-show="theme === 'light'" class="inline-flex text-accent-link">
+            <i data-lucide="moon" class="w-4 h-4"></i>
+          </span>
+          <span class="hidden md:inline" x-text="theme === 'dark' ? t.themeToggleLight : t.themeToggleDark">Claro</span>
+        </button>
+
+        <button
+          type="button"
+          @click="toggleLang()"
+          class="touch-target inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-ink bg-surface border border-subtle hover:border-accent-amber hover:text-accent-link transition-colors whitespace-nowrap"
+          :aria-label="t.langToggleAria"
+        >
+          <i data-lucide="languages" class="w-4 h-4 text-accent-link"></i>
+          <span x-text="t.langToggleLabel">EN</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 site-container py-4 sm:py-6 space-y-7">
+    <!-- Retorno ao case + Repositório .pbip -->
+    <div class="flex flex-wrap items-center justify-between gap-2.5">
+      <a
+        href="../../../index.html#case/consumo-papel-disbrava"
+        class="touch-target inline-flex items-center gap-2 px-3.5 py-2 rounded-lg type-meta font-medium text-ink bg-surface border border-subtle hover:border-accent-amber hover:text-accent-link transition-colors"
+      >
+        <i data-lucide="arrow-left" class="w-4 h-4 text-accent-link"></i>
+        <span x-text="t.backPortfolioBtn">Voltar ao Portfólio</span>
+      </a>
+
+      <a
+        href="https://github.com/Habini86/habini86.github.io/tree/main/projects/consumo-papel-disbrava/powerbi"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="touch-target inline-flex items-center gap-2 px-3.5 py-2 rounded-lg type-meta font-medium text-ink-secondary bg-surface border border-subtle hover:border-accent-amber hover:text-ink transition-colors whitespace-nowrap"
+      >
+        <i data-lucide="folder-git-2" class="w-4 h-4 text-accent-link"></i>
+        <span x-text="t.repoPbipBtn">Repositório .pbip</span>
+      </a>
+    </div>
+
+    <section class="space-y-3 border-b border-subtle pb-7">
+      <p class="type-badge font-mono text-accent-link" x-text="t.eyebrow">
+        Consumo_Papel_Disbrava.SemanticModel &bull; Power BI em formato .pbip
+      </p>
+      <h2 class="type-h1 font-display text-ink" x-text="t.pageTitle">
+        Consumo de Papel Disbrava — Documentação do Modelo Semântico
+      </h2>
+      <p class="type-lead prose-measure text-ink-secondary">
+        <span x-text="t.introPrefix"></span>
+        <a
+          href="https://github.com/Habini86/habini86.github.io/tree/main/projects/consumo-papel-disbrava/powerbi"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="type-code px-1.5 py-0.5 rounded bg-surface border border-subtle text-accent-link hover:border-accent-amber transition-colors"
+        >projects/consumo-papel-disbrava/powerbi/</a>
+        <span x-text="t.introSuffix"></span>
+      </p>
+    </section>
+
+    <!-- Seção 1: Decisões Analíticas e Como Cheguei aos Resultados -->
+    <section class="space-y-4">
+      <h3 class="type-h2 font-display text-ink" x-text="t.businessHeading">
+        Decisões Analíticas e Como Cheguei aos Resultados
+      </h3>
+
+      <div class="rounded-xl border border-subtle bg-surface p-5 sm:p-6">
+        <p class="type-body text-ink-secondary prose-measure" x-text="t.businessSummary"></p>
+      </div>
+
+      <div class="cards-subgrid-4">
+        <template x-for="page in t.pagesOverview" :key="page.name">
+          <article class="rounded-xl border border-subtle bg-surface p-5 sm:p-6 card-sync-4">
+            <span
+              class="card-badge px-2.5 py-0.5 rounded-md type-badge font-mono bg-accent-surface text-accent-link border border-accent-border"
+              x-text="page.name"
+            ></span>
+            <h4 class="type-h4 font-display text-ink" x-text="page.question"></h4>
+            <div class="space-y-1">
+              <span class="block type-badge font-mono text-accent-link" x-text="t.questionReasoningLabel">Como analisei</span>
+              <p class="type-body text-ink-secondary" x-text="page.reasoning"></p>
+            </div>
+            <div x-show="page.answer" class="card-footer-sync pt-3 border-t border-subtle space-y-1">
+              <span class="block type-badge font-mono text-ink-muted" x-text="t.questionFindingLabel">Resultado obtido</span>
+              <p class="type-meta text-ink-muted" x-text="page.answer"></p>
+            </div>
+          </article>
+        </template>
+      </div>
+    </section>
+
+    <!-- Cards Resumo -->
+    <section class="cards-summary-grid">
+      <div class="rounded-xl border border-subtle bg-surface p-5 card-sync-3">
+        <p class="type-badge font-mono text-ink-secondary" x-text="t.dimensionsLabel">Tabelas no Modelo</p>
+        <p class="font-display text-2xl sm:text-3xl font-bold text-kpi-gold tabular-kpi" x-text="t.dimensionsCount">3</p>
+        <p class="type-meta text-ink-muted" x-text="t.dimensionsDesc">Dados_Papeis, LocalDateTable e _medidas</p>
+      </div>
+      <div class="rounded-xl border border-subtle bg-surface p-5 card-sync-3">
+        <p class="type-badge font-mono text-ink-secondary" x-text="t.factsLabel">Medidas DAX</p>
+        <p class="font-display text-2xl sm:text-3xl font-bold text-accent-link tabular-kpi" x-text="t.factsCount">30</p>
+        <p class="type-meta text-ink-muted" x-text="t.factsDesc">Organizadas em 5 pastas em _medidas.tmdl</p>
+      </div>
+      <div class="rounded-xl border border-subtle bg-surface p-5 card-sync-3">
+        <p class="type-badge font-mono text-ink-secondary" x-text="t.pagesLabel">Páginas do Relatório</p>
+        <p class="font-display text-2xl sm:text-3xl font-bold text-semantic-success tabular-kpi" x-text="t.pagesCount">2</p>
+        <p class="type-meta text-ink-muted" x-text="t.pagesDesc">Visão Geral e Análise Per Capita</p>
+      </div>
+      <div class="rounded-xl border border-subtle bg-surface p-5 card-sync-3">
+        <p class="type-badge font-mono text-ink-secondary" x-text="t.rawLabel">Escopo da Base</p>
+        <p class="font-display text-2xl sm:text-3xl font-bold text-ink tabular-kpi" x-text="t.rawCount">396 dias</p>
+        <p class="type-meta text-ink-muted" x-text="t.rawDesc">3 setores e 12 ciclos de medição</p>
+      </div>
+    </section>
+
+    <!-- Tabelas e Chaves -->
+    <section class="space-y-4">
+      <h3 class="type-h2 font-display text-ink" x-text="t.structureHeading">
+        Estrutura Tabular: Dados_Papeis, Hierarquia Temporal e _medidas
+      </h3>
+      <div class="overflow-x-auto rounded-xl border border-subtle bg-surface">
+        <table class="w-full text-left">
+          <thead class="border-b border-subtle bg-elevated text-ink-secondary font-mono type-badge">
+            <tr>
+              <th class="px-4 py-3.5" x-text="t.colTable">Tabela</th>
+              <th class="px-4 py-3.5" x-text="t.colType">Papel no Modelo</th>
+              <th class="px-4 py-3.5">
+                <a
+                  href="https://github.com/Habini86/habini86.github.io/blob/main/projects/consumo-papel-disbrava/powerbi/Consumo_Papel_Disbrava.SemanticModel/definition/relationships.tmdl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-accent-link hover:underline"
+                  x-text="t.colKeys"
+                >Chaves de Relacionamento em relationships.tmdl</a>
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-subtle text-ink-secondary">
+            <template x-for="row in t.tables" :key="row.name">
+              <tr class="hover:bg-elevated transition-colors">
+                <td
+                  class="px-4 py-3 type-code"
+                  :class="row.isFact ? 'text-accent-link font-semibold' : 'text-ink font-medium'"
+                  x-text="row.name"
+                ></td>
+                <td class="px-4 py-3 type-meta" x-text="row.type"></td>
+                <td class="px-4 py-3 type-code text-ink-muted" x-text="row.keys"></td>
+              </tr>
+            </template>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Medidas DAX -->
+    <section class="space-y-4">
+      <h3 class="type-h2 font-display text-ink">
+        <span x-text="t.daxHeadingPrefix">Catálogo Completo das 30 Medidas DAX em</span>
+        <a
+          href="https://github.com/Habini86/habini86.github.io/blob/main/projects/consumo-papel-disbrava/powerbi/Consumo_Papel_Disbrava.SemanticModel/definition/tables/_medidas.tmdl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="type-code text-accent-link hover:underline"
+        >_medidas.tmdl</a>
+      </h3>
+      <p class="type-body text-ink-secondary prose-measure" x-text="t.daxSectionIntro"></p>
+
+      <div class="space-y-4">
+        <template x-for="group in t.measureGroups" :key="group.folder">
+          <details class="group rounded-xl border border-subtle bg-surface overflow-hidden" :open="openDaxFolder === group.folder">
+            <summary
+              @click.prevent="toggleDaxFolder(group.folder, $el.closest('details'))"
+              class="touch-target cursor-pointer list-none px-5 py-4 flex items-center justify-between gap-3 bg-surface hover:bg-elevated transition-colors"
+            >
+              <div class="flex items-center gap-2.5 min-w-0">
+                <i data-lucide="folder-open" class="w-4 h-4 shrink-0" :class="measureAccentClass(group.accent)"></i>
+                <span class="type-h4 font-display text-ink truncate" x-text="group.folder"></span>
+              </div>
+              <div class="flex items-center gap-2.5 shrink-0">
+                <span class="px-2.5 py-0.5 rounded-md type-badge font-mono bg-canvas text-ink-secondary border border-subtle">
+                  <span x-text="group.items.length"></span> <span x-text="t.measuresCountSuffix">medidas</span>
+                </span>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-ink-muted transition-transform group-open:rotate-180"></i>
+              </div>
+            </summary>
+
+            <div class="p-4 sm:p-5 space-y-4 border-t border-subtle bg-canvas">
+              <template x-for="measure in group.items" :key="measure.name">
+                <article class="rounded-xl border border-subtle bg-surface p-4 sm:p-5 space-y-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <p class="type-code font-semibold" :class="measureAccentClass(group.accent)" x-text="measure.name"></p>
+                    <span
+                      class="px-2.5 py-0.5 rounded-md type-badge font-mono border"
+                      :class="roleBadgeClass(measure.role)"
+                      x-text="t.roleLabels[measure.role]"
+                    ></span>
+                  </div>
+                  <p x-show="measure.feeds" class="type-meta font-mono text-ink-muted">
+                    <span class="text-accent-link" x-text="t.feedsLabel">Alimenta</span>: <span x-text="measure.feeds"></span>
+                  </p>
+                  <p class="type-body text-ink-secondary" x-text="measure.why"></p>
+                  <pre class="overflow-x-auto rounded-lg bg-code-bg p-4 type-code text-ink border border-subtle"><code x-text="measure.code"></code></pre>
+                </article>
+              </template>
+            </div>
+          </details>
+        </template>
+      </div>
+    </section>
+
+    <div class="flex justify-start pt-1">
+      <a
+        href="../../../index.html#case/consumo-papel-disbrava"
+        class="touch-target inline-flex items-center gap-2 px-3.5 py-2 rounded-lg type-meta font-medium border border-subtle bg-surface text-ink-secondary hover:border-accent-amber hover:text-accent-link transition-colors"
+      >
+        <i data-lucide="arrow-left" class="w-4 h-4 text-accent-link"></i>
+        <span x-text="t.backPortfolioBtn">Voltar ao Portfólio</span>
+      </a>
+    </div>
+  </main>
+
+  <footer class="border-t border-subtle bg-canvas">
+    <div class="site-container py-6 space-y-4">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pb-4 border-b border-subtle">
+        <p class="type-meta font-semibold text-ink" x-text="t.footerContactTitle">
+          Vamos conversar sobre dados e BI
+        </p>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            @click="copyEmail()"
+            class="touch-target inline-flex items-center justify-center gap-2 px-3.5 py-1.5 rounded-lg type-meta font-medium bg-surface border border-subtle text-ink hover:border-accent-amber hover:text-accent-link transition-colors"
+          >
+            <span x-show="!emailCopied" class="inline-flex text-accent-link">
+              <i data-lucide="mail" class="w-4 h-4"></i>
+            </span>
+            <span x-show="emailCopied" class="inline-flex text-semantic-success">
+              <i data-lucide="check" class="w-4 h-4"></i>
+            </span>
+            <span x-text="emailCopied ? t.emailCopiedBtn : t.copyEmailBtn">Copiar E-mail</span>
+          </button>
+
+          <a
+            :href="profile.linkedinUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="touch-target inline-flex items-center justify-center gap-2 px-3.5 py-1.5 rounded-lg type-meta font-medium bg-surface border border-subtle text-ink hover:border-accent-amber hover:text-accent-link transition-colors"
+          >
+            <svg class="w-4 h-4 text-[#0A66C2] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+            </svg>
+            <span x-text="t.contactLinkedinBtn">Falar no LinkedIn</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="text-center type-meta text-ink-muted" x-text="t.footerText">
+        Consumo de Papel Disbrava &bull; Documentação extraída do modelo TMDL versionado no GitHub Pages
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

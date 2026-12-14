@@ -1,0 +1,132 @@
+table Dados_Papeis
+	lineageTag: 5a33f839-eace-446e-b28a-b6446404cf67
+
+	column Localidade
+		dataType: string
+		lineageTag: 8c58fd9b-2ab8-48c1-94fb-631431247945
+		summarizeBy: none
+		sourceColumn: Localidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data relátorio'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: ff93ffea-760b-46aa-8c87-5160e0900001
+		summarizeBy: none
+		sourceColumn: Data relátorio
+
+		variation Variação
+			isDefault
+			relationship: 1dda7ee0-bc68-43c9-92d3-dd2e43a09cdb
+			defaultHierarchy: LocalDateTable_e758c7e7-7cb1-4723-a4bd-42646a96f2ac.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Contagem de cópias'
+		dataType: int64
+		formatString: 0
+		lineageTag: aba8dc45-5fe2-4e4a-8e93-906fe3e7dcea
+		summarizeBy: sum
+		sourceColumn: Contagem de cópias
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Contagem de impressões em PC'
+		dataType: int64
+		formatString: 0
+		lineageTag: 677a08d4-ca3f-4b10-9683-7c7aec12036a
+		summarizeBy: sum
+		sourceColumn: Contagem de impressões em PC
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Contagem total de páginas'
+		dataType: int64
+		formatString: 0
+		lineageTag: cb42d60d-1d85-4960-820c-fc0da4194463
+		summarizeBy: sum
+		sourceColumn: Contagem total de páginas
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Gasto de folhas mensais em relação ao mês anterior'
+		dataType: int64
+		formatString: 0
+		lineageTag: ac9adafb-cb80-4d4d-aa47-dbc7824066b1
+		summarizeBy: sum
+		sourceColumn: Gasto de folhas mensais em relação ao mês anterior
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Gasto de folhas em relação ao mês inicial'
+		dataType: int64
+		formatString: 0
+		lineageTag: c13b4db7-9ad0-4a5f-973b-1378ae57b5ad
+		summarizeBy: sum
+		sourceColumn: Gasto de folhas em relação ao mês inicial
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data relátorio (Ano)' = FORMAT([Data relátorio], "yyyy")
+		lineageTag: ab4b8ff3-26e7-414b-b65a-7c1495420288
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Diff Dias'
+		dataType: int64
+		lineageTag: 2cdf6373-3e41-4bb7-8f2e-eeb71a1746fa
+		summarizeBy: sum
+		sourceColumn: Diff Dias
+
+		annotation SummarizationSetBy = Automatic
+
+	column 30D = ```
+			 INT (
+			    DIVIDE ( 
+			        Dados_Papeis[Gasto de folhas mensais em relação ao mês anterior] * 30, 
+			        Dados_Papeis[Diff Dias],
+			        BLANK()
+			    )
+			)
+			```
+		dataType: int64
+		formatString: #,0
+		lineageTag: 406f4023-d49e-400b-b569-2653e0946986
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes/Ano = FORMAT(Dados_Papeis[Data relátorio], "mmm/yy")
+		lineageTag: f50d1918-5e5a-49fe-83ab-e954cbd7094b
+		summarizeBy: none
+		sortByColumn: 'AnoMes Ordem'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'AnoMes Ordem' = YEAR(Dados_Papeis[Data relátorio]) * 100 + MONTH(Dados_Papeis[Data relátorio])
+		isHidden
+		formatString: 0
+		lineageTag: caceb970-7b1b-4d7d-9a10-692a4a819a07
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dados_Papeis = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("nZdNbtw4EIWvYnidQbP+WTlAMMtZzcbIIkiy8MYBEmSRc80R5mJTeqWMDDcVo2O0TbVkPZEfXz1SDw/3f/37z7c//v789OnD3bsvXz/dv7kfdBlx4cF6N8ZbfOoskatYHYiJmdaBeubM7Yb/f9+/ebj/88f3Enu8g+a5nFlUw+HOW5tM11LvHp8+PH38/Pj1y6/7Fky0tWwsvnVNWDX0Sq8OFp/typrCXFLwAIUYMjcKITaaC/mzhk5hLFQtt8HzzL53GG2KxOlHsyuumVxrFpMm7GwEJlI9p01vUMazdhe+CQ5fRi7hzEaRUxuOiwiGxtt3F+3pWcNZq7pCc9AQ9DYgTdzCxnkoLuAsNYPrB/Yjw4GoBLqWIzZZSo5x6N5oHBpLNj2NLv1sjQyamBhAy8BI6s+JcVaqAd8L7RYUbuPsHk08cVdcGmehGSyMYpo0Ud5iyiNhGHWDYIgdwjfBmReiFZy9ajyHAc408w2OTfsZF+jLXNNZy4a18W30ONhhmQED+WgvzjM6S81gpYbqxrjfZyqeVkmwlZequh/CN9GxC/GSjsH6QZl4xJyGztdMICGKFiYk1nTWstF+1Gg63h4iVsY4px+KCzpLzWATlFM5JeDtqBzarsyuJ+OQZ7q3Zg7mw17A8Z6HqNCEdZICVITRF6aYCMIT66xlO7/EpqKSwhNwKDEYxQP41DpLzYITnWBFBWU7Kw+3M0nIMqfpeejeBMcvg5dwZjsnZTSciuZtJHtJs3VGVD0v4axl59yh9HjSvE8jHSqmlQ7JBZ2laLAnkHP5cuuajuGIMVLBDIdTyiF8q3d0hSdmT4T1+mSDfSAcnPEodmxL7ATPWjZ7SUpBCSjJwDACViIecx6Sa/Nci1Y97gvVPqVKuRfsnNiI1Ffkj/0eHlvj6dBNg0FtbItXJ1FnX6/ucrLzW8tml+mwgSxjRbhRLVpbU1Wrh+Qaz7Vo4ZnoWC0byGflqfDTTJim1q7Bz4RvLS5f4ZnU/leC441G7jtj6SGm26+LayG7RzxNBKVKJSe4YD9bkMZ8rbiuRWtr0cXl2+a9ZQXYKw062GT2Avsb7vm5J7/Cg5VEMvp9obahsi85uFALJQqDT/AsZXnIaNfAmqqGAvXcFMmk/+mUzlIzZN8KxGBu1UohFFlyj6Xg5CF8K525pIPQ1EGCXYlRFTjs1BOucy+EV14kXtDJnl3BBk1NQSsJ+35ntK+/SLyg0y9XlWaOqi/kgVKadYREq5VtHMIndN7/Bw==", BinaryEncoding.Base64), Compression.Deflate))),
+				    #"Renamed Columns" = Table.RenameColumns(Source, {{"Column1", "Localidade"}, {"Column2", "Data relátorio"}, {"Column3", "Contagem de cópias"}, {"Column4", "Contagem de impressões em PC"}, {"Column5", "Contagem total de páginas"}, {"Column6", "Gasto de folhas mensais em relação ao mês anterior"}, {"Column7", "Gasto de folhas em relação ao mês inicial"}, {"Column8", "Diff Dias"}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Renamed Columns", {{"Localidade", type text}, {"Data relátorio", type datetime}, {"Contagem de cópias", Int64.Type}, {"Contagem de impressões em PC", Int64.Type}, {"Contagem total de páginas", Int64.Type}, {"Gasto de folhas mensais em relação ao mês anterior", Int64.Type}, {"Gasto de folhas em relação ao mês inicial", Int64.Type}, {"Diff Dias", Int64.Type}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Changed Type", each [Localidade] <> null and [Localidade] <> "")
+				 in
+				    #"Linhas Filtradas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

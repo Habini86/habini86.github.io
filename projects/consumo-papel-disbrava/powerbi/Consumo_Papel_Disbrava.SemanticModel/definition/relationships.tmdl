@@ -1,0 +1,5 @@
+relationship 1dda7ee0-bc68-43c9-92d3-dd2e43a09cdb
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Dados_Papeis.'Data relátorio'
+	toColumn: LocalDateTable_e758c7e7-7cb1-4723-a4bd-42646a96f2ac.Date
+

@@ -1,0 +1,349 @@
+table _medidas
+	excludeFromModelRefresh
+	lineageTag: d203ef53-e0b5-4ce8-9917-cc9a176cf1c7
+
+	measure 'Soma de 30D' = SUM('Dados_Papeis'[30D])
+		formatString: #,0
+		displayFolder: 01 - Base e Volume
+		lineageTag: d71f20cb-e056-424e-b60f-34175373dcf1
+
+		changedProperty = IsHidden
+
+	measure 'Total Impressões' = SUM(Dados_Papeis[Gasto de folhas mensais em relação ao mês anterior])
+		formatString: #,0
+		displayFolder: 01 - Base e Volume
+		lineageTag: 66b5c048-6336-4e62-b0b2-c2775eef2091
+
+		changedProperty = IsHidden
+
+	measure 'Texto do Intervalo' = "(Intervalo de " & SUM(Dados_Papeis[Diff Dias]) & " dias)"
+		displayFolder: 04 - Textos e Subtítulos
+		lineageTag: 49dc919c-b0bc-4a62-b79e-0b93537bbc27
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Subtitulo Dias' =
+			
+			VAR Dias =
+			    MAXX(
+			        SUMMARIZE(
+			            Dados_Papeis,
+			            Dados_Papeis[Localidade],
+			            "TotalDias", SUM(Dados_Papeis[Diff Dias])
+			        ),
+			        [TotalDias]
+			    )
+			VAR MediaDia = DIVIDE([Total Impressões], Dias)
+			RETURN
+			    "~" & FORMAT(MediaDia, "#,0") & " págs/dia (" & Dias & " dias)"
+		displayFolder: 04 - Textos e Subtítulos
+		lineageTag: 1cb5a1df-97f4-4019-8b7c-5a27afe98c1f
+
+	measure '% Setor Líder' =
+			
+			VAR TotalGeral = [Total Impressões]
+			VAR MaxSetor =
+			    MAXX(
+			        ALLSELECTED(Dados_Papeis[Localidade]),
+			        [Total Impressões]
+			    )
+			RETURN
+			    DIVIDE(MaxSetor, TotalGeral)
+		formatString: 0%;-0%;0%
+		displayFolder: 02 - Visão Geral (Setores e Custos)
+		lineageTag: b8a1dc90-7982-4829-91d4-82af0674484c
+
+	measure 'Nome Setor Líder' =
+			
+			VAR SetorTop =
+			    TOPN(
+			        1,
+			        VALUES(Dados_Papeis[Localidade]),
+			        [Total Impressões],
+			        DESC
+			    )
+			RETURN
+			    CONCATENATEX(SetorTop, Dados_Papeis[Localidade], ", ")
+		displayFolder: 02 - Visão Geral (Setores e Custos)
+		lineageTag: 609bcab8-5c4d-4b52-9856-dc22f66e00aa
+
+	measure 'Resmas Estimadas Máx' = DIVIDE([Total Impressões], 500)
+		formatString: 0
+		displayFolder: 02 - Visão Geral (Setores e Custos)
+		lineageTag: 50cbdbfc-4be0-4337-95bd-d9c9d978b65f
+
+	measure 'Subtitulo Resmas Min' =
+			
+			"Frente e verso: " & FORMAT(DIVIDE([Total Impressões], 1000), "#,0") & " resmas (-50%)"
+		displayFolder: 04 - Textos e Subtítulos
+		lineageTag: 1fbbb3ec-0376-439a-addc-071c42b37c07
+
+	measure 'Custo Papel Máx' = DIVIDE([Total Impressões], 500) * 29.90
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: 02 - Visão Geral (Setores e Custos)
+		lineageTag: 8afdde68-8832-4d92-8589-69fab6fbfd31
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Subtitulo Custo Min' =
+			
+			"Frente e verso: R$ " & FORMAT(DIVIDE([Total Impressões], 1000) * 29.90, "#,0") & " (-50%)"
+		displayFolder: 04 - Textos e Subtítulos
+		lineageTag: 26457d95-3df9-4979-b9c8-ce539a6f10cd
+
+	measure '% do Total' =
+			
+			DIVIDE(
+			    [Total Impressões],
+			    CALCULATE([Total Impressões], ALLSELECTED(Dados_Papeis[Localidade]))
+			)
+		formatString: 0%;-0%;0%
+		displayFolder: 02 - Visão Geral (Setores e Custos)
+		lineageTag: 9121935e-f94c-4552-bb03-ca78383282fa
+
+	measure 'Consumo Impressão PC' =
+			
+			SUMX(
+			    VALUES(Dados_Papeis[Localidade]),
+			    CALCULATE(
+			        MAX(Dados_Papeis[Contagem de impressões em PC]) - MIN(Dados_Papeis[Contagem de impressões em PC])
+			    )
+			)
+		formatString: 0
+		displayFolder: 01 - Base e Volume
+		lineageTag: ec6d09cf-f14c-4648-8b4c-417709f2f71d
+
+	measure 'Consumo Cópias' =
+			
+			SUMX(
+			    VALUES(Dados_Papeis[Localidade]),
+			    CALCULATE(
+			        MAX(Dados_Papeis[Contagem de cópias]) - MIN(Dados_Papeis[Contagem de cópias])
+			    )
+			)
+		formatString: 0
+		displayFolder: 01 - Base e Volume
+		lineageTag: 631db13f-51f6-4948-8c71-4e282f491d9f
+
+	measure 'Sintese Executiva' = ```
+			
+			VAR SetorLider = [Nome Setor Líder]
+			VAR PercLider = FORMAT([% Setor Líder], "0%")
+			VAR TotalPags = FORMAT([Total Impressões], "#,0")
+			VAR PercPC = FORMAT(DIVIDE([Consumo Impressão PC], [Consumo Impressão PC] + [Consumo Cópias]), "0%")
+			VAR PercCopia = FORMAT(DIVIDE([Consumo Cópias], [Consumo Impressão PC] + [Consumo Cópias]), "0%")
+			RETURN
+			    SetorLider & " concentra " & PercLider & " das " & TotalPags & 
+			    " páginas — " & PercPC & " são dados do PC impressos em papel e " & PercCopia & " cópias de documentos físicos."
+			```
+		displayFolder: 04 - Textos e Subtítulos
+		lineageTag: bb8d08c8-7f11-4c8e-9566-cdf76e00598a
+
+	measure 'Média Mensal 30d' =
+			
+			AVERAGEX(
+			    VALUES(Dados_Papeis[Mes/Ano]),
+			    [Soma de 30D]
+			)
+		displayFolder: 03 - Análise 30d e Per Capita
+		lineageTag: f0b4cd27-ef55-494e-ab83-56b2a56de419
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Subtitulo Leituras' =
+			
+			VAR Qtd = COUNTROWS(FILTER(VALUES(Dados_Papeis[Mes/Ano]), [Soma de 30D] > 0))
+			RETURN
+			    "Base 30 dias · " & Qtd & " leituras"
+		displayFolder: 04 - Textos e Subtítulos
+		lineageTag: 3b463f11-ea70-415b-aca8-146a3df5b7a7
+
+	measure 'Média Per Capita 30d' =
+			
+			IF(
+			    SELECTEDVALUE(Dados_Papeis[Localidade]) = "Financeiro Ford",
+			    DIVIDE([Média Mensal 30d], 32),
+			    BLANK()
+			)
+		formatString: #,0
+		displayFolder: 03 - Análise 30d e Per Capita
+		lineageTag: e2177bf0-8e1e-4268-9b2d-d097ec623b62
+
+	measure 'Subtitulo Per Capita Min' =
+			
+			IF(
+			    SELECTEDVALUE(Dados_Papeis[Localidade]) = "Financeiro Ford",
+			    "Frente e verso: " & FORMAT(DIVIDE([Média Per Capita 30d], 2), "#,0") & " folhas · 32 pessoas",
+			    "Selecione Financeiro Ford"
+			)
+		displayFolder: 04 - Textos e Subtítulos
+		lineageTag: 46fe08c6-f239-4515-87c0-3a923260cad4
+
+	measure 'Média Per Capita Dia Útil' = DIVIDE([Média Per Capita 30d], 22)
+		formatString: 0.0
+		displayFolder: 03 - Análise 30d e Per Capita
+		lineageTag: ab86c030-34d9-49db-8952-c4af1f4a678f
+
+	measure 'Subtitulo Dia Util Min' =
+			
+			IF(
+			    SELECTEDVALUE(Dados_Papeis[Localidade]) = "Financeiro Ford",
+			    "Frente e verso: " & FORMAT(DIVIDE([Média Per Capita Dia Útil], 2), "0.0") & " folhas · 22 dias úteis",
+			    "Selecione Financeiro Ford"
+			)
+		displayFolder: 04 - Textos e Subtítulos
+		lineageTag: c727657d-2bf5-4c0c-9549-e30a54092860
+
+	measure 'Subtitulo Pico Min' =
+			
+			VAR TabelaComDados = FILTER(VALUES(Dados_Papeis[Mes/Ano]), [Soma de 30D] > 0)
+			VAR MesPico =
+			    CONCATENATEX(
+			        TOPN(1, TabelaComDados, [Soma de 30D], DESC),
+			        Dados_Papeis[Mes/Ano], ", "
+			    )
+			VAR MinValor = MINX(TabelaComDados, DIVIDE([Soma de 30D], 32))
+			VAR MesMin =
+			    CONCATENATEX(
+			        TOPN(1, TabelaComDados, [Soma de 30D], ASC),
+			        Dados_Papeis[Mes/Ano], ", "
+			    )
+			RETURN
+			    IF(
+			        SELECTEDVALUE(Dados_Papeis[Localidade]) = "Financeiro Ford",
+			        "Pico em " & MesPico & " | Mín: " & FORMAT(MinValor, "#,0") & " (" & MesMin & ")",
+			        "Selecione Financeiro Ford (32 colab.)"
+			    )
+		displayFolder: 04 - Textos e Subtítulos
+		lineageTag: c4023ca1-ca50-442e-b688-e19b71ea302d
+
+	measure 'Pico Per Capita 30d' =
+			
+			IF(
+			    SELECTEDVALUE(Dados_Papeis[Localidade]) = "Financeiro Ford",
+			    MAXX(
+			        VALUES(Dados_Papeis[Mes/Ano]),
+			        DIVIDE([Soma de 30D], 32)
+			    ),
+			    BLANK()
+			)
+		displayFolder: 03 - Análise 30d e Per Capita
+		lineageTag: ff6b66d2-bf6f-4590-ba5e-294e8a34d96f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Per Capita 30d Mês' =
+			
+			IF(
+			    SELECTEDVALUE(Dados_Papeis[Localidade]) = "Financeiro Ford",
+			    DIVIDE([Soma de 30D], 32),
+			    BLANK()
+			)
+		formatString: #,0
+		displayFolder: 03 - Análise 30d e Per Capita
+		lineageTag: f86607bb-7c84-4ed2-a783-8180067ed274
+
+	measure 'Cor Per Capita' = ```
+			
+			VAR Atual = [Per Capita 30d Mês]
+			VAR TabelaComDados = 
+			    FILTER(
+			        ALLSELECTED(Dados_Papeis[Mes/Ano], Dados_Papeis[AnoMes Ordem]),
+			        [Soma de 30D] > 0
+			    )
+			VAR MaxMes = MAXX(TabelaComDados, DIVIDE([Soma de 30D], 32))
+			VAR MinMes = MINX(TabelaComDados, DIVIDE([Soma de 30D], 32))
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        Atual = MaxMes, "#D64045",
+			        Atual = MinMes, "#0D9488",
+			        "#0B2545"
+			    )
+			```
+		displayFolder: 05 - Formatação Condicional
+		lineageTag: 679bbda5-58e1-4e75-ae93-11c239bc728a
+
+	measure 'Insight Faixa 1 Pico' =
+			
+			VAR EhFin = SELECTEDVALUE(Dados_Papeis[Localidade]) = "Financeiro Ford"
+			VAR Tabela = FILTER(VALUES(Dados_Papeis[Mes/Ano]), [Soma de 30D] > 0)
+			VAR MesPico = CONCATENATEX(TOPN(1, Tabela, [Soma de 30D], DESC), Dados_Papeis[Mes/Ano], ", ")
+			VAR MaxVal = MAXX(Tabela, [Soma de 30D])
+			VAR DifPerc = DIVIDE(MaxVal - [Média Mensal 30d], [Média Mensal 30d])
+			VAR ValorTexto = IF(EhFin, FORMAT(DIVIDE(MaxVal, 32), "#,0") & " folhas por pessoa", FORMAT(MaxVal, "#,0") & " páginas")
+			RETURN
+			    "Pico em " & MesPico & ": " & ValorTexto & ", " & FORMAT(DifPerc, "+0%;-0%;0%") & " acima da média"
+		displayFolder: 04 - Textos e Subtítulos
+		lineageTag: a8c645a4-da78-4467-acca-94d359ca36bf
+
+	measure 'Insight Faixa 2 Queda' =
+			
+			VAR EhFin = SELECTEDVALUE(Dados_Papeis[Localidade]) = "Financeiro Ford"
+			VAR Tabela = FILTER(VALUES(Dados_Papeis[Mes/Ano]), [Soma de 30D] > 0)
+			VAR MesMin = CONCATENATEX(TOPN(1, Tabela, [Soma de 30D], ASC), Dados_Papeis[Mes/Ano], ", ")
+			VAR MinVal = MINX(Tabela, [Soma de 30D])
+			VAR DifPerc = DIVIDE(MinVal - [Média Mensal 30d], [Média Mensal 30d])
+			VAR ValorTexto = IF(EhFin, FORMAT(DIVIDE(MinVal, 32), "#,0") & " folhas por pessoa", FORMAT(MinVal, "#,0") & " páginas")
+			RETURN
+			    "Menor uso em " & MesMin & ": " & ValorTexto & ", " & FORMAT(DifPerc, "+0%;-0%;0%") & " abaixo da média"
+		displayFolder: 04 - Textos e Subtítulos
+		lineageTag: 8b53de34-1791-42f9-86f2-76953df39de0
+
+	measure 'Insight Faixa 3 Silo' =
+			
+			VAR EhFin = SELECTEDVALUE(Dados_Papeis[Localidade]) = "Financeiro Ford"
+			VAR ValorTexto = IF(EhFin, "~" & FORMAT([Média Per Capita Dia Útil], "0.0") & " folhas por pessoa", "~" & FORMAT(DIVIDE([Média Mensal 30d], 22), "#,0") & " páginas por dia útil")
+			RETURN
+			    "Ritmo diário de " & ValorTexto & " — alto volume físico circulando"
+		displayFolder: 04 - Textos e Subtítulos
+		lineageTag: 61e23313-8cf2-4c7c-9de7-d89bc3a542b7
+
+	measure 'Dias Medidos' =
+			
+			MAXX(
+			    SUMMARIZE(
+			        Dados_Papeis,
+			        Dados_Papeis[Localidade],
+			        "TotalDias", SUM(Dados_Papeis[Diff Dias])
+			    ),
+			    [TotalDias]
+			)
+		formatString: 0
+		displayFolder: 01 - Base e Volume
+		lineageTag: b1c4c4d2-cc86-4283-8877-e0ee701ce38e
+
+	measure 'Custo Papel Mín' = DIVIDE([Custo Papel Máx], 2)
+		displayFolder: 02 - Visão Geral
+		lineageTag: 5743e8ff-4c03-4c2a-ba5d-03f8d42258d7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% vs Média 30d' =
+			
+			VAR MediaGeral = CALCULATE([Média Mensal 30d], ALLSELECTED(Dados_Papeis[Mes/Ano], Dados_Papeis[AnoMes Ordem]))
+			RETURN
+			    DIVIDE([Soma de 30D] - MediaGeral, MediaGeral)
+		displayFolder: 02 - Visão Geral
+		lineageTag: 59ef4fd7-e7e8-4f95-a3d3-46d7a0803318
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition _medidas = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Coluna 1" = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Coluna 1", type text}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{"Coluna 1"})
+				in
+				    #"Colunas Removidas"
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+
