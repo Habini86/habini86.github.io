@@ -115,6 +115,7 @@ button:focus-visible,
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
   gap: clamp(1.25rem, 2.5vw, 2rem);
+  align-items: stretch;
 }
 
 .cards-subgrid-2,
@@ -133,7 +134,8 @@ button:focus-visible,
 
 .card-sync-2,
 .card-sync-3,
-.card-sync-4 {
+.card-sync-4,
+.project-card-sync {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
@@ -141,9 +143,14 @@ button:focus-visible,
   gap: 1.125rem;
 }
 
+.project-card-sync {
+  gap: 0.875rem;
+}
+
 .card-sync-2 > *,
 .card-sync-3 > *,
-.card-sync-4 > * {
+.card-sync-4 > *,
+.project-card-sync > * {
   align-self: start;
   width: 100%;
   margin: 0;
@@ -172,11 +179,17 @@ button:focus-visible,
   @supports (grid-template-rows: subgrid) {
     .card-sync-2,
     .card-sync-3,
-    .card-sync-4 {
+    .card-sync-4,
+    .project-card-sync {
       display: grid;
       grid-template-rows: subgrid;
       align-items: start;
       row-gap: 1rem;
+    }
+
+    .project-card-sync {
+      grid-row: span 6;
+      row-gap: 0.875rem;
     }
 
     .card-sync-2 {
@@ -214,7 +227,8 @@ button:focus-visible,
 @media (max-width: 767px) {
   .card-sync-2,
   .card-sync-3,
-  .card-sync-4 {
+  .card-sync-4,
+  .project-card-sync {
     display: flex;
     grid-row: auto;
     grid-template-rows: auto;
