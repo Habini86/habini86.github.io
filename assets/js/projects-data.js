@@ -82,7 +82,7 @@ window.PORTFOLIO_CONFIG = {
       backToTopBtn: 'Voltar ao início',
       auditPbipBtn: 'Código .pbip no GitHub',
       auditScriptBtn: 'Script Python',
-      auditDataBtn: 'Bases CSV',
+      auditDataBtn: 'Bases de Dados',
       auditReadmeBtn: 'README do Projeto',
       auditDocBtn: 'Documentação do Modelo',
       jumpToStageBtn: 'Ver Telas do Painel',
@@ -145,7 +145,7 @@ window.PORTFOLIO_CONFIG = {
       backToTopBtn: 'Back to top',
       auditPbipBtn: '.pbip Code on GitHub',
       auditScriptBtn: 'Python Script',
-      auditDataBtn: 'CSV Datasets',
+      auditDataBtn: 'Raw Datasets',
       auditReadmeBtn: 'Project README',
       auditDocBtn: 'Model Documentation',
       jumpToStageBtn: 'Jump to Dashboard',
@@ -422,17 +422,17 @@ window.PORTFOLIO_CONFIG = {
         { value: { pt: '99%', en: '99%' }, label: { pt: 'Impressão PC', en: 'PC Prints' }, accent: 'emerald' },
         { value: { pt: 'R$ 11.463', en: 'R$ 11,463' }, label: { pt: 'Custo Máximo', en: 'Max Paper Cost' }, accent: 'slate' }
       ],
-      thumbPath: './assets/img/thumbs/consumo-papel-disbrava.jpg?v=20261214',
+      thumbPath: './assets/img/thumbs/consumo-papel-disbrava.jpg?v=20261222',
       previews: [
         {
           id: 'visao-geral',
           label: { pt: 'Visão Geral', en: 'Overview' },
-          src: './projects/consumo-papel-disbrava/docs/preview_visao_geral.jpg?v=20261214'
+          src: './projects/consumo-papel-disbrava/docs/preview_visao_geral.jpg?v=20261222'
         },
         {
           id: 'per-capita',
           label: { pt: 'Análise Per Capita', en: 'Per Capita Analysis' },
-          src: './projects/consumo-papel-disbrava/docs/preview_per_capita.jpg?v=20261214'
+          src: './projects/consumo-papel-disbrava/docs/preview_per_capita.jpg?v=20261222'
         }
       ],
       iframeUrl:
@@ -440,7 +440,8 @@ window.PORTFOLIO_CONFIG = {
       pbipFolderUrl:
         'https://github.com/Habini86/habini86.github.io/tree/main/projects/consumo-papel-disbrava/powerbi',
       scriptUrl: '',
-      dataFolderUrl: '',
+      dataFolderUrl:
+        'https://github.com/Habini86/habini86.github.io/tree/main/projects/consumo-papel-disbrava/data/raw',
       projectReadmeUrl:
         'https://github.com/Habini86/habini86.github.io/blob/main/projects/consumo-papel-disbrava/README.md',
       docHtmlPath: './projects/consumo-papel-disbrava/docs/model-doc.html'

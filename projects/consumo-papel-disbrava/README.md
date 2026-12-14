@@ -54,7 +54,12 @@
 
 ## 5. Arquitetura e Engenharia de Dados
 
-### 5.1. Ingestão e Estrutura Tabular em `./powerbi/Consumo_Papel_Disbrava.pbip`
+### 5.1. Base Bruta em `./data/raw/`
+- **Planilha de origem:** [consumo_papel_disbrava.xlsx](https://github.com/Habini86/habini86.github.io/blob/main/projects/consumo-papel-disbrava/data/raw/consumo_papel_disbrava.xlsx)
+- **URL Raw:** `https://raw.githubusercontent.com/Habini86/habini86.github.io/main/projects/consumo-papel-disbrava/data/raw/consumo_papel_disbrava.xlsx`
+- **Estrutura do arquivo:** reúne a aba principal `Dados Papeis` com os registros acumulados dos contadores por localidade e intervalo em dias, as abas analíticas `TBD` a `TBD (5)` usadas na apuração exploratória e a aba auxiliar `Localidades`.
+
+### 5.2. Ingestão e Estrutura Tabular em `./powerbi/Consumo_Papel_Disbrava.pbip`
 - **Power Query M:** ingestão embarcada diretamente em `Dados_Papeis.tmdl` com renomeação de colunas, tipagem explícita e filtro de linhas válidas, dispensando pipeline externo em Python ou Gateway local.
 - **Colunas Calculadas DAX em `Dados_Papeis`:** `30D` para normalização proporcional ao intervalo de dias, `Data relátorio (Ano)`, `Mes/Ano` e `AnoMes Ordem` para ordenação cronológica correta.
 - **Relacionamento Temporal:** a coluna `Data relátorio` conecta-se à dimensão automática `LocalDateTable` conforme `definition/relationships.tmdl`:
@@ -64,7 +69,7 @@ erDiagram
     LocalDateTable ||--o{ Dados_Papeis : "Date -> Data relátorio"
 ```
 
-### 5.2. Catálogo Completo das 30 Medidas DAX em `_medidas.tmdl`
+### 5.3. Catálogo Completo das 30 Medidas DAX em `_medidas.tmdl`
 
 Organizei as **30 medidas** do modelo em **5 grupos** separando métricas de volume, análise de setores e custos, normalização per capita, textos dinâmicos e formatação condicional:
 
