@@ -380,7 +380,7 @@
   }
 
   function init(context) {
-    if (getConsent() === 'declined') {
+    if (getConsent() !== 'accepted') {
       clearTrackingIdentifiers();
     }
     bindGlobalListeners();

@@ -16,12 +16,12 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./assets/css/style.css?v=20261223" />
+  <link rel="stylesheet" href="./assets/css/style.css?v=20261225" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="./assets/js/tailwind.config.js?v=20261223"></script>
   <script defer src="https://unpkg.com/lucide@1.89.0/dist/umd/lucide.min.js"></script>
   <script defer src="./assets/js/projects-data.js?v=20261224"></script>
-  <script defer src="./assets/js/analytics.js?v=20261224"></script>
+  <script defer src="./assets/js/analytics.js?v=20261225"></script>
   <script defer src="./assets/js/app.js?v=20261224"></script>
   <script defer src="https://unpkg.com/alpinejs@3.17.6/dist/cdn.min.js"></script>
 </head>
@@ -679,44 +679,46 @@
     </div>
   </footer>
 
-  <!-- Aviso discreto de cookies -->
+  <!-- Barra longa centralizada de cookies com cor inversa ao tema -->
   <aside
     x-show="showConsentBanner"
     x-transition
     role="dialog"
     aria-live="polite"
     :aria-label="t.cookieBannerTitle"
-    class="fixed bottom-4 inset-x-4 sm:left-auto sm:right-5 sm:max-w-md z-40 rounded-xl border border-accent-border bg-elevated shadow-xl p-4 sm:p-5 space-y-3.5"
+    class="fixed bottom-3 inset-x-3 sm:inset-x-6 mx-auto max-w-5xl z-40 rounded-xl px-5 py-4 sm:px-8 sm:py-4 shadow-2xl cookie-banner"
   >
-    <div class="flex items-start gap-3">
-      <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-accent-surface border border-accent-border text-accent-link shrink-0 mt-0.5">
-        <i data-lucide="cookie" class="w-4 h-4"></i>
-      </span>
-      <div class="space-y-1">
-        <p class="text-sm font-semibold text-ink" x-text="t.cookieBannerTitle">Aviso de cookies</p>
-        <p class="text-xs sm:text-sm text-ink-secondary leading-relaxed" x-text="t.cookieBannerText">
-          Este site coleta alguns dados de navegação. Você aceita o uso de cookies?
-        </p>
+    <div class="flex flex-col items-center text-center gap-3">
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg shrink-0 cookie-banner-icon">
+          <i data-lucide="cookie" class="w-4 h-4"></i>
+        </span>
+        <div class="space-y-0.5">
+          <p class="text-sm font-semibold cookie-banner-title" x-text="t.cookieBannerTitle">Aviso de cookies</p>
+          <p class="text-xs sm:text-sm leading-relaxed cookie-banner-text" x-text="t.cookieBannerText">
+            Este site coleta alguns dados de navegação. Você aceita o uso de cookies?
+          </p>
+        </div>
       </div>
-    </div>
 
-    <div class="flex items-center justify-end gap-2">
-      <button
-        type="button"
-        @click="declineCookies()"
-        class="touch-target px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-subtle bg-surface text-ink-secondary hover:border-accent-amber hover:text-ink transition-colors"
-        x-text="t.cookieDeclineBtn"
-      >
-        Recusar
-      </button>
-      <button
-        type="button"
-        @click="acceptCookies()"
-        class="touch-target px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-accent-cta text-on-yellow hover:bg-accent-cta-hover shadow-sm transition-colors"
-        x-text="t.cookieAcceptBtn"
-      >
-        Aceitar
-      </button>
+      <div class="flex flex-wrap items-center justify-center gap-2.5">
+        <button
+          type="button"
+          @click="declineCookies()"
+          class="touch-target px-5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors cookie-banner-btn-decline"
+          x-text="t.cookieDeclineBtn"
+        >
+          Recusar
+        </button>
+        <button
+          type="button"
+          @click="acceptCookies()"
+          class="touch-target px-6 py-1.5 rounded-lg text-xs sm:text-sm font-bold shadow-sm transition-colors cookie-banner-btn-accept"
+          x-text="t.cookieAcceptBtn"
+        >
+          Aceitar
+        </button>
+      </div>
     </div>
   </aside>
 </body>
