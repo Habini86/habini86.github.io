@@ -250,27 +250,27 @@
     var body = JSON.stringify(payload);
 
     try {
-      if (navigator && typeof navigator.sendBeacon === 'function') {
-        var blob = new Blob([body], { type: 'text/plain;charset=UTF-8' });
-        if (navigator.sendBeacon(endpoint, blob)) {
-          return;
-        }
-      }
-    } catch (_) {
-      // Continua para o fallback via fetch.
-    }
-
-    try {
       if (typeof window.fetch === 'function') {
         window.fetch(endpoint, {
           method: 'POST',
           mode: 'no-cors',
+          cache: 'no-cache',
           keepalive: true,
           headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
           body: body
         }).catch(function () {
           // Falha de rede silenciosa para não afetar a experiência do visitante.
         });
+        return;
+      }
+    } catch (_) {
+      // Continua para o fallback via sendBeacon.
+    }
+
+    try {
+      if (navigator && typeof navigator.sendBeacon === 'function') {
+        var blob = new Blob([body], { type: 'text/plain;charset=UTF-8' });
+        navigator.sendBeacon(endpoint, blob);
       }
     } catch (_) {
       // Ignora erros de transporte.
@@ -367,16 +367,14 @@
     currentScreenViewSent = false;
     initialized = true;
 
-    if (getConsent() !== null) {
-      sendPayload(
-        buildPayload('page_view', {
-          view: currentScreen.view,
-          projectSlug: currentScreen.projectSlug,
-          durationMs: 0
-        })
-      );
-      currentScreenViewSent = true;
-    }
+    sendPayload(
+      buildPayload('page_view', {
+        view: currentScreen.view,
+        projectSlug: currentScreen.projectSlug,
+        durationMs: 0
+      })
+    );
+    currentScreenViewSent = true;
   }
 
   function init(context) {
