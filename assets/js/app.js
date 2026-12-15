@@ -45,12 +45,64 @@ document.addEventListener('alpine:init', () => {
     isIframeLoaded: false,
     hasPreconnected: false,
     emailCopied: false,
+    consentStatus: null,
+    showConsentBanner: false,
 
     init() {
       this.syncDocumentTheme();
       this.syncDocumentLang();
       this.syncViewFromHash();
+      if (window.PortfolioAnalytics) {
+        window.PortfolioAnalytics.init(this.getAnalyticsContext());
+        this.consentStatus = window.PortfolioAnalytics.getConsent();
+        this.showConsentBanner = this.consentStatus === null;
+      }
       window.addEventListener('hashchange', () => this.syncViewFromHash());
+      this.refreshIcons();
+    },
+
+    getAnalyticsContext() {
+      const isProject = this.currentView === 'project' && this.currentProject;
+      return {
+        view: this.currentView,
+        projectSlug: isProject ? (this.currentProject.slug || this.currentProject.id || '') : '',
+        lang: this.lang,
+        theme: this.theme
+      };
+    },
+
+    syncAnalyticsView() {
+      if (window.PortfolioAnalytics) {
+        window.PortfolioAnalytics.enterScreen(this.getAnalyticsContext());
+      }
+    },
+
+    trackEvent(target) {
+      if (window.PortfolioAnalytics) {
+        window.PortfolioAnalytics.trackInteraction(target, this.getAnalyticsContext());
+      }
+    },
+
+    acceptCookies() {
+      if (window.PortfolioAnalytics) {
+        window.PortfolioAnalytics.setConsent('accepted', this.getAnalyticsContext());
+      }
+      this.consentStatus = 'accepted';
+      this.showConsentBanner = false;
+      this.refreshIcons();
+    },
+
+    declineCookies() {
+      if (window.PortfolioAnalytics) {
+        window.PortfolioAnalytics.setConsent('declined', this.getAnalyticsContext());
+      }
+      this.consentStatus = 'declined';
+      this.showConsentBanner = false;
+      this.refreshIcons();
+    },
+
+    reopenConsentBanner() {
+      this.showConsentBanner = true;
       this.refreshIcons();
     },
 
@@ -154,6 +206,8 @@ document.addEventListener('alpine:init', () => {
     selectPreview(index) {
       if (index < 0 || index >= this.currentPreviews.length) return;
       this.activePreviewIndex = index;
+      const previewId = this.activePreview && this.activePreview.id ? this.activePreview.id : index;
+      this.trackEvent(`preview_${previewId}`);
     },
 
     isValidLink(url) {
@@ -271,12 +325,14 @@ document.addEventListener('alpine:init', () => {
           this.currentView = 'project';
           this.isIframeLoaded = false;
           this.hasPreconnected = false;
+          this.syncAnalyticsView();
           this.refreshIcons();
           return;
         }
       }
       this.currentView = 'home';
       this.isIframeLoaded = false;
+      this.syncAnalyticsView();
       this.refreshIcons();
     },
 
@@ -293,6 +349,7 @@ document.addEventListener('alpine:init', () => {
         window.location.hash = targetHash;
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      this.syncAnalyticsView();
       this.refreshIcons();
     },
 
@@ -307,12 +364,14 @@ document.addEventListener('alpine:init', () => {
         }
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      this.syncAnalyticsView();
       this.refreshIcons();
     },
 
     loadIframe() {
       if (!this.currentProject || !this.currentProject.iframeUrl) return;
       this.isIframeLoaded = true;
+      this.trackEvent('load_iframe');
       this.refreshIcons();
     },
 
@@ -324,6 +383,7 @@ document.addEventListener('alpine:init', () => {
     copyEmail() {
       const email = this.profile && this.profile.email;
       if (!email) return;
+      this.trackEvent('copy_email');
       const done = () => {
         this.emailCopied = true;
         this.refreshIcons();
@@ -359,6 +419,9 @@ document.addEventListener('alpine:init', () => {
       this.theme = this.theme === 'dark' ? 'light' : 'dark';
       saveTheme(this.theme);
       this.syncDocumentTheme();
+      if (window.PortfolioAnalytics) {
+        window.PortfolioAnalytics.updateContext(this.getAnalyticsContext());
+      }
       this.refreshIcons();
     },
 
@@ -371,6 +434,9 @@ document.addEventListener('alpine:init', () => {
       this.lang = this.lang === 'pt' ? 'en' : 'pt';
       saveLang(this.lang);
       this.syncDocumentLang();
+      if (window.PortfolioAnalytics) {
+        window.PortfolioAnalytics.updateContext(this.getAnalyticsContext());
+      }
       this.refreshIcons();
     },
 

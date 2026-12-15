@@ -20,8 +20,9 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="./assets/js/tailwind.config.js?v=20261223"></script>
   <script defer src="https://unpkg.com/lucide@1.89.0/dist/umd/lucide.min.js"></script>
-  <script defer src="./assets/js/projects-data.js?v=20261223"></script>
-  <script defer src="./assets/js/app.js?v=20261223"></script>
+  <script defer src="./assets/js/projects-data.js?v=20261224"></script>
+  <script defer src="./assets/js/analytics.js?v=20261224"></script>
+  <script defer src="./assets/js/app.js?v=20261224"></script>
   <script defer src="https://unpkg.com/alpinejs@3.17.6/dist/cdn.min.js"></script>
 </head>
 <body class="bg-canvas text-ink font-sans min-h-screen flex flex-col antialiased transition-colors duration-200" x-data="portfolioApp" x-cloak>
@@ -59,6 +60,7 @@
           :href="profile.githubUrl"
           :aria-label="t.navGithub"
           :title="t.navGithub"
+          @click="trackEvent('open_github')"
           target="_blank"
           rel="noopener noreferrer"
           class="touch-target inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-ink-secondary bg-surface border border-subtle hover:border-accent-amber hover:text-ink transition-colors whitespace-nowrap"
@@ -74,6 +76,7 @@
           :href="profile.linkedinUrl"
           :aria-label="t.navLinkedin"
           :title="t.navLinkedin"
+          @click="trackEvent('open_linkedin')"
           target="_blank"
           rel="noopener noreferrer"
           class="touch-target inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-ink-secondary bg-surface border border-subtle hover:border-accent-amber hover:text-ink transition-colors whitespace-nowrap"
@@ -270,6 +273,7 @@
             <a
               x-show="isValidLink(currentProject.pbipFolderUrl)"
               :href="currentProject.pbipFolderUrl"
+              @click="trackEvent('open_pbip')"
               target="_blank"
               rel="noopener noreferrer"
               class="touch-target inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg type-meta font-medium border border-subtle bg-canvas text-ink-secondary hover:border-accent-amber hover:text-ink transition-colors"
@@ -314,6 +318,7 @@
             <a
               x-show="isValidLink(currentProject.docHtmlPath)"
               :href="currentProject.docHtmlPath"
+              @click="trackEvent('open_doc')"
               class="touch-target inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg type-meta font-medium border border-subtle bg-canvas text-ink-secondary hover:border-accent-amber hover:text-ink transition-colors"
             >
               <i data-lucide="book-open" class="w-4 h-4 text-accent-link"></i>
@@ -415,6 +420,7 @@
           </div>
           <a
             :href="currentProject.docHtmlPath"
+            @click="trackEvent('open_doc')"
             class="touch-target shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg type-meta font-semibold bg-accent-surface text-accent-link border border-accent-border hover:border-accent-amber transition-colors whitespace-nowrap"
           >
             <span x-text="t.techDeepDiveCta">Ver Detalhamento Técnico e DAX</span>
@@ -487,6 +493,7 @@
               <a
                 x-show="isValidLink(currentProject.iframeUrl)"
                 :href="currentProject.iframeUrl"
+                @click="trackEvent('open_fullscreen')"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="touch-target hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-subtle bg-surface text-ink-secondary hover:border-accent-amber hover:text-ink transition-colors"
@@ -586,6 +593,7 @@
             </p>
             <a
               :href="currentProject.iframeUrl"
+              @click="trackEvent('open_fullscreen')"
               target="_blank"
               rel="noopener noreferrer"
               class="touch-target w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold bg-canvas text-accent-link border border-accent-border hover:border-accent-amber transition-colors"
@@ -636,6 +644,7 @@
           <a
             x-show="isValidLink(profile.linkedinUrl)"
             :href="profile.linkedinUrl"
+            @click="trackEvent('open_linkedin')"
             target="_blank"
             rel="noopener noreferrer"
             class="touch-target inline-flex items-center justify-center gap-2 px-3.5 py-1.5 rounded-lg type-meta font-medium bg-surface border border-subtle text-ink hover:border-accent-amber hover:text-accent-link transition-colors"
@@ -652,11 +661,63 @@
         <p x-text="t.footerBuiltWith">
           Site estático no GitHub Pages com HTML5, Tailwind, Alpine.js e Power BI em formato .pbip
         </p>
-        <p class="font-mono text-ink-secondary">
-          © <span x-text="profile.username">Habini86</span>
-        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button
+            type="button"
+            @click="reopenConsentBanner()"
+            class="text-xs text-ink-muted hover:text-accent-link underline underline-offset-4 transition-colors"
+            x-text="t.footerCookiePrefsBtn"
+          >
+            Preferências de cookies
+          </button>
+          <span aria-hidden="true" class="text-subtle">•</span>
+          <p class="font-mono text-ink-secondary">
+            © <span x-text="profile.username">Habini86</span>
+          </p>
+        </div>
       </div>
     </div>
   </footer>
+
+  <!-- Aviso discreto de cookies -->
+  <aside
+    x-show="showConsentBanner"
+    x-transition
+    role="dialog"
+    aria-live="polite"
+    :aria-label="t.cookieBannerTitle"
+    class="fixed bottom-4 inset-x-4 sm:left-auto sm:right-5 sm:max-w-md z-40 rounded-xl border border-accent-border bg-elevated shadow-xl p-4 sm:p-5 space-y-3.5"
+  >
+    <div class="flex items-start gap-3">
+      <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-accent-surface border border-accent-border text-accent-link shrink-0 mt-0.5">
+        <i data-lucide="cookie" class="w-4 h-4"></i>
+      </span>
+      <div class="space-y-1">
+        <p class="text-sm font-semibold text-ink" x-text="t.cookieBannerTitle">Aviso de cookies</p>
+        <p class="text-xs sm:text-sm text-ink-secondary leading-relaxed" x-text="t.cookieBannerText">
+          Este site coleta alguns dados de navegação. Você aceita o uso de cookies?
+        </p>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-end gap-2">
+      <button
+        type="button"
+        @click="declineCookies()"
+        class="touch-target px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-subtle bg-surface text-ink-secondary hover:border-accent-amber hover:text-ink transition-colors"
+        x-text="t.cookieDeclineBtn"
+      >
+        Recusar
+      </button>
+      <button
+        type="button"
+        @click="acceptCookies()"
+        class="touch-target px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-accent-cta text-on-yellow hover:bg-accent-cta-hover shadow-sm transition-colors"
+        x-text="t.cookieAcceptBtn"
+      >
+        Aceitar
+      </button>
+    </div>
+  </aside>
 </body>
 </html>

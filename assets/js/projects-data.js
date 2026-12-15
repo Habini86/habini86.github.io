@@ -54,6 +54,14 @@ window.PORTFOLIO_CONFIG = {
     linkedinUrl: 'https://www.linkedin.com/in/vinicius-zerbini/'
   },
 
+  analytics: {
+    // Cole aqui a URL do App da Web do Google Apps Script (termina com /exec).
+    // Enquanto estiver vazio, nenhum dado é enviado pela rede.
+    endpointUrl: 'https://script.google.com/macros/s/AKfycbxJypTRjhow9H6FATEumzA9fMV2_z_x9tBv6RQIMTw6OkO4cx2faga9eDcrbmVgLibSoQ/exec',
+    allowedHosts: ['habini86.github.io'],
+    enableOnLocalhost: false
+  },
+
   i18n: {
     pt: {
       brandTitle: 'Habini86',
@@ -116,7 +124,12 @@ window.PORTFOLIO_CONFIG = {
       copyEmailBtn: 'Copiar E-mail',
       emailCopiedBtn: 'E-mail copiado',
       contactLinkedinBtn: 'Falar no LinkedIn',
-      footerBuiltWith: 'Site estático no GitHub Pages com HTML5, Tailwind, Alpine.js e Power BI em formato .pbip'
+      footerBuiltWith: 'Site estático no GitHub Pages com HTML5, Tailwind, Alpine.js e Power BI em formato .pbip',
+      cookieBannerTitle: 'Aviso de cookies',
+      cookieBannerText: 'Este site coleta alguns dados de navegação. Você aceita o uso de cookies?',
+      cookieAcceptBtn: 'Aceitar',
+      cookieDeclineBtn: 'Recusar',
+      footerCookiePrefsBtn: 'Preferências de cookies'
     },
     en: {
       brandTitle: 'Habini86',
@@ -179,7 +192,12 @@ window.PORTFOLIO_CONFIG = {
       copyEmailBtn: 'Copy Email',
       emailCopiedBtn: 'Email copied',
       contactLinkedinBtn: 'Message on LinkedIn',
-      footerBuiltWith: 'Static site on GitHub Pages built with HTML5, Tailwind, Alpine.js & Power BI .pbip'
+      footerBuiltWith: 'Static site on GitHub Pages built with HTML5, Tailwind, Alpine.js & Power BI .pbip',
+      cookieBannerTitle: 'Cookie notice',
+      cookieBannerText: 'This site collects some browsing data. Do you accept cookies?',
+      cookieAcceptBtn: 'Accept',
+      cookieDeclineBtn: 'Decline',
+      footerCookiePrefsBtn: 'Cookie preferences'
     }
   },
 
