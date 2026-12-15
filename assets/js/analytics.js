@@ -7,6 +7,8 @@
   var VISITOR_MAX_AGE_SECONDS = 15552000; // 180 dias
   var MAX_SCREEN_TIME_MS = 30 * 60 * 1000; // 30 minutos
   var MIN_SCREEN_TIME_MS = 1000;
+  var IDLE_TIMEOUT_MS = 60000; // 60 segundos sem interação
+  var HEARTBEAT_MS = 5000;
 
   var initialized = false;
   var listenersBound = false;
@@ -14,6 +16,8 @@
   var currentScreenViewSent = false;
   var accumulatedMs = 0;
   var activeSince = null;
+  var lastActivityAt = Date.now();
+  var heartbeatId = null;
   var latestContext = { view: 'home', projectSlug: '', lang: 'pt', theme: 'dark' };
 
   function getAnalyticsConfig() {
@@ -277,6 +281,46 @@
     }
   }
 
+  function isPageActive() {
+    if (document.visibilityState === 'hidden') return false;
+    if (typeof document.hasFocus === 'function') {
+      return document.hasFocus();
+    }
+    return true;
+  }
+
+  function isIframeFocused() {
+    try {
+      return Boolean(document.activeElement && document.activeElement.tagName === 'IFRAME');
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function stopHeartbeat() {
+    if (heartbeatId !== null) {
+      window.clearInterval(heartbeatId);
+      heartbeatId = null;
+    }
+  }
+
+  function startHeartbeat() {
+    if (heartbeatId !== null) return;
+    heartbeatId = window.setInterval(function () {
+      if (activeSince === null) {
+        stopHeartbeat();
+        return;
+      }
+      if (!isPageActive()) {
+        pauseTimer();
+        return;
+      }
+      if (!isIframeFocused() && Date.now() - lastActivityAt >= IDLE_TIMEOUT_MS) {
+        pauseTimer();
+      }
+    }, HEARTBEAT_MS);
+  }
+
   function pauseTimer() {
     if (activeSince !== null) {
       var elapsed = Date.now() - activeSince;
@@ -285,11 +329,13 @@
       }
       activeSince = null;
     }
+    stopHeartbeat();
   }
 
   function resumeTimer() {
-    if (activeSince === null && document.visibilityState !== 'hidden') {
+    if (activeSince === null && isPageActive()) {
       activeSince = Date.now();
+      startHeartbeat();
     }
   }
 
@@ -326,6 +372,17 @@
     }
   }
 
+  function markUserActivity() {
+    var now = Date.now();
+    if (now - lastActivityAt < 1000 && activeSince !== null) {
+      return;
+    }
+    lastActivityAt = now;
+    if (activeSince === null && isPageActive()) {
+      resumeTimer();
+    }
+  }
+
   function bindGlobalListeners() {
     if (listenersBound) return;
     listenersBound = true;
@@ -334,13 +391,32 @@
       if (document.visibilityState === 'hidden') {
         flushScreenTime();
       } else if (document.visibilityState === 'visible') {
+        lastActivityAt = Date.now();
         resumeTimer();
       }
+    });
+
+    window.addEventListener('blur', function () {
+      window.setTimeout(function () {
+        if (!isPageActive()) {
+          pauseTimer();
+        }
+      }, 0);
+    });
+
+    window.addEventListener('focus', function () {
+      lastActivityAt = Date.now();
+      resumeTimer();
     });
 
     window.addEventListener('pagehide', function () {
       flushScreenTime();
     });
+
+    var activityEvents = ['scroll', 'wheel', 'mousemove', 'mousedown', 'keydown', 'touchstart'];
+    for (var i = 0; i < activityEvents.length; i += 1) {
+      window.addEventListener(activityEvents[i], markUserActivity, { passive: true });
+    }
   }
 
   function enterScreen(context) {
@@ -363,9 +439,11 @@
       projectSlug: latestContext.projectSlug
     };
     accumulatedMs = 0;
-    activeSince = document.visibilityState === 'hidden' ? null : Date.now();
+    activeSince = null;
+    lastActivityAt = Date.now();
     currentScreenViewSent = false;
     initialized = true;
+    resumeTimer();
 
     sendPayload(
       buildPayload('page_view', {
