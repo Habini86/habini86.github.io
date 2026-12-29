@@ -16,13 +16,13 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./assets/css/style.css?v=20261225" />
+  <link rel="stylesheet" href="./assets/css/style.css?v=20261229" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="./assets/js/tailwind.config.js?v=20261223"></script>
+  <script src="./assets/js/tailwind.config.js?v=20261229"></script>
   <script defer src="https://unpkg.com/lucide@1.89.0/dist/umd/lucide.min.js"></script>
-  <script defer src="./assets/js/projects-data.js?v=20261224"></script>
-  <script defer src="./assets/js/analytics.js?v=20261227"></script>
-  <script defer src="./assets/js/app.js?v=20261224"></script>
+  <script defer src="./assets/js/projects-data.js?v=20261229"></script>
+  <script defer src="./assets/js/analytics.js?v=20261229"></script>
+  <script defer src="./assets/js/app.js?v=20261229"></script>
   <script defer src="https://unpkg.com/alpinejs@3.17.6/dist/cdn.min.js"></script>
 </head>
 <body class="bg-canvas text-ink font-sans min-h-screen flex flex-col antialiased transition-colors duration-200" x-data="portfolioApp" x-cloak>
@@ -36,25 +36,25 @@
 
   <!-- Header -->
   <header class="sticky top-0 z-30 border-b border-subtle bg-header-bg backdrop-blur">
-    <div class="site-container min-h-[4rem] flex items-center justify-between gap-2 sm:gap-4">
+    <div class="site-container min-h-[4rem] flex flex-wrap items-center justify-between gap-2 sm:gap-4 py-1 sm:py-0">
       <a
         href="#main-content"
         @click.prevent="goHome()"
-        class="touch-target flex items-center gap-2.5 text-ink hover:text-accent-link transition-colors whitespace-nowrap shrink-0"
+        class="touch-target flex items-center gap-2 sm:gap-2.5 text-ink hover:text-accent-link transition-colors whitespace-nowrap shrink-0"
       >
         <img
           src="./assets/img/favicon.svg?v=20261223"
           alt="Habini86"
-          class="h-9 w-9 shrink-0"
+          class="h-8 w-8 sm:h-9 sm:w-9 shrink-0"
         />
         <span class="font-display font-bold tracking-tight text-sm sm:text-base">
           <span x-text="t.brandTitle">Habini86</span>
           <span class="hidden sm:inline text-ink-muted mx-1">|</span>
-          <span class="hidden sm:inline text-accent-link font-semibold" x-text="t.brandSubtitle">BI Portfolio</span>
+          <span class="hidden sm:inline text-accent-link font-semibold" x-text="t.brandSubtitle">Portfólio BI</span>
         </span>
       </a>
 
-      <nav class="flex items-center gap-1.5 sm:gap-2.5 shrink-0" aria-label="Links principais">
+      <nav class="flex items-center gap-1 sm:gap-2.5 shrink-0" :aria-label="t.navAria" aria-label="Links principais">
         <a
           x-show="isValidLink(profile.githubUrl)"
           :href="profile.githubUrl"
@@ -63,7 +63,7 @@
           @click="trackEvent('open_github')"
           target="_blank"
           rel="noopener noreferrer"
-          class="touch-target inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-ink-secondary bg-surface border border-subtle hover:border-accent-amber hover:text-ink transition-colors whitespace-nowrap"
+          class="touch-target inline-flex items-center justify-center gap-1.5 px-2 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-ink-secondary bg-surface border border-subtle hover:border-accent-amber hover:text-ink transition-colors whitespace-nowrap"
         >
           <svg class="w-4 h-4 text-current shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
@@ -79,7 +79,7 @@
           @click="trackEvent('open_linkedin')"
           target="_blank"
           rel="noopener noreferrer"
-          class="touch-target inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-ink-secondary bg-surface border border-subtle hover:border-accent-amber hover:text-ink transition-colors whitespace-nowrap"
+          class="touch-target inline-flex items-center justify-center gap-1.5 px-2 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-ink-secondary bg-surface border border-subtle hover:border-accent-amber hover:text-ink transition-colors whitespace-nowrap"
         >
           <svg class="w-4 h-4 text-[#0A66C2] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
@@ -90,7 +90,7 @@
         <button
           type="button"
           @click="toggleTheme()"
-          class="touch-target inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-ink bg-surface border border-subtle hover:border-accent-amber hover:text-accent-link transition-colors whitespace-nowrap"
+          class="touch-target inline-flex items-center justify-center gap-1.5 px-2 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-ink bg-surface border border-subtle hover:border-accent-amber hover:text-accent-link transition-colors whitespace-nowrap"
           :aria-label="theme === 'dark' ? t.themeToLightAria : t.themeToDarkAria"
           :title="theme === 'dark' ? t.themeToLightAria : t.themeToDarkAria"
         >
@@ -106,11 +106,16 @@
         <button
           type="button"
           @click="toggleLang()"
-          class="touch-target inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-ink bg-surface border border-subtle hover:border-accent-amber hover:text-accent-link transition-colors whitespace-nowrap"
+          class="touch-target inline-flex items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm bg-surface border border-subtle hover:border-accent-amber transition-colors whitespace-nowrap"
           :aria-label="t.langToggleAria"
+          :title="t.langToggleAria"
         >
-          <i data-lucide="languages" class="w-4 h-4 text-accent-link"></i>
-          <span x-text="t.langToggleLabel">EN</span>
+          <i data-lucide="languages" class="hidden min-[380px]:inline-block w-4 h-4 text-accent-link shrink-0"></i>
+          <span class="inline-flex items-center gap-0.5 tracking-tight">
+            <span :class="lang === 'pt' ? 'text-accent-link font-bold' : 'text-ink-secondary font-medium'">PT</span>
+            <span class="text-ink-secondary font-normal" aria-hidden="true">/</span>
+            <span :class="lang === 'en' ? 'text-accent-link font-bold' : 'text-ink-secondary font-medium'">EN</span>
+          </span>
         </button>
       </nav>
     </div>
@@ -130,12 +135,12 @@
           Transformo dados complexos em decisões claras de negócio.
         </h1>
         <p class="type-lead prose-measure text-ink-secondary" x-text="t.heroSubtitle">
-          Sou profissional de Business Intelligence e Análise de Dados focado em estruturar bases, modelar indicadores confiáveis e construir painéis que respondem perguntas reais da operação e da diretoria. Aqui reúno meus projetos práticos, as descobertas de cada análise e a documentação técnica por trás das decisões.
+          Estruturo bases de dados, modelo indicadores em Power BI e construo painéis para decisões operacionais e executivas. Em cada projeto, apresento os números encontrados e a documentação técnica do modelo.
         </p>
       </section>
 
       <!-- Catálogo dinâmico de projetos -->
-      <section id="catalogo-projetos" class="space-y-5" aria-label="Catálogo de projetos">
+      <section id="catalogo-projetos" class="space-y-5" :aria-label="t.catalogAria" aria-label="Catálogo de projetos">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2.5">
             <i data-lucide="folder-kanban" class="w-5 h-5 text-accent-link"></i>
@@ -188,7 +193,7 @@
                 </template>
               </div>
 
-              <div class="card-footer-sync flex items-center justify-between gap-3 pt-4 border-t border-subtle">
+              <div class="card-footer-sync flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-subtle">
                 <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 type-meta">
                   <template x-for="kpi in projectPreviewKpis(project)" :key="project.id + '-' + kpi.label">
                     <span class="inline-flex items-baseline gap-1.5">
@@ -248,13 +253,13 @@
           <!-- KPIs de impacto imediato acima da dobra -->
           <div x-show="currentKpis.length > 0" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             <template x-for="kpi in currentKpis" :key="kpi.label">
-              <div class="rounded-lg border border-subtle bg-canvas px-4 py-3 flex flex-col gap-0.5">
+              <div class="rounded-lg border border-subtle bg-canvas px-3 py-2.5 sm:px-4 sm:py-3 flex flex-col gap-0.5 min-w-0">
                 <span
-                  class="font-display text-xl sm:text-2xl font-bold tracking-tight tabular-kpi"
+                  class="font-display text-[clamp(1.05rem,4vw,1.5rem)] sm:text-2xl font-bold tracking-tight tabular-kpi"
                   :class="kpiAccentClass(kpi.accent)"
                   x-text="kpi.value"
                 ></span>
-                <span class="type-meta text-ink-secondary" x-text="kpi.label"></span>
+                <span class="type-meta text-ink-secondary break-words" x-text="kpi.label"></span>
               </div>
             </template>
           </div>
@@ -415,13 +420,13 @@
               Quer ver como cheguei a esses resultados?
             </h2>
             <p class="type-body text-ink-secondary" x-text="t.techDeepDiveDesc">
-              Separei uma página dedicada às decisões técnicas deste projeto: lá você encontra minha linha de raciocínio analítico por aba, a estrutura de tabelas dimensões e fatos, os relacionamentos e as fórmulas DAX reais usadas no modelo.
+              Documentei em uma página técnica o raciocínio analítico de cada aba, a estrutura de dimensões e fatos, os relacionamentos do modelo e todas as fórmulas DAX.
             </p>
           </div>
           <a
             :href="currentProject.docHtmlPath"
             @click="trackEvent('open_doc')"
-            class="touch-target shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg type-meta font-semibold bg-accent-surface text-accent-link border border-accent-border hover:border-accent-amber transition-colors whitespace-nowrap"
+            class="touch-target shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg type-meta font-semibold bg-accent-surface text-accent-link border border-accent-border hover:border-accent-amber transition-colors sm:whitespace-nowrap text-center"
           >
             <span x-text="t.techDeepDiveCta">Ver Detalhamento Técnico e DAX</span>
             <i data-lucide="arrow-right" class="w-4 h-4"></i>
@@ -536,7 +541,7 @@
                   Relatório Power BI sob demanda
                 </h3>
                 <p class="hidden sm:block type-meta text-ink-secondary leading-relaxed" x-text="t.facadeSubtitle">
-                  Carregue o dashboard apenas quando quiser explorar — zero peso inicial no navegador.
+                  Carregue o relatório ao vivo sob demanda, sem pesar na abertura da página.
                 </p>
               </div>
 

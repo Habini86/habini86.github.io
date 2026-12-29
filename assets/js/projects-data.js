@@ -64,8 +64,11 @@ window.PORTFOLIO_CONFIG = {
 
   i18n: {
     pt: {
+      documentTitle: 'Portfólio BI | Habini86',
       brandTitle: 'Habini86',
-      brandSubtitle: 'BI Portfolio',
+      brandSubtitle: 'Portfólio BI',
+      navAria: 'Links principais',
+      catalogAria: 'Catálogo de projetos',
       navGithub: 'GitHub',
       navLinkedin: 'LinkedIn',
       langToggleLabel: 'EN',
@@ -78,7 +81,7 @@ window.PORTFOLIO_CONFIG = {
       heroEyebrow: 'Vinicius Zerbini • Business Intelligence e Dados',
       heroTitle: 'Transformo dados complexos em decisões claras de negócio.',
       heroSubtitle:
-        'Sou profissional de Business Intelligence e Análise de Dados focado em estruturar bases, modelar indicadores confiáveis e construir painéis que respondem perguntas reais da operação e da diretoria. Aqui reúno meus projetos práticos, as descobertas de cada análise e a documentação técnica por trás das decisões.',
+        'Estruturo bases de dados, modelo indicadores em Power BI e construo painéis para decisões operacionais e executivas. Em cada projeto, apresento os números encontrados e a documentação técnica do modelo.',
       selectorLabel: 'Selecionar Case',
       catalogLabel: 'Projetos do Portfólio',
       catalogCountSingular: '1 case disponível',
@@ -106,14 +109,14 @@ window.PORTFOLIO_CONFIG = {
       techDeepDiveEyebrow: 'Bastidores Técnicos',
       techDeepDiveTitle: 'Quer ver como cheguei a esses resultados?',
       techDeepDiveDesc:
-        'Separei uma página dedicada às decisões técnicas deste projeto: lá você encontra minha linha de raciocínio analítico por aba, a estrutura de tabelas dimensões e fatos, os relacionamentos e as fórmulas DAX reais usadas no modelo.',
+        'Documentei em uma página técnica o raciocínio analítico de cada aba, a estrutura de dimensões e fatos, os relacionamentos do modelo e todas as fórmulas DAX.',
       techDeepDiveCta: 'Ver Detalhamento Técnico e DAX',
       tipLabel: 'Como explorar',
       stageBadge: 'Palco Interativo 16:9',
       facadeEyebrow: 'Preview Executivo • Power BI',
       facadeTitle: 'Relatório Power BI sob demanda',
       facadeSubtitle:
-        'Carregue o dashboard apenas quando quiser explorar — zero peso inicial no navegador.',
+        'Carregue o relatório ao vivo sob demanda, sem pesar na abertura da página.',
       facadeLoadBtn: 'Carregar Dashboard Interativo',
       unloadBtn: 'Encerrar Embed',
       openFullscreenBtn: 'Abrir em Tela Cheia',
@@ -132,8 +135,11 @@ window.PORTFOLIO_CONFIG = {
       footerCookiePrefsBtn: 'Preferências de cookies'
     },
     en: {
+      documentTitle: 'BI Portfolio | Habini86',
       brandTitle: 'Habini86',
       brandSubtitle: 'BI Portfolio',
+      navAria: 'Main links',
+      catalogAria: 'Project catalog',
       navGithub: 'GitHub',
       navLinkedin: 'LinkedIn',
       langToggleLabel: 'PT',
@@ -146,7 +152,7 @@ window.PORTFOLIO_CONFIG = {
       heroEyebrow: 'Vinicius Zerbini • Business Intelligence & Data',
       heroTitle: 'Turning complex data into clear business decisions.',
       heroSubtitle:
-        'I am a Business Intelligence and Data Analytics professional focused on structuring raw datasets, modeling reliable metrics, and building interactive dashboards that answer real operational and executive questions. Here I share my practical cases, key findings, and the technical documentation behind each decision.',
+        'I structure datasets, model Power BI metrics, and build dashboards for operational and executive decisions. Each case pairs the business findings with full technical model documentation.',
       selectorLabel: 'Select Case',
       catalogLabel: 'Portfolio Projects',
       catalogCountSingular: '1 case available',
@@ -174,21 +180,21 @@ window.PORTFOLIO_CONFIG = {
       techDeepDiveEyebrow: 'Technical Deep Dive',
       techDeepDiveTitle: 'Want to see how I reached these results?',
       techDeepDiveDesc:
-        'I created a dedicated page for the technical decisions behind this project, covering my analytical reasoning per view, the dimensional table structure, relationships, and the actual DAX formulas used in the model.',
+        'Read the technical page for my analytical reasoning per view, table structure, relationships, and every DAX formula in the model.',
       techDeepDiveCta: 'View Technical Details & DAX',
       tipLabel: 'How to explore',
       stageBadge: '16:9 Interactive Stage',
       facadeEyebrow: 'Executive Preview • Power BI',
       facadeTitle: 'On-Demand Power BI Report',
       facadeSubtitle:
-        'Load the live embed only when ready to explore — zero initial browser overhead.',
+        'Load the live report on demand without slowing down page load.',
       facadeLoadBtn: 'Load Interactive Dashboard',
       unloadBtn: 'Close Embed',
       openFullscreenBtn: 'Open Fullscreen',
       openFullscreenMobileBtn: 'Open Report in Fullscreen',
       mobileStageHint: 'Best interactive experience on mobile:',
       iframeTitlePrefix: 'Interactive Power BI report:',
-      footerContactTitle: 'Let us talk about data and BI',
+      footerContactTitle: "Let's talk about data and BI",
       copyEmailBtn: 'Copy Email',
       emailCopiedBtn: 'Email copied',
       contactLinkedinBtn: 'Message on LinkedIn',
@@ -235,21 +241,21 @@ window.PORTFOLIO_CONFIG = {
       storytelling: {
         pt: {
           context:
-            'As vendas no e\u2011commerce, que puxam cerca de 70% da receita, e nas lojas físicas ficavam espalhadas em tabelas do ERP sem cruzar impostos, devoluções e custo das mercadorias. Faltava clareza sobre quanto lucro realmente sobrava e onde estavam os atrasos de emissão de nota fiscal.',
+            'As vendas do e\u2011commerce, que geram 70% da receita, e das lojas físicas ficavam separadas no ERP sem cruzar impostos, devoluções e custo dos produtos. A gestão não enxergava o lucro real nem os pedidos pagos ainda sem nota fiscal.',
           solution:
-            'Unifiquei as 24 tabelas do ERP em um modelo único ligado por produto, loja, cliente, pedido e calendário, separando receita líquida real, prazos de pagamento e auditoria fiscal em três visões executivas para diretoria, operação e financeiro.',
+            'Unifiquei os 24 CSVs do ERP em um Star Schema conectado por produto, unidade, cliente, pedido e calendário. Organizei DRE líquida, ciclo de caixa e auditoria de NF\u2011e em três visões: Estratégico, Operacional e Faturamento.',
           findings:
-            'Consolidei R$ 1,13 Bi em receita líquida e R$ 302,4 Mi de lucro com margem próxima de 27%, identificando reação mensal acima de R$ 94 Mi no 4º trimestre. Também mapeei mais de 7,3 mil pedidos pagos ou confirmados ainda sem nota fiscal emitida e concentrei o foco nas devoluções concluídas.',
+            'Consolidei R$ 1,13 Bi em receita líquida e R$ 302,42 Mi de lucro real, com margem de 26,82% e forte alta no 4º trimestre, superando a média mensal acumulada dos 7 anos de R$ 94 Mi. Na auditoria fiscal, expus 7.335 pedidos pagos ou confirmados sem NF\u2011e emitida.',
           howToTest:
             'Filtre por Unidade, Ano e Mês no topo das páginas, compare Lojas Físicas e Armazéns na matriz de performance e navegue entre as visões Estratégico, Operacional e Faturamento.'
         },
         en: {
           context:
-            'E\u2011commerce sales, which drive around 70% of revenue, and physical store transactions lived in separate ERP tables without tying in taxes, completed returns, and product costs. Leadership lacked clarity on true net profit and where fiscal invoice bottlenecks were accumulating.',
+            'E\u2011commerce sales, which generate 70% of revenue, and physical store transactions sat in separate ERP tables without tying in taxes, completed returns, and product costs. Management lacked visibility into real net profit and paid orders missing fiscal invoices.',
           solution:
-            'I unified all 24 ERP tables into a single analytical model connected by product, unit, customer, order, and calendar, separating real net margin, payment timing, and fiscal auditing into three executive views for leadership, operations, and finance.',
+            'I unified all 24 ERP CSVs into a Star Schema linked by product, unit, customer, order, and calendar. I organized net P&L, cash cycle, and NF\u2011e auditing into three views: Strategic, Operational, and Billing.',
           findings:
-            'The model consolidated R$ 1.13B in net revenue and R$ 302.4M in net profit at a margin near 27%, revealing a strong fourth-quarter rebound above R$ 94M per month. It also exposed over 7.3K paid or confirmed orders missing fiscal invoices and isolated the impact of completed returns.',
+            'I consolidated R$ 1.13B in net revenue and R$ 302.42M in net profit at a 26.82% margin, with Q4 volume rising above the R$ 94M seven-year monthly average. In fiscal auditing, I flagged 7,335 paid or confirmed orders without an issued invoice.',
           howToTest:
             'Slice by Store or Warehouse, Year, and Month at the top of each page, compare business units in the profitability matrix, and switch across Strategic, Operational, and Billing views.'
         }
@@ -260,7 +266,7 @@ window.PORTFOLIO_CONFIG = {
             page: 'Estratégico',
             question: 'Quanto sobra de lucro real, qual canal puxa a receita e existe sazonalidade?',
             answer:
-              'Sobram R$ 302,4 Mi de lucro líquido com margem estável perto de 27% nas 6 unidades. O e\u2011commerce gera cerca de 70% da receita e a demanda segue forte sazonalidade náutica, com pico no verão em dezembro e janeiro e menor movimento no inverno em julho.',
+              'O lucro líquido soma R$ 302,42 Mi, com margem estável de 26,82% nas 6 unidades. O e\u2011commerce gera 70% da receita e a demanda acompanha a sazonalidade náutica: pico no verão entre dezembro e janeiro e menor movimento em julho.',
             reasoning:
               'Cruzei receita bruta, ICMS, IPI, devoluções concluídas e CMV na curva mensal e na matriz entre armazéns e lojas físicas.'
           },
@@ -268,17 +274,17 @@ window.PORTFOLIO_CONFIG = {
             page: 'Operacional',
             question: 'Onde estão os gargalos de NF\u2011e, quais dias vendem mais e quem são os clientes mais fiéis?',
             answer:
-              'Quase 18% dos pedidos pagos ou confirmados seguem sem nota emitida, gargalo que se repete em 2026. As vendas no balcão mantêm constância semanal com picos de quarta, sexta e sábado, e os 10 clientes mais fiéis compram em todas as 14 categorias com ticket acima de R$ 36,5 mil.',
+              '17,59% dos pedidos pagos ou confirmados, somando 7.335 pedidos, estão sem NF\u2011e emitida, gargalo recorrente até 2026. No balcão, quarta, sexta e sábado lideram o faturamento diário, e os 10 clientes mais fiéis compram nas 14 categorias com ticket acima de R$ 36,5 mil.',
             reasoning:
-              'Comparei pedidos pagos com notas fiscais autorizadas, medi a média diária presencial por dia da semana e ranqueei clientes por variedade de categorias.'
+              'Comparei pedidos pagos ou confirmados com notas fiscais emitidas e registradas, medi a média diária presencial por dia da semana e ranqueei clientes por variedade de categorias.'
           },
           {
             page: 'Faturamento',
             question: 'O que mais pesa na DRE, quais categorias lideram e o caixa fecha antes dos fornecedores?',
             answer:
-              'Impostos levam cerca de 21% da receita bruta, enquanto devoluções ficam abaixo de 1%. Hélices lideram com R$ 107 Mi líquidos, os 6 meios de pagamento se equilibram perto de 17% cada e o ciclo financeiro fecha com 32 dias de folga no caixa.',
+              'Impostos consomem 21% da receita bruta, enquanto devoluções concluídas ficam em 0,5%. Hélices lideram a receita líquida com R$ 107 Mi e o ciclo financeiro fecha com 32 dias de folga, recebendo em 0,5 dia e pagando fornecedores em 32,8 dias.',
             reasoning:
-              'Abri a DRE por unidade, categoria e meio de pagamento e calculei a diferença entre o prazo médio de recebimento em meio dia e o pagamento a fornecedores em 33 dias.'
+              'Abri a DRE por unidade e categoria e calculei a diferença entre o prazo médio de recebimento em 0,5 dia e o pagamento a fornecedores em 32,8 dias.'
           }
         ],
         en: [
@@ -286,7 +292,7 @@ window.PORTFOLIO_CONFIG = {
             page: 'Strategic',
             question: 'How much real profit remains, which channel leads revenue, and is there seasonality?',
             answer:
-              'Net profit reaches R$ 302.4M with a steady margin near 27% across all 6 business units. E\u2011commerce drives roughly 70% of revenue and demand follows sharp marine seasonality, peaking in summer across December and January and dipping in winter in July.',
+              'Net profit totals R$ 302.42M with a steady 26.82% margin across all 6 business units. E\u2011commerce generates 70% of revenue and demand follows marine seasonality: peaking in summer across December and January and dipping in July.',
             reasoning:
               'I combined gross revenue, ICMS, IPI, completed returns, and COGS across the monthly trend and the warehouse-versus-store matrix.'
           },
@@ -294,17 +300,17 @@ window.PORTFOLIO_CONFIG = {
             page: 'Operational',
             question: 'Where are NF\u2011e bottlenecks, which weekdays sell best, and who are the most loyal buyers?',
             answer:
-              'Nearly 18% of paid or confirmed orders still lack an issued invoice, a recurring bottleneck into 2026. Store sales stay consistent all week with peaks on Wednesday, Friday, and Saturday, while the top 10 loyal clients buy across all 14 categories with tickets above R$ 36.5K.',
+              '17.59% of paid or confirmed orders, totaling 7,335 orders, lack an issued invoice, a recurring bottleneck through 2026. Store sales peak on Wednesday, Friday, and Saturday, while the top 10 loyal clients buy across all 14 categories with tickets above R$ 36.5K.',
             reasoning:
-              'I cross-checked paid orders against authorized invoices, measured daily store revenue by weekday, and ranked clients by category breadth.'
+              'I cross-checked paid or confirmed orders against issued invoice records, measured daily store revenue by weekday, and ranked clients by category breadth.'
           },
           {
             page: 'Billing',
             question: 'What weighs most on P&L, which categories lead, and does cash arrive before supplier bills?',
             answer:
-              'Taxes take around 21% of gross revenue while returns stay under 1%. Propellers lead net sales at R$ 107M, all 6 payment methods balance near 17% each, and the cash cycle closes with 32 days of working-capital cushion.',
+              'Taxes take 21% of gross revenue while completed returns represent 0.5%. Propellers lead net revenue at R$ 107M, and the cash cycle leaves a 32-day working-capital cushion, collecting in 0.5 days versus 32.8 days to pay suppliers.',
             reasoning:
-              'I broke down P&L by unit, category, and payment method and subtracted the 33-day supplier payment term from the half-day customer collection average.'
+              'I broke down P&L by unit and category and subtracted the 32.8-day supplier payment average from the 0.5-day customer collection average.'
           }
         ]
       },
@@ -377,21 +383,21 @@ window.PORTFOLIO_CONFIG = {
       storytelling: {
         pt: {
           context:
-            'Os relatórios das impressoras eram coletados em intervalos irregulares de 25 a 55 dias corridos, distorcendo a comparação mensal e escondendo se o gasto vinha de documentos externos ou de retrabalho digital impresso diariamente.',
+            'Os contadores das impressoras eram coletados em janelas irregulares de 25 a 55 dias corridos. Isso distorcia a comparação mensal e ocultava se o gasto vinha de documentos externos ou de telas impressas no dia a dia.',
           solution:
             'Padronizei as leituras para ciclos equivalentes de 30 dias via coluna calculada em DAX, separei impressões de PC de cópias físicas e criei um painel em duas páginas para auditar custo por resma e carga diária por colaborador.',
           findings:
-            'Identifiquei que o Financeiro Ford concentra 66% das 191.695 páginas e que 99% do volume total nasce no computador, comprovando processos manuais internos com custo entre R$ 5.732 no uso frente e verso e R$ 11.463 só frente.',
+            'Identifiquei que o Financeiro Ford concentra 66% das 191.695 páginas e que 99% saem direto do computador. O gasto estimado fica entre R$ 5.732 em frente e verso e R$ 11.463 só frente, sinal de rotinas manuais elimináveis.',
           howToTest:
             'Filtre por Localidade, Ano e Mês/Ano no topo das páginas, compare os cenários só frente e frente e verso na Visão Geral e audite cada leitura bruta versus normalizada na Análise Per Capita.'
         },
         en: {
           context:
-            'Printer meter readings were collected at irregular intervals ranging from 25 to 55 calendar days, distorting monthly comparisons and hiding whether paper spend came from external paperwork or daily digital rework.',
+            'Printer meters were read at irregular intervals from 25 to 55 calendar days. That distorted monthly comparisons and hid whether paper spend came from external paperwork or daily PC printing.',
           solution:
             'I standardized all readings onto a 30-day equivalent baseline using a DAX calculated column, separated PC prints from physical copies, and built a two-page report to audit ream costs and per-employee daily load.',
           findings:
-            'I found that Financeiro Ford concentrates 66% of all 191,695 pages and that 99% of total volume originates on PCs, proving internal manual bottlenecks costing between R$ 5,732 with duplex printing and R$ 11,463 single-sided.',
+            'I found that Financeiro Ford accounts for 66% of all 191,695 pages, and 99% come straight from PCs. Estimated paper spend ranges from R$ 5,732 with duplex printing to R$ 11,463 single-sided. That points to avoidable manual routines.',
           howToTest:
             'Filter by Location, Year, and Month/Year at the top of each page, compare single-sided versus duplex savings in Overview, and audit raw versus normalized readings in Per Capita Analysis.'
         }
@@ -410,7 +416,7 @@ window.PORTFOLIO_CONFIG = {
             page: 'Análise Per Capita',
             question: 'Qual é o ritmo real por colaborador no Financeiro Ford após corrigir intervalos desiguais?',
             answer:
-              'Após normalizar para 30 dias, o pico real surgiu em fevereiro de 2025 com 384 folhas por pessoa, 29% acima da média de 297, enquanto julho registrou menor uso com 185 folhas. O setor mantém média de 9.490 páginas mensais e ritmo de 13,5 folhas por pessoa por dia útil.',
+              'Com os ciclos normalizados para 30 dias, o pico real ocorreu em fevereiro de 2025 com 384 folhas por pessoa, 29% acima da média de 297, e o menor uso em julho com 185 folhas. O setor soma média mensal de 9.490 páginas e ritmo diário de 13,5 folhas por pessoa.',
             reasoning:
               'Normalizei cada ciclo proporcionalmente para 30 dias, dividi o volume pelos 32 colaboradores e por 22 dias úteis e cruzei os valores brutos e ajustados na tabela mensal de auditoria.'
           }
@@ -428,7 +434,7 @@ window.PORTFOLIO_CONFIG = {
             page: 'Per Capita Analysis',
             question: 'What is the true workload per employee in Financeiro Ford after fixing uneven intervals?',
             answer:
-              'Once normalized to 30 days, the real peak occurred in February 2025 at 384 sheets per person, 29% above the 297 average, while July dropped to 185 sheets. The unit averages 9,490 pages per 30-day cycle and 13.5 sheets per employee per business day.',
+              'With cycles normalized to 30 days, the real peak occurred in February 2025 at 384 sheets per person, 29% above the 297 average, and the lowest month was July at 185 sheets. The unit averages 9,490 pages per month and 13.5 sheets per person per business day.',
             reasoning:
               'I scaled each reading cycle proportionally to 30 days, divided across 32 employees and 22 business days, and paired raw and normalized metrics inside the monthly audit table.'
           }

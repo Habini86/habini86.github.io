@@ -224,6 +224,12 @@ button:focus-visible,
   }
 }
 
+@media (max-width: 359px) {
+  .cards-summary-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 767px) {
   .card-sync-2,
   .card-sync-3,

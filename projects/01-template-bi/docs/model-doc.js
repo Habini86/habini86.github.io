@@ -45,7 +45,9 @@ document.addEventListener('alpine:init', () => {
   const I18N = {
     pt: {
       brandTitle: 'Habini86',
-      brandSubtitle: 'BI Portfolio',
+      brandSubtitle: 'Portfólio BI',
+      navAria: 'Links principais',
+      skipToContent: 'Pular para o conteúdo principal',
       navGithub: 'GitHub',
       navLinkedin: 'LinkedIn',
       documentTitle: 'Nome do Projeto — Documentação do Modelo Semântico',
@@ -59,9 +61,9 @@ document.addEventListener('alpine:init', () => {
       themeToggleDark: 'Escuro',
       eyebrow: 'nome_projeto.SemanticModel • Power BI em formato .pbip',
       pageTitle: 'Nome do Projeto — Documentação do Modelo Semântico',
-      introPrefix: 'Neste documento mostro como transformei os arquivos brutos versionados em',
+      introPrefix: 'Estruturei os arquivos brutos versionados em',
       introSuffix:
-        'em um modelo Star Schema pronto para responder perguntas de negócio, margem e operação sem depender de planilhas isoladas.',
+        'em um modelo Star Schema para responder perguntas de negócio, margem e operação.',
       businessHeading: 'Decisões Analíticas e Como Cheguei aos Resultados',
       questionReasoningLabel: 'Como analisei',
       questionFindingLabel: 'Resultado obtido',
@@ -98,6 +100,8 @@ document.addEventListener('alpine:init', () => {
       rawCount: 'X CSVs',
       rawDesc: 'Ingestão parametrizada via Power Query M',
       structureHeading: 'Estrutura Dimensional: 3 Dimensões e 1 Tabela Fato',
+      structureIntro:
+        'Explique em 1ª pessoa sua estratégia de tempo (__PBI_TimeIntelligenceEnabled), total de relacionamentos ativos e inativos em relationships.tmdl, direção de filtro (*:1), dimensão compartilhada e eventuais cuidados contra ambiguidade ou propagação unidirecional.',
       colTable: 'Tabela',
       colType: 'Papel no Modelo',
       colKeys: 'Chaves de Relacionamento em relationships.tmdl',
@@ -120,15 +124,15 @@ document.addEventListener('alpine:init', () => {
             {
               name: 'Faturamento_Liquido',
               role: 'visual',
-              feeds: 'Base para Lucro_Liquido_Real e Margem Lucro %',
-              why: 'Calcula a receita líquida efetiva descontando impostos e devoluções concluídas.',
+              feeds: 'Base para Lucro_Liquido_Real e Margem Lucro (%)',
+              why: 'Subtraí impostos e devoluções concluídas de Faturamento_Bruto para isolar a receita retida pela empresa. Explique aqui se houver propagação via TREATAS entre fatos.',
               code: 'Faturamento_Liquido =\n[Faturamento_Bruto] - [Impostos_Vendas] - [Total_Devolucoes]'
             },
             {
               name: 'CMV_Total',
               role: 'helper',
               feeds: 'Deduzida para calcular Lucro_Liquido_Real',
-              why: 'Multiplica a quantidade vendida pelo custo unitário cadastrado na dimensão de produtos.',
+              why: 'Iterei fVendas com SUMX buscando cost_price via RELATED(dProdutos[cost_price]) pelo relacionamento ativo *:1 para preservar o custo unitário exato de cada item.',
               code: 'CMV_Total =\nSUMX(\n    fVendas,\n    fVendas[quantity] * RELATED(dProdutos[cost_price])\n)'
             }
           ]
@@ -141,14 +145,14 @@ document.addEventListener('alpine:init', () => {
               name: 'Status_Semaforo',
               role: 'format',
               feeds: 'Rótulo dinâmico no cartão de desempenho',
-              why: 'Traduz a variação frente à meta em uma mensagem direta para leitura executiva.',
+              why: 'Converti a comparação frente à meta em texto executivo direto para evitar interpretação manual no cartão.',
               code: 'Status_Semaforo =\nIF([Margem_Real] >= 0.25, "Margem dentro da meta", "Margem abaixo da meta")'
             },
             {
               name: 'Pedidos_Pendentes',
               role: 'audit',
               feeds: '',
-              why: 'Isola pedidos pagos que ainda aguardam emissão fiscal ou confirmação operacional.',
+              why: 'Apliquei EXCEPT entre conjuntos de order_id em fVendas e fNotasFiscais para isolar pendências sem habilitar filtro bidirecional global.',
               code: 'Pedidos_Pendentes =\nCOUNTROWS(EXCEPT(VALUES(fVendas[order_id]), VALUES(fNotasFiscais[order_id])))'
             }
           ]
@@ -169,6 +173,8 @@ document.addEventListener('alpine:init', () => {
     en: {
       brandTitle: 'Habini86',
       brandSubtitle: 'BI Portfolio',
+      navAria: 'Main links',
+      skipToContent: 'Skip to main content',
       navGithub: 'GitHub',
       navLinkedin: 'LinkedIn',
       documentTitle: 'Project Name — Semantic Model Documentation',
@@ -182,9 +188,9 @@ document.addEventListener('alpine:init', () => {
       themeToggleDark: 'Dark',
       eyebrow: 'project_name.SemanticModel • Power BI .pbip Project',
       pageTitle: 'Project Name — Semantic Model Documentation',
-      introPrefix: 'Here I document how I transformed raw source tables stored in',
+      introPrefix: 'I structured the raw source tables stored in',
       introSuffix:
-        'into a Star Schema semantic model built to answer margin, operations, and business performance questions without relying on standalone spreadsheets.',
+        'into a Star Schema semantic model built to answer margin, operations, and business performance questions.',
       businessHeading: 'Analytical Decisions and How I Reached the Results',
       questionReasoningLabel: 'How I analyzed it',
       questionFindingLabel: 'Key finding',
@@ -221,6 +227,8 @@ document.addEventListener('alpine:init', () => {
       rawCount: 'X CSVs',
       rawDesc: 'Parameterized ingestion via Power Query M',
       structureHeading: 'Dimensional Structure: 3 Dimensions and 1 Fact Table',
+      structureIntro:
+        'Explain in first person your time-intelligence strategy (__PBI_TimeIntelligenceEnabled), total active and inactive relationships in relationships.tmdl, *:1 filter direction, shared dimensions, and any ambiguity or single-direction propagation caveats.',
       colTable: 'Table',
       colType: 'Model Role',
       colKeys: 'Join Keys in relationships.tmdl',
@@ -243,15 +251,15 @@ document.addEventListener('alpine:init', () => {
             {
               name: 'Faturamento_Liquido',
               role: 'visual',
-              feeds: 'Base for Lucro_Liquido_Real and Margem Lucro %',
-              why: 'Calculates true net revenue retained after deducting sales taxes and completed returns.',
+              feeds: 'Base for Lucro_Liquido_Real and Margem Lucro (%)',
+              why: 'I subtracted taxes and completed returns from Faturamento_Bruto to isolate net retained revenue. Note here if TREATAS propagates filters between facts.',
               code: 'Faturamento_Liquido =\n[Faturamento_Bruto] - [Impostos_Vendas] - [Total_Devolucoes]'
             },
             {
               name: 'CMV_Total',
               role: 'helper',
               feeds: 'Subtracted to compute Lucro_Liquido_Real',
-              why: 'Multiplies sold quantities by unit cost from the product dimension table.',
+              why: 'I iterated fVendas with SUMX pulling cost_price via RELATED(dProdutos[cost_price]) across the active *:1 join to preserve exact unit cost per item.',
               code: 'CMV_Total =\nSUMX(\n    fVendas,\n    fVendas[quantity] * RELATED(dProdutos[cost_price])\n)'
             }
           ]
@@ -264,20 +272,20 @@ document.addEventListener('alpine:init', () => {
               name: 'Status_Semaforo',
               role: 'format',
               feeds: 'Dynamic label inside performance KPI card',
-              why: 'Translates target variance into clear executive wording inside the summary card.',
+              why: 'I mapped target variance into plain executive wording so readers do not need to interpret thresholds manually.',
               code: 'Status_Semaforo =\nIF([Margem_Real] >= 0.25, "Margin on target", "Margin below target")'
             },
             {
               name: 'Pedidos_Pendentes',
               role: 'audit',
               feeds: '',
-              why: 'Isolates paid orders that are still waiting for fiscal invoicing or fulfillment.',
+              why: 'I applied EXCEPT between order_id sets in fVendas and fNotasFiscais to flag missing invoices without enabling model-wide bidirectional filtering.',
               code: 'Pedidos_Pendentes =\nCOUNTROWS(EXCEPT(VALUES(fVendas[order_id]), VALUES(fNotasFiscais[order_id])))'
             }
           ]
         }
       ],
-      footerContactTitle: 'Let us talk about data and BI',
+      footerContactTitle: "Let's talk about data and BI",
       copyEmailBtn: 'Copy Email',
       emailCopiedBtn: 'Email copied',
       contactLinkedinBtn: 'Message on LinkedIn',

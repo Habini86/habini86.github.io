@@ -16,7 +16,7 @@
 ## 2. O Contexto, Como Construí e O Que Descobri
 
 - **O Contexto:** as leituras das impressoras eram coletadas em janelas irregulares que variavam de **25 a 55 dias corridos**, distorcendo a comparação entre meses e escondendo se o gasto vinha de papéis externos ou de dados digitais impressos rotineiramente.
-- **Como Construí:** tratei a tabela `Dados_Papeis` no Power Query M, criei a coluna calculada `30D` para normalizar cada ciclo para uma base equivalente de 30 dias, estruturei **30 medidas DAX** organizadas em **5 pastas** dentro de `_medidas.tmdl` e versionei todo o relatório em formato `.pbip` com TMDL e PBIR.
+- **Como Construí:** tratei a tabela `Dados_Papeis` no Power Query M, criei a coluna calculada `30D` para normalizar cada ciclo para uma base equivalente de 30 dias, estruturei **30 medidas DAX** em **5 grupos temáticos** (`6 displayFolders` literais em `_medidas.tmdl`) e versionei todo o relatório em formato `.pbip` com TMDL e PBIR.
 - **O Que Descobri:** consolidei que o **Financeiro Ford** responde por **66%** das **191.695 páginas** e que **99%** de todo o papel sai de impressões enviadas de computadores contra apenas **1%** de cópias físicas. Isso comprova que o custo estimado entre **R$ 5.732** no uso frente e verso e **R$ 11.463** só frente decorre de rotinas digitais convertidas em papel.
 
 ---
@@ -60,18 +60,18 @@
 - **Estrutura do arquivo:** reúne a aba principal `Dados Papeis` com os registros acumulados dos contadores por localidade e intervalo em dias, as abas analíticas `TBD` a `TBD (5)` usadas na apuração exploratória e a aba auxiliar `Localidades`.
 
 ### 5.2. Ingestão e Estrutura Tabular em `./powerbi/Consumo_Papel_Disbrava.pbip`
-- **Power Query M:** ingestão embarcada diretamente em `Dados_Papeis.tmdl` com renomeação de colunas, tipagem explícita e filtro de linhas válidas, dispensando pipeline externo em Python ou Gateway local.
+- **Power Query M:** carga embarcada diretamente em `Dados_Papeis.tmdl` via `Table.FromRows` (39 linhas em 3 setores) com renomeação de colunas, tipagem explícita e filtro de linhas válidas, dispensando pipeline externo em Python ou Gateway local.
 - **Colunas Calculadas DAX em `Dados_Papeis`:** `30D` para normalização proporcional ao intervalo de dias, `Data relátorio (Ano)`, `Mes/Ano` e `AnoMes Ordem` para ordenação cronológica correta.
-- **Relacionamento Temporal:** a coluna `Data relátorio` conecta-se à dimensão automática `LocalDateTable` conforme `definition/relationships.tmdl`:
+- **Relacionamento Temporal:** por ser um modelo diagnóstico de tabela única, mantive o Auto Time Intelligence (`__PBI_TimeIntelligenceEnabled = 1`) com relacionamento único ativo conectando `Dados_Papeis.'Data relátorio'` à dimensão automática `LocalDateTable_e758c7e7-7cb1-4723-a4bd-42646a96f2ac.Date`, conforme `definition/relationships.tmdl`:
 
 ```mermaid
 erDiagram
-    LocalDateTable ||--o{ Dados_Papeis : "Date -> Data relátorio"
+    LocalDateTable_e758c7e7-7cb1-4723-a4bd-42646a96f2ac ||--o{ Dados_Papeis : "Date -> Data relátorio"
 ```
 
 ### 5.3. Catálogo Completo das 30 Medidas DAX em `_medidas.tmdl`
 
-Organizei as **30 medidas** do modelo em **5 grupos** separando métricas de volume, análise de setores e custos, normalização per capita, textos dinâmicos e formatação condicional:
+Organizei as **30 medidas** do modelo em **5 grupos temáticos** na documentação web. No arquivo literal `_medidas.tmdl` há **6 `displayFolders`** porque `Custo Papel Mín` e `% vs Média 30d` ficam em `02 - Visão Geral`, exibidas junto ao grupo `02 - Visão Geral (Setores e Custos)`:
 
 | Medida | Pasta em `_medidas.tmdl` | Papel | O Que Alimenta ou Resolve |
 | :--- | :--- | :--- | :--- |

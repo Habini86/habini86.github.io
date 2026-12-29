@@ -442,6 +442,7 @@ document.addEventListener('alpine:init', () => {
 
     syncDocumentLang() {
       document.documentElement.lang = this.lang === 'en' ? 'en' : 'pt-BR';
+      document.title = this.t.documentTitle || 'Portfólio BI | Habini86';
     },
 
     refreshIcons() {

@@ -8,7 +8,7 @@
 ## 1. Sobre o Negócio e os Dados
 
 - **Quem é a empresa:** a **LH Nautical** é uma rede brasileira de varejo e distribuição de equipamentos náuticos. O catálogo cobre **14 categorias** — entre elas Motores, Eletrônica Náutica, Equipamentos, Velas, Âncoras, Hélices, Coletes Salva-Vidas, Pesca, Acessórios de Convés, Iluminação, Pintura Marítima, Manutenção, Cabos e Segurança — com **12 marcas** como Yamaha Marine, Mercury Marine, Garmin, Raymarine e Volvo Penta.
-- **Como opera:** atende clientes pessoa física e jurídica através do **e-commerce**, que concentra **cerca de 70% da receita bruta**, e de unidades físicas divididas entre **3 lojas** e **3 armazéns regionais**, que respondem pelos **cerca de 30%** restantes no canal de balcão.
+- **Como opera:** atende clientes pessoa física e jurídica através do **e-commerce**, que concentra **70% da receita bruta**, e de vendas de **balcão/POS**, que respondem pelos **30%** restantes. Ambos os canais são operados tanto pelos **3 armazéns regionais** (**50,95%** da receita líquida) quanto pelas **3 lojas físicas** (**49,05%** da receita líquida).
 - **O que há na base:** trabalhei sobre **24 arquivos CSV** exportados do ERP cobrindo **7 anos de 2020 a 2026**. Os dados reúnem **49 mil pedidos**, **810 mil itens vendidos**, **500 produtos em 1.009 variantes**, **2 mil clientes**, **25 fornecedores**, além de pagamentos, notas fiscais, pedidos de compra, recebimentos, estoque e devoluções.
 
 ---
@@ -16,8 +16,8 @@
 ## 2. O Contexto, Como Construí e O Que Descobri
 
 - **O Contexto:** as vendas digitais e de balcão ficavam em tabelas separadas do ERP sem cruzar automaticamente impostos de ICMS e IPI, devoluções concluídas e custo dos produtos vendidos. Sem essa amarração, não havia clareza sobre a margem real por canal e unidade nem visibilidade sobre pedidos pagos que seguiam sem nota fiscal emitida.
-- **Como Construí:** validei o esquema e o volume dos 24 CSVs em Python com DuckDB e PostgreSQL, estruturei a ingestão parametrizada em Power Query M e modelei um **Star Schema com 8 dimensões e 9 tabelas fato** no Power BI. Escrevi medidas DAX para DRE real, prazos ponderados de caixa e auditoria fiscal, versionando todo o projeto no Git em formato `.pbip` com TMDL e PBIR.
-- **O Que Descobri:** consolidei **R$ 1,13 Bi de receita líquida** e **R$ 302,4 Mi de lucro líquido** com margem próxima de **27%**, identificando aceleração acima de **R$ 94 Mi por mês** no quarto trimestre. Na operação fiscal, expus **7.335 pedidos pagos ou confirmados** ainda pendentes de emissão de NF-e frente a **34.365 notas autorizadas**, além de **777 devoluções concluídas**.
+- **Como Construí:** validei o esquema e o volume dos 24 CSVs em Python com DuckDB e PostgreSQL, estruturei a ingestão parametrizada em Power Query M e modelei um **Star Schema com 8 dimensões, 9 tabelas fato e 42 relacionamentos** no Power BI. Escrevi **25 medidas DAX** para DRE real, prazos ponderados de caixa e auditoria fiscal, versionando todo o projeto no Git em formato `.pbip` com TMDL e PBIR.
+- **O Que Descobri:** consolidei **R$ 1,13 Bi de receita líquida** e **R$ 302,42 Mi de lucro líquido** com margem de **26,82%**, identificando forte alta no quarto trimestre acima da **média mensal acumulada dos 7 anos de R$ 94 Mi**. Na operação fiscal, expus **7.335 pedidos pagos ou confirmados** (**17,59%**) ainda pendentes de emissão de NF-e frente a **34.365 pedidos com registro em `fNotasFiscais`**, além de **777 devoluções concluídas**.
 
 ---
 
@@ -25,18 +25,18 @@
 
 ### Página Estratégico
 - **Pergunta principal:** quanto sobra de lucro real, qual canal puxa a receita e existe sazonalidade?
-- **Descoberta:** sobram **R$ 302,4 Mi de lucro líquido** com margem estável perto de **27%** nas 6 unidades. O e-commerce gera cerca de **70%** da receita e a demanda segue forte sazonalidade náutica, com pico no verão em dezembro e janeiro e menor movimento no inverno em julho.
-- **Como analisei:** cruzei receita bruta, ICMS, IPI, devoluções concluídas e CMV na curva mensal e na matriz entre armazéns e lojas físicas.
+- **Descoberta:** o lucro líquido soma **R$ 302,42 Mi** com margem estável de **26,82%** nas 6 unidades. O e-commerce gera **70%** da receita e a demanda acompanha a sazonalidade náutica, com pico no verão entre dezembro e janeiro e menor movimento em julho.
+- **Como analisei:** cruzei receita bruta, ICMS, IPI, devoluções concluídas e CMV na curva mensal acumulada dos 7 anos e na matriz entre armazéns e lojas físicas.
 
 ### Página Operacional
 - **Pergunta principal:** onde estão os gargalos de NF-e, quais dias vendem mais e quem são os clientes mais fiéis?
-- **Descoberta:** quase **18%** dos pedidos pagos ou confirmados seguem sem nota emitida, gargalo que se repete em 2026. As vendas no balcão mantêm constância semanal com picos de quarta, sexta e sábado, e os 10 clientes mais fiéis compram em todas as **14 categorias** com ticket acima de **R$ 36,5 mil**.
-- **Como analisei:** comparei pedidos pagos com notas fiscais autorizadas, medi a média diária presencial por dia da semana e ranqueei clientes por variedade de categorias.
+- **Descoberta:** **17,59%** dos pedidos pagos ou confirmados, somando **7.335 pedidos**, estão sem NF-e emitida, gargalo recorrente até 2026. No balcão, quarta, sexta e sábado lideram o faturamento diário, e os 10 clientes mais fiéis compram nas **14 categorias** com ticket acima de **R$ 36,5 mil**.
+- **Como analisei:** comparei pedidos pagos ou confirmados com notas fiscais emitidas e registradas em `fNotasFiscais`, medi a média diária presencial por dia da semana e ranqueei clientes por variedade de categorias.
 
 ### Página Faturamento
 - **Pergunta principal:** o que mais pesa na DRE, quais categorias lideram e o caixa fecha antes dos fornecedores?
-- **Descoberta:** impostos levam cerca de **21%** da receita bruta, enquanto devoluções ficam abaixo de **1%**. Hélices lideram com **R$ 107 Mi líquidos**, os 6 meios de pagamento se equilibram perto de **17%** cada e o ciclo financeiro fecha com **32 dias de folga no caixa**.
-- **Como analisei:** abri a DRE por unidade, categoria e meio de pagamento e calculei a diferença entre o prazo médio de recebimento em meio dia e o pagamento a fornecedores em 33 dias.
+- **Descoberta:** impostos consomem **21%** da receita bruta, enquanto devoluções concluídas ficam em **0,5%**. Hélices lideram a receita líquida com **R$ 107 Mi** e o ciclo financeiro fecha com **32 dias de folga no caixa**, recebendo em **0,5 dia** e pagando fornecedores em **32,8 dias**.
+- **Como analisei:** abri a DRE por unidade e categoria e calculei a diferença entre o prazo médio de recebimento em **0,5 dia** e o pagamento a fornecedores em **32,8 dias**.
 
 ---
 
@@ -75,7 +75,8 @@ O script [scripts/etl_lh_nautical.py](https://github.com/Habini86/habini86.githu
 
 ### 5.3. Modelagem Dimensional em `./powerbi/lh_nautical.pbip`
 - **Power Query M:** ingestão parametrizada via `CaminhoPasta` e `00_Base_Arquivos` com `Folder.Files` e `Csv.Document` em UTF-8.
-- **Star Schema:** **8 Dimensões** conectadas a **9 Tabelas Fato**, conforme `definition/relationships.tmdl`:
+- **Star Schema e Relacionamentos:** **8 Dimensões** conectadas a **9 Tabelas Fato** (`fRecebimentos` marcada como `IsHidden`), totalizando **42 relacionamentos unidirecionais (`*:1`)** em `definition/relationships.tmdl`: **30 ativos** e **12 inativos** em datas secundárias de `dCalendario[Date]` (`placed_at`, `paid_at`, `expected_delivery_at`, `received_at`, `occurred_at`, `updated_at`), evitando ambiguidade e prontos para `USERELATIONSHIP`. O `Auto Time Intelligence` está desativado (`__PBI_TimeIntelligenceEnabled = 0`) e `dCalendario` cobre **2020–2027** (`2.922` dias) porque `MAX(fPagamentos[paid_at])` alcança `2027-01-01`.
+- **Nota de propagação de filtro unidirecional:** o relacionamento `fPagamentos -> dPedido <- fVendas` não propaga filtro de meio de pagamento para `[Faturamento_Bruto]` sem `TREATAS` (o que repete o total nos 6 meios no visual de rosca atual em vez do mix real de `payments.csv`). Na mesma lógica, `fVendas[channel_traduzido]` não filtra `fDevolucoes`, explicando `70,46% / 29,54%` no donut do relatório frente aos `70,17% / 29,83%` líquidos reais. Em `fVendas.tmdl` há ainda a medida residual `Medida`, fora de `_Medidas.tmdl`.
 
 ```mermaid
 erDiagram
@@ -123,20 +124,20 @@ Organizei as **25 medidas** do modelo em **5 pastas** separando KPIs exibidos di
 
 | Medida | Pasta | Papel | O Que Alimenta ou Resolve |
 | :--- | :--- | :--- | :--- |
-| `Faturamento_Bruto` | `01 - DRE e Margem Real` | Exibida no painel | Base para `Faturamento_Liquido` e `Ticket_Medio` |
-| `Impostos_Vendas` | `01 - DRE e Margem Real` | Exibida no painel | Deduzida em `Faturamento_Liquido` |
-| `Total_Devolucoes` | `01 - DRE e Margem Real` | Exibida no painel | Deduzida em `Faturamento_Liquido` |
-| `Faturamento_Liquido` | `01 - DRE e Margem Real` | Exibida no painel | Base para `Lucro_Liquido_Real` e `Margem Lucro %` |
-| `CMV_Total` | `01 - DRE e Margem Real` | Auxiliar de cálculo | Deduzida para calcular `Lucro_Liquido_Real` |
-| `Lucro_Liquido_Real` | `01 - DRE e Margem Real` | Exibida no painel | Numerador de `Margem Lucro %` |
-| `Margem Lucro %` | `01 - DRE e Margem Real` | Exibida no painel | Rentabilidade líquida sobre vendas |
-| `PMR_Dias` | `02 - Prazos Médios Ponderados — Fluxo de Caixa` | Exibida no painel | Compõe `Diferenca_Fluxo_Caixa_Dias` |
-| `PMPF_Dias` | `02 - Prazos Médios Ponderados — Fluxo de Caixa` | Exibida no painel | Compõe `Diferenca_Fluxo_Caixa_Dias` |
-| `Diferenca_Fluxo_Caixa_Dias` | `02 - Prazos Médios Ponderados — Fluxo de Caixa` | Exibida no painel | Alimenta `Status_Ciclo_Financeiro` e `Cor_Ciclo_Financeiro` |
-| `Media_Vendas_Diaria_Real` | `03 - Operacional POS e Auditoria ERP` | Exibida no painel | Média diária de itens vendidos no período |
-| `Status_Auditoria_ERP` | `03 - Operacional POS e Auditoria ERP` | Apoio analítico | Sinaliza pedidos pagos sem NF-e em tabelas de detalhe |
-| `Valor_Devolucao_Produto` | `04 - Curva de Pareto de Devoluções` | Auxiliar de cálculo | Base para calcular `Pareto_Acumulado_Devolucoes_%` |
-| `Pareto_Acumulado_Devolucoes_%` | `04 - Curva de Pareto de Devoluções` | Apoio analítico | Concentração acumulada de devoluções por produto |
+| `Faturamento_Bruto` | `01 - DRE & Margem Real` | Exibida no painel | Base para `Faturamento_Liquido` e `Ticket_Medio` |
+| `Impostos_Vendas` | `01 - DRE & Margem Real` | Exibida no painel | Deduzida em `Faturamento_Liquido` |
+| `Total_Devolucoes` | `01 - DRE & Margem Real` | Exibida no painel | Deduzida em `Faturamento_Liquido` |
+| `Faturamento_Liquido` | `01 - DRE & Margem Real` | Exibida no painel | Base para `Lucro_Liquido_Real` e `Margem Lucro (%)` |
+| `CMV_Total` | `01 - DRE & Margem Real` | Auxiliar de cálculo | Deduzida para calcular `Lucro_Liquido_Real` |
+| `Lucro_Liquido_Real` | `01 - DRE & Margem Real` | Exibida no painel | Numerador de `Margem Lucro (%)` |
+| `Margem Lucro (%)` | `01 - DRE & Margem Real` | Exibida no painel | Rentabilidade líquida sobre vendas |
+| `PMR_Dias` | `02 - Prazos Médios Ponderados (Fluxo de Caixa)` | Exibida no painel | Compõe `Diferenca_Fluxo_Caixa_Dias` |
+| `PMPF_Dias` | `02 - Prazos Médios Ponderados (Fluxo de Caixa)` | Exibida no painel | Compõe `Diferenca_Fluxo_Caixa_Dias` |
+| `Diferenca_Fluxo_Caixa_Dias` | `02 - Prazos Médios Ponderados (Fluxo de Caixa)` | Exibida no painel | Alimenta `Status_Ciclo_Financeiro` e `Cor_Ciclo_Financeiro` |
+| `Media_Vendas_Diaria_Real` | `03 - Operacional POS & Auditoria ERP` | Exibida no painel | Média diária de itens vendidos no período |
+| `Status_Auditoria_ERP` | `03 - Operacional POS & Auditoria ERP` | Apoio analítico | Sinaliza pedidos pagos sem NF-e em tabelas de detalhe |
+| `Valor_Devolucao_Produto` | `04 - Curva de Pareto (Devoluções)` | Auxiliar de cálculo | Base para calcular `Pareto_Acumulado_Devolucoes_%` |
+| `Pareto_Acumulado_Devolucoes_%` | `04 - Curva de Pareto (Devoluções)` | Apoio analítico | Concentração acumulada de devoluções por produto |
 | `Total_Pedidos` | `05 - Dashboard` | Exibida no painel | Denominador de `Ticket_Medio` |
 | `Ticket_Medio` | `05 - Dashboard` | Exibida no painel | Valor médio bruto por pedido |
 | `Qtd_Itens_Vendidos` | `05 - Dashboard` | Exibida no painel | Volume físico total vendido |
