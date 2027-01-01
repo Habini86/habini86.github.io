@@ -3,11 +3,66 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portfólio BI | Habini86</title>
+  <script src="./assets/js/theme-init.js?v=20270104"></script>
+  <title>Vinicius Zerbini (Habini86) | Analista de Dados, Power BI, SQL e Automação</title>
   <meta
     name="description"
-    content="Portfólio de Business Intelligence e Analytics Engineering de Habini86: dashboards Power BI interativos, projetos .pbip auditáveis, modelagem Star Schema, DAX e bases versionadas."
+    content="Portfólio de Vinicius Zerbini (Habini86): Analista de Dados e BI com projetos auditáveis em Power BI (.pbip), DAX, SQL, Python e automação de processos."
   />
+  <link rel="canonical" href="https://habini86.github.io/" />
+  <!-- Nota: rotas hash (#case/<slug>) compartilham os metadados Open Graph estáticos da raiz no GitHub Pages, pois crawlers sociais ignoram fragmentos #. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://habini86.github.io/" />
+  <meta property="og:site_name" content="Portfólio BI | Habini86" />
+  <meta property="og:title" content="Vinicius Zerbini (Habini86) | Analista de Dados, Power BI, SQL e Automação" />
+  <meta property="og:description" content="Portfólio de Vinicius Zerbini (Habini86): projetos auditáveis em Power BI (.pbip), DAX, SQL, Python e automação de processos." />
+  <meta property="og:image" content="https://habini86.github.io/assets/img/thumbs/01-lh-nautical.jpg" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Vinicius Zerbini (Habini86) | Analista de Dados, Power BI, SQL e Automação" />
+  <meta name="twitter:description" content="Portfólio de Vinicius Zerbini (Habini86): projetos auditáveis em Power BI (.pbip), DAX, SQL, Python e automação de processos." />
+  <meta name="twitter:image" content="https://habini86.github.io/assets/img/thumbs/01-lh-nautical.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://habini86.github.io/#person",
+        "name": "Vinicius Zerbini",
+        "alternateName": "Habini86",
+        "jobTitle": "Analista de Dados e BI",
+        "email": "mailto:vinicius11234585@gmail.com",
+        "url": "https://habini86.github.io/",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Palmas",
+          "addressRegion": "TO",
+          "addressCountry": "BR"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Instituto Federal do Tocantins (IFTO)"
+        },
+        "sameAs": [
+          "https://github.com/Habini86",
+          "https://www.linkedin.com/in/vinicius-zerbini"
+        ]
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "https://habini86.github.io/#profilepage",
+        "url": "https://habini86.github.io/",
+        "name": "Portfólio BI | Habini86 — Vinicius Zerbini",
+        "mainEntity": {
+          "@id": "https://habini86.github.io/#person"
+        },
+        "inLanguage": ["pt-BR", "en"]
+      }
+    ]
+  }
+  </script>
   <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg?v=20261223" />
   <link rel="apple-touch-icon" href="./assets/img/favicon.png?v=20261223" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -16,13 +71,13 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./assets/css/style.css?v=20261229" />
+  <link rel="stylesheet" href="./assets/css/style.css?v=20270104" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="./assets/js/tailwind.config.js?v=20261229"></script>
+  <script src="./assets/js/tailwind.config.js?v=20270104"></script>
   <script defer src="https://unpkg.com/lucide@1.89.0/dist/umd/lucide.min.js"></script>
-  <script defer src="./assets/js/projects-data.js?v=20261229"></script>
-  <script defer src="./assets/js/analytics.js?v=20261229"></script>
-  <script defer src="./assets/js/app.js?v=20261229"></script>
+  <script defer src="./assets/js/projects-data.js?v=20270104"></script>
+  <script defer src="./assets/js/analytics.js?v=20270104"></script>
+  <script defer src="./assets/js/app.js?v=20270104"></script>
   <script defer src="https://unpkg.com/alpinejs@3.17.6/dist/cdn.min.js"></script>
 </head>
 <body class="bg-canvas text-ink font-sans min-h-screen flex flex-col antialiased transition-colors duration-200" x-data="portfolioApp" x-cloak>
@@ -33,10 +88,11 @@
   >
     Pular para o conteúdo principal
   </a>
+  <div class="sr-only" role="status" aria-live="polite" aria-atomic="true" x-text="liveAnnouncement"></div>
 
   <!-- Header -->
   <header class="sticky top-0 z-30 border-b border-subtle bg-header-bg backdrop-blur">
-    <div class="site-container min-h-[4rem] flex flex-wrap items-center justify-between gap-2 sm:gap-4 py-1 sm:py-0">
+    <div class="site-container min-h-[4rem] flex items-center justify-between gap-2 sm:gap-4 py-1 sm:py-0">
       <a
         href="#main-content"
         @click.prevent="goHome()"
@@ -45,6 +101,8 @@
         <img
           src="./assets/img/favicon.svg?v=20261223"
           alt="Habini86"
+          width="36"
+          height="36"
           class="h-8 w-8 sm:h-9 sm:w-9 shrink-0"
         />
         <span class="font-display font-bold tracking-tight text-sm sm:text-base">
@@ -54,7 +112,18 @@
         </span>
       </a>
 
-      <nav class="flex items-center gap-1 sm:gap-2.5 shrink-0" :aria-label="t.navAria" aria-label="Links principais">
+      <nav class="hidden lg:flex items-center gap-0.5 xl:gap-1" :aria-label="t.navSectionsAria" aria-label="Navegação das seções">
+        <template x-for="item in navAnchors" :key="'desktop-nav-' + item.id">
+          <a
+            :href="'#' + item.id"
+            @click.prevent="navigateToSection(item.id)"
+            class="touch-target inline-flex items-center px-2 xl:px-3 py-1.5 rounded-lg text-sm font-medium text-ink-secondary hover:text-ink hover:bg-surface transition-colors whitespace-nowrap"
+            x-text="item.label"
+          ></a>
+        </template>
+      </nav>
+
+      <nav class="flex items-center gap-1 sm:gap-1.5 xl:gap-2 shrink-0" :aria-label="t.navAria" aria-label="Links principais">
         <a
           x-show="isValidLink(profile.githubUrl)"
           :href="profile.githubUrl"
@@ -63,12 +132,12 @@
           @click="trackEvent('open_github')"
           target="_blank"
           rel="noopener noreferrer"
-          class="touch-target inline-flex items-center justify-center gap-1.5 px-2 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-ink-secondary bg-surface border border-subtle hover:border-accent-amber hover:text-ink transition-colors whitespace-nowrap"
+          class="touch-target hidden sm:inline-flex items-center justify-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-ink-secondary bg-surface border border-subtle hover:border-accent-amber hover:text-ink transition-colors whitespace-nowrap"
         >
           <svg class="w-4 h-4 text-current shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
           </svg>
-          <span class="hidden sm:inline" x-text="t.navGithub">GitHub</span>
+          <span class="hidden xl:inline" x-text="t.navGithub">GitHub</span>
         </a>
 
         <a
@@ -79,18 +148,18 @@
           @click="trackEvent('open_linkedin')"
           target="_blank"
           rel="noopener noreferrer"
-          class="touch-target inline-flex items-center justify-center gap-1.5 px-2 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-ink-secondary bg-surface border border-subtle hover:border-accent-amber hover:text-ink transition-colors whitespace-nowrap"
+          class="touch-target hidden sm:inline-flex items-center justify-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-ink-secondary bg-surface border border-subtle hover:border-accent-amber hover:text-ink transition-colors whitespace-nowrap"
         >
           <svg class="w-4 h-4 text-[#0A66C2] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
           </svg>
-          <span class="hidden sm:inline" x-text="t.navLinkedin">LinkedIn</span>
+          <span class="hidden xl:inline" x-text="t.navLinkedin">LinkedIn</span>
         </a>
 
         <button
           type="button"
           @click="toggleTheme()"
-          class="touch-target inline-flex items-center justify-center gap-1.5 px-2 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-ink bg-surface border border-subtle hover:border-accent-amber hover:text-accent-link transition-colors whitespace-nowrap"
+          class="touch-target inline-flex items-center justify-center gap-1.5 px-2 sm:px-2.5 xl:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-ink bg-surface border border-subtle hover:border-accent-amber hover:text-accent-link transition-colors whitespace-nowrap"
           :aria-label="theme === 'dark' ? t.themeToLightAria : t.themeToDarkAria"
           :title="theme === 'dark' ? t.themeToLightAria : t.themeToDarkAria"
         >
@@ -100,7 +169,7 @@
           <span x-show="theme === 'light'" class="inline-flex text-accent-link">
             <i data-lucide="moon" class="w-4 h-4"></i>
           </span>
-          <span class="hidden md:inline" x-text="theme === 'dark' ? t.themeToggleLight : t.themeToggleDark">Claro</span>
+          <span class="hidden xl:inline" x-text="theme === 'dark' ? t.themeToggleLight : t.themeToggleDark">Claro</span>
         </button>
 
         <button
@@ -117,30 +186,233 @@
             <span :class="lang === 'en' ? 'text-accent-link font-bold' : 'text-ink-secondary font-medium'">EN</span>
           </span>
         </button>
+
+        <button
+          id="mobile-menu-toggle"
+          type="button"
+          @click="toggleMobileMenu()"
+          :aria-expanded="mobileMenuOpen"
+          aria-controls="mobile-nav-drawer"
+          :aria-label="mobileMenuOpen ? t.navMenuCloseAria : t.navMenuOpenAria"
+          :title="mobileMenuOpen ? t.navMenuCloseAria : t.navMenuOpenAria"
+          class="touch-target lg:hidden inline-flex items-center justify-center px-2 py-1.5 rounded-lg text-ink bg-surface border border-subtle hover:border-accent-amber hover:text-accent-link transition-colors shrink-0"
+        >
+          <span x-show="!mobileMenuOpen" class="inline-flex">
+            <i data-lucide="menu" class="w-4 h-4"></i>
+          </span>
+          <span x-show="mobileMenuOpen" class="inline-flex">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </span>
+        </button>
       </nav>
     </div>
+
+    <!-- Drawer de navegação mobile/tablet -->
+    <nav
+      id="mobile-nav-drawer"
+      x-show="mobileMenuOpen"
+      x-transition:enter="transition ease-out duration-150"
+      x-transition:enter-start="opacity-0 -translate-y-2"
+      x-transition:enter-end="opacity-100 translate-y-0"
+      x-transition:leave="transition ease-in duration-100"
+      x-transition:leave-start="opacity-100 translate-y-0"
+      x-transition:leave-end="opacity-0 -translate-y-2"
+      :aria-label="t.navSectionsAria"
+      aria-label="Navegação das seções"
+      class="lg:hidden border-t border-subtle bg-surface"
+    >
+      <div class="site-container py-3 flex flex-col gap-1.5">
+        <template x-for="item in navAnchors" :key="'mobile-nav-' + item.id">
+          <a
+            :href="'#' + item.id"
+            @click.prevent="navigateToSection(item.id)"
+            class="touch-target flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-ink bg-canvas border border-subtle hover:border-accent-amber hover:text-accent-link transition-colors"
+          >
+            <span x-text="item.label"></span>
+            <i data-lucide="arrow-right" class="w-4 h-4 text-accent-link shrink-0"></i>
+          </a>
+        </template>
+
+        <div class="grid grid-cols-2 gap-2 pt-2 mt-1 border-t border-subtle sm:hidden">
+          <a
+            x-show="isValidLink(profile.githubUrl)"
+            :href="profile.githubUrl"
+            @click="trackEvent('open_github'); closeMobileMenu(false)"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="touch-target inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-ink-secondary bg-canvas border border-subtle hover:border-accent-amber hover:text-ink transition-colors"
+          >
+            <svg class="w-4 h-4 text-current shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+            </svg>
+            <span x-text="t.navGithub">GitHub</span>
+          </a>
+
+          <a
+            x-show="isValidLink(profile.linkedinUrl)"
+            :href="profile.linkedinUrl"
+            @click="trackEvent('open_linkedin'); closeMobileMenu(false)"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="touch-target inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-ink-secondary bg-canvas border border-subtle hover:border-accent-amber hover:text-ink transition-colors"
+          >
+            <svg class="w-4 h-4 text-[#0A66C2] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+            </svg>
+            <span x-text="t.navLinkedin">LinkedIn</span>
+          </a>
+        </div>
+      </div>
+    </nav>
   </header>
 
   <!-- Main -->
   <main id="main-content" class="flex-1 site-container py-4 sm:py-6 space-y-8">
     <!-- Visão Inicial (Home): Hero + Catálogo Dinâmico de Projetos -->
     <div x-show="currentView === 'home'" class="space-y-10">
-      <!-- Hero editorial focado em valor de negócio -->
-      <section class="space-y-4 border-b border-subtle pb-8 sm:pb-10">
-        <p class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-accent-surface border border-accent-border text-accent-link font-mono type-badge">
-          <i data-lucide="layers" class="w-3.5 h-3.5"></i>
-          <span x-text="t.heroEyebrow">Vinicius Zerbini • Business Intelligence e Dados</span>
-        </p>
-        <h1 class="type-display font-display text-ink max-w-4xl" x-text="t.heroTitle">
-          Transformo dados complexos em decisões claras de negócio.
-        </h1>
-        <p class="type-lead prose-measure text-ink-secondary" x-text="t.heroSubtitle">
-          Estruturo bases de dados, modelo indicadores em Power BI e construo painéis para decisões operacionais e executivas. Em cada projeto, apresento os números encontrados e a documentação técnica do modelo.
-        </p>
+      <!-- Hero executivo focado em valor de negócio e triagem rápida -->
+      <section class="hero-backdrop space-y-6 border-b border-subtle pb-8 sm:pb-10">
+        <div class="space-y-4">
+          <p class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-md bg-accent-surface border border-accent-border text-accent-link font-mono type-badge">
+            <i data-lucide="layers" class="w-3.5 h-3.5 shrink-0"></i>
+            <span x-text="profileRole || t.heroEyebrow">Analista de Dados &amp; BI | SQL, Power BI, Python &amp; Automação</span>
+          </p>
+
+          <h1 id="home-heading" tabindex="-1" class="type-display font-display text-ink max-w-4xl focus:outline-none" x-text="t.heroTitle">
+            Transformo dados complexos em decisões claras de negócio.
+          </h1>
+
+          <p class="type-lead prose-measure text-ink-secondary" x-text="t.heroSubtitle">
+            Estruturo bases de dados, modelo indicadores em Power BI e construo painéis para decisões operacionais e executivas. Em cada projeto, apresento os números encontrados e a documentação técnica do modelo.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-2 type-meta text-ink-secondary">
+            <span class="inline-flex items-center gap-1.5">
+              <i data-lucide="map-pin" class="w-4 h-4 text-accent-link shrink-0"></i>
+              <span x-text="profileLocation">Palmas, TO — Remoto, Híbrido ou Presencial</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <i data-lucide="graduation-cap" class="w-4 h-4 text-accent-link shrink-0"></i>
+              <span x-text="profileEducationBadge">Tecnólogo em ADS — IFTO (Concluído)</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- 3 indicadores de impacto auditados para leitura em 15s -->
+        <div x-show="profileHighlights.length > 0" class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+          <template x-for="item in profileHighlights" :key="item.label">
+            <div class="rounded-xl border border-subtle bg-surface px-4 py-3.5 flex flex-col gap-0.5 min-w-0">
+              <span
+                class="font-display text-xl sm:text-2xl font-bold tracking-tight tabular-kpi"
+                :class="kpiAccentClass(item.accent)"
+                x-text="item.value"
+              ></span>
+              <span class="type-meta text-ink-secondary" x-text="item.label"></span>
+            </div>
+          </template>
+        </div>
+
+        <!-- CTAs principais + download de CV com trava anti-404 -->
+        <div class="flex flex-wrap items-center gap-2.5 pt-1 relative">
+          <button
+            type="button"
+            @click="navigateToSection('projetos')"
+            class="touch-target btn-tactile inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-sm font-bold bg-accent-cta text-on-yellow hover:bg-accent-cta-hover shadow-sm"
+          >
+            <i data-lucide="folder-kanban" class="w-4 h-4 shrink-0"></i>
+            <span x-text="t.heroCtaProjects">Ver Projetos</span>
+          </button>
+
+          <div class="relative" @click.outside="closeCvMenu(false)">
+            <button
+              id="cv-menu-toggle"
+              type="button"
+              @click="toggleCvMenu()"
+              :aria-expanded="cvMenuOpen"
+              aria-controls="cv-menu-panel"
+              class="touch-target btn-tactile inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold bg-surface border border-subtle text-ink hover:border-accent-amber hover:text-accent-link transition-colors"
+            >
+              <i data-lucide="file-down" class="w-4 h-4 text-accent-link shrink-0"></i>
+              <span x-text="cvChecking ? t.cvCheckingLabel : t.heroCtaCv">Baixar CV (PDF)</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-ink-muted transition-transform shrink-0" :class="cvMenuOpen ? 'rotate-180' : ''"></i>
+            </button>
+
+            <div
+              id="cv-menu-panel"
+              x-show="cvMenuOpen"
+              x-transition:enter="transition ease-out duration-150"
+              x-transition:enter-start="opacity-0 -translate-y-1"
+              x-transition:enter-end="opacity-100 translate-y-0"
+              x-transition:leave="transition ease-in duration-100"
+              x-transition:leave-start="opacity-100 translate-y-0"
+              x-transition:leave-end="opacity-0 -translate-y-1"
+              class="absolute left-0 mt-2 w-72 max-w-[calc(100vw-2rem)] z-20 rounded-xl border border-subtle bg-elevated shadow-xl p-2 space-y-1"
+            >
+              <p class="px-2.5 py-1 type-badge font-mono text-ink-muted" x-text="t.cvMenuTitle">Escolha o foco do currículo:</p>
+              <template x-for="opt in cvOptions" :key="opt.id">
+                <button
+                  type="button"
+                  :disabled="cvChecking"
+                  @click="handleCvDownload(opt)"
+                  class="w-full touch-target text-left rounded-lg px-3 py-2.5 hover:bg-surface border border-transparent hover:border-accent-border transition-colors flex flex-col gap-0.5 disabled:opacity-60"
+                >
+                  <span class="type-meta font-semibold text-ink inline-flex items-center justify-between gap-2">
+                    <span x-text="opt.label"></span>
+                    <i data-lucide="download" class="w-3.5 h-3.5 text-accent-link shrink-0"></i>
+                  </span>
+                  <span class="text-xs text-ink-secondary" x-text="opt.desc"></span>
+                </button>
+              </template>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            @click="navigateToSection('contato')"
+            class="touch-target inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium bg-transparent border border-subtle text-ink-secondary hover:border-accent-amber hover:text-ink transition-colors"
+          >
+            <i data-lucide="mail" class="w-4 h-4 text-accent-link shrink-0"></i>
+            <span x-text="t.heroCtaContact">Falar Comigo</span>
+          </button>
+        </div>
+
+        <!-- Feedback elegante anti-404 caso PDFs ainda não estejam em ./assets/cv/ -->
+        <div
+          x-show="cvFeedback"
+          x-transition
+          role="status"
+          class="rounded-xl border p-4 space-y-3"
+          :class="cvFeedback && cvFeedback.type === 'unavailable' ? 'border-accent-border bg-accent-surface' : 'border-subtle bg-surface'"
+        >
+          <div class="space-y-1">
+            <p x-show="cvFeedback && cvFeedback.title" class="type-meta font-semibold text-ink" x-text="cvFeedback ? cvFeedback.title : ''"></p>
+            <p class="type-meta text-ink-secondary" x-text="cvFeedback ? cvFeedback.text : ''"></p>
+          </div>
+          <div x-show="cvFeedback && cvFeedback.type === 'unavailable'" class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              @click="openContactForHiring()"
+              class="touch-target btn-tactile inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg type-meta font-semibold bg-accent-cta text-on-yellow hover:bg-accent-cta-hover"
+            >
+              <i data-lucide="send" class="w-3.5 h-3.5"></i>
+              <span x-text="t.cvUnavailableContactBtn">Ir para Contato Guiado</span>
+            </button>
+            <a
+              x-show="isValidLink(profile.linkedinUrl)"
+              :href="profile.linkedinUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="touch-target inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg type-meta font-medium bg-canvas border border-subtle text-ink hover:border-accent-amber"
+            >
+              <i data-lucide="external-link" class="w-3.5 h-3.5 text-accent-link"></i>
+              <span x-text="t.cvUnavailableLinkedinBtn">Abrir LinkedIn</span>
+            </a>
+          </div>
+        </div>
       </section>
 
-      <!-- Catálogo dinâmico de projetos -->
-      <section id="catalogo-projetos" class="space-y-5" :aria-label="t.catalogAria" aria-label="Catálogo de projetos">
+      <!-- Catálogo dinâmico multi-disciplina de projetos -->
+      <section id="projetos" class="lazy-section lazy-section--catalog space-y-5 scroll-mt-20" :aria-label="t.catalogAria" aria-label="Catálogo de projetos">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2.5">
             <i data-lucide="folder-kanban" class="w-5 h-5 text-accent-link"></i>
@@ -152,12 +424,38 @@
           ></span>
         </div>
 
-        <div class="projects-grid">
-          <template x-for="(project, index) in projects" :key="project.id">
+        <!-- Barra de filtros: só renderiza quando houver >= 2 trilhas publicadas -->
+        <div
+          id="track-filter-bar"
+          x-show="availableTracks.length > 1"
+          role="group"
+          :aria-label="t.filterTracksAria"
+          class="flex flex-wrap items-center gap-2"
+        >
+          <template x-for="tr in availableTracks" :key="tr.id">
             <button
               type="button"
-              @click="openProject(index)"
-              class="group rounded-xl border border-subtle bg-surface hover:border-accent-amber hover:bg-elevated p-5 sm:p-6 text-left transition-all project-card-sync"
+              :id="'track-filter-' + tr.id"
+              @click="selectTrack(tr.id)"
+              :aria-pressed="activeTrack === tr.id"
+              :class="activeTrack === tr.id ? 'bg-accent-cta text-on-yellow border-accent-amber font-bold' : 'bg-surface text-ink-secondary border-subtle hover:border-accent-amber hover:text-ink font-medium'"
+              class="touch-target px-3.5 py-1.5 rounded-lg type-meta border transition-colors inline-flex items-center gap-1.5"
+            >
+              <span x-text="tr.label"></span>
+              <span class="font-mono text-xs opacity-75" x-text="'(' + tr.count + ')'"></span>
+            </button>
+          </template>
+        </div>
+
+        <div class="projects-grid">
+          <template x-for="(project, index) in filteredProjects" :key="project.id">
+            <a
+              :id="'project-card-' + index"
+              :href="projectHref(project)"
+              @click="handleProjectCardClick($event, project)"
+              data-reveal
+              :style="'--stagger:' + index"
+              class="group card-interactive rounded-xl border border-subtle bg-surface hover:border-accent-amber hover:bg-elevated p-5 sm:p-6 text-left project-card-sync block"
             >
               <div
                 x-show="isValidLink(project.thumbPath)"
@@ -166,10 +464,19 @@
                 <img
                   :src="project.thumbPath"
                   :alt="projectTabLabel(project)"
+                  width="1280"
+                  height="720"
                   loading="lazy"
                   decoding="async"
                   class="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-300"
                 />
+              </div>
+              <div
+                x-show="!isValidLink(project.thumbPath)"
+                class="aspect-video w-full rounded-lg border border-subtle bg-canvas flex flex-col items-center justify-center p-4 text-center gap-2"
+              >
+                <i :data-lucide="project.track === 'automation' ? 'workflow' : project.track === 'sql' ? 'database' : 'code-2'" class="w-7 h-7 text-accent-link"></i>
+                <span class="type-badge font-mono text-ink-muted" x-text="projectCategory(project)"></span>
               </div>
               <span
                 class="card-badge inline-block type-badge font-mono text-accent-link"
@@ -181,34 +488,364 @@
                 x-text="projectSummary(project)"
                 class="type-body text-ink-secondary"
               ></p>
-              <div
-                x-show="Array.isArray(project.tools) && project.tools.length > 0"
-                class="flex flex-wrap gap-1.5 pt-1"
-              >
-                <template x-for="tool in project.tools" :key="project.id + '-tool-' + tool">
-                  <span
-                    class="px-2 py-0.5 rounded-md text-xs font-mono bg-canvas text-ink-secondary border border-subtle"
-                    x-text="tool"
-                  ></span>
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 type-meta pt-1">
+                <template x-if="projectImpactDelta(project)">
+                  <div class="metric-delta">
+                    <span class="metric-delta__before" x-text="projectImpactDelta(project).before"></span>
+                    <span class="metric-delta__arrow" aria-hidden="true">→</span>
+                    <span class="metric-delta__after" x-text="projectImpactDelta(project).after"></span>
+                  </div>
+                </template>
+                <template x-if="!projectImpactDelta(project)">
+                  <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                    <template x-for="kpi in projectPreviewKpis(project)" :key="project.id + '-' + kpi.label">
+                      <span class="inline-flex items-baseline gap-1.5">
+                        <strong class="font-display font-bold tabular-kpi" :class="kpiAccentClass(kpi.accent)" x-text="kpi.value"></strong>
+                        <span class="text-ink-muted" x-text="kpi.label"></span>
+                      </span>
+                    </template>
+                  </div>
                 </template>
               </div>
 
-              <div class="card-footer-sync flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-subtle">
-                <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 type-meta">
-                  <template x-for="kpi in projectPreviewKpis(project)" :key="project.id + '-' + kpi.label">
-                    <span class="inline-flex items-baseline gap-1.5">
-                      <strong class="font-display font-bold tabular-kpi" :class="kpiAccentClass(kpi.accent)" x-text="kpi.value"></strong>
-                      <span class="text-ink-muted" x-text="kpi.label"></span>
-                    </span>
+              <div class="card-footer-sync flex flex-col gap-3 pt-4 border-t border-subtle">
+                <div
+                  x-show="Array.isArray(project.tools) && project.tools.length > 0"
+                  class="flex flex-wrap gap-1.5"
+                >
+                  <template x-for="tool in project.tools" :key="project.id + '-tool-' + tool">
+                    <span
+                      class="px-2 py-0.5 rounded-md text-xs font-mono bg-canvas text-ink-secondary border border-subtle"
+                      x-text="tool"
+                    ></span>
                   </template>
                 </div>
-                <span class="shrink-0 inline-flex items-center gap-1.5 type-meta font-semibold text-accent-link group-hover:text-accent-link-hover">
+                <span class="inline-flex items-center justify-between w-full type-meta font-semibold text-accent-link group-hover:text-accent-link-hover">
                   <span x-text="t.goToProjectBtn">Abrir case</span>
-                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  <i data-lucide="arrow-right" class="card-arrow w-4 h-4 shrink-0"></i>
                 </span>
               </div>
-            </button>
+            </a>
           </template>
+        </div>
+      </section>
+
+      <!-- Seção C: Painel Interativo de Competências (WAI-ARIA radiogroup) -->
+      <section id="competencias" class="lazy-section lazy-section--skills space-y-5 pt-4 border-t border-subtle scroll-mt-20">
+        <div class="space-y-2">
+          <div class="flex items-center gap-2.5">
+            <i data-lucide="cpu" class="w-5 h-5 text-accent-link"></i>
+            <h2 class="type-h2 font-display text-ink" x-text="t.skillsLabel">Competências e Evidências</h2>
+          </div>
+          <p class="type-body text-ink-secondary prose-measure" x-text="t.skillsSubtitle"></p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start">
+          <!-- Lista interativa de teclas agrupadas em 4 trilhas -->
+          <div
+            role="radiogroup"
+            :aria-label="t.skillsGridAria"
+            class="lg:col-span-7 rounded-xl border border-subtle bg-surface p-4 sm:p-5 divide-y divide-subtle"
+          >
+            <template x-for="group in skillGroups" :key="group.id">
+              <div class="py-4 first:pt-1 last:pb-1 space-y-2.5">
+                <h3 class="type-badge font-mono text-ink-muted" x-text="group.label"></h3>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                  <template x-for="skill in group.items" :key="skill.id">
+                    <button
+                      type="button"
+                      role="radio"
+                      :id="'skill-key-' + skill.id"
+                      :aria-checked="activeSkillId === skill.id"
+                      :tabindex="activeSkillId === skill.id ? 0 : -1"
+                      @click="selectSkill(skill.id, true)"
+                      @keydown="handleSkillKeydown($event, skill.id)"
+                      class="skill-key touch-target px-3 py-2.5 text-left flex flex-col justify-between gap-1 min-w-0"
+                    >
+                      <span class="font-mono text-[11px] opacity-75" x-text="skill.short"></span>
+                      <span class="text-xs sm:text-sm font-semibold leading-tight break-words" x-text="skill.name"></span>
+                    </button>
+                  </template>
+                </div>
+              </div>
+            </template>
+            <p class="pt-3 text-xs font-mono text-ink-muted" x-text="t.skillsKeyboardHint"></p>
+          </div>
+
+          <!-- Painel sticky de detalhe com evidências clicáveis -->
+          <div
+            x-show="activeSkill"
+            aria-live="polite"
+            class="lg:col-span-5 lg:sticky lg:top-24 rounded-xl border border-subtle border-t-2 border-t-accent-amber bg-surface p-5 sm:p-6 space-y-4 min-w-0"
+          >
+            <div class="space-y-1 border-b border-subtle pb-3">
+              <span class="type-badge font-mono text-accent-link" x-text="activeSkill ? activeSkill.context : ''"></span>
+              <h3 class="type-h3 font-display text-ink" x-text="activeSkill ? activeSkill.name : ''"></h3>
+            </div>
+            <p class="type-body text-ink-secondary" x-text="activeSkill ? activeSkill.summary : ''"></p>
+            <div class="space-y-2" x-show="activeSkill && activeSkill.deliverables.length > 0">
+              <p class="type-badge font-mono text-ink-muted" x-text="t.skillsDeliverablesLabel">Entregas reais</p>
+              <ul class="space-y-1.5 text-sm text-ink-secondary">
+                <template x-for="item in (activeSkill ? activeSkill.deliverables : [])" :key="item">
+                  <li class="flex items-start gap-2">
+                    <span class="mt-2 h-1.5 w-1.5 rounded-full bg-accent-amber shrink-0" aria-hidden="true"></span>
+                    <span x-text="item"></span>
+                  </li>
+                </template>
+              </ul>
+            </div>
+            <div class="pt-3 border-t border-subtle space-y-2" x-show="activeSkill && activeSkill.evidences.length > 0">
+              <p class="type-badge font-mono text-ink-muted" x-text="t.skillsEvidenceLabel">Ver evidência</p>
+              <div class="flex flex-wrap gap-2">
+                <template x-for="ev in (activeSkill ? activeSkill.evidences : [])" :key="ev.type + '-' + ev.target">
+                  <button
+                    type="button"
+                    @click="openSkillEvidence(ev)"
+                    class="touch-target btn-tactile inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg type-meta font-semibold bg-accent-surface text-accent-link border border-accent-border hover:border-accent-amber transition-colors"
+                  >
+                    <i :data-lucide="ev.type === 'case' ? 'folder-open' : 'briefcase'" class="w-3.5 h-3.5 shrink-0"></i>
+                    <span x-text="ev.label"></span>
+                  </button>
+                </template>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Seção D1: Trajetória Profissional, Formação e Certificações -->
+      <section id="trajetoria" class="lazy-section lazy-section--timeline space-y-6 pt-4 border-t border-subtle scroll-mt-20">
+        <div class="space-y-2">
+          <div class="flex items-center gap-2.5">
+            <i data-lucide="briefcase" class="w-5 h-5 text-accent-link"></i>
+            <h2 class="type-h2 font-display text-ink" x-text="t.trajectoryLabel">Trajetória Profissional</h2>
+          </div>
+          <p class="type-body text-ink-secondary prose-measure" x-text="t.trajectorySubtitle"></p>
+        </div>
+
+        <ol class="timeline-list">
+          <template x-for="exp in experienceList" :key="exp.id">
+            <li
+              :id="exp.id"
+              tabindex="-1"
+              class="timeline-item scroll-mt-24 focus:outline-none"
+              :class="exp.current ? 'timeline-item--current' : ''"
+            >
+              <article class="rounded-xl border border-subtle bg-surface p-5 sm:p-6 space-y-3 min-w-0">
+                <div class="flex flex-wrap items-start justify-between gap-2">
+                  <div class="space-y-1 min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="font-display font-bold text-base sm:text-lg text-ink" x-text="exp.company"></span>
+                      <span
+                        x-show="exp.current"
+                        class="px-2 py-0.5 rounded-md type-badge font-mono bg-accent-cta text-on-yellow"
+                        x-text="t.trajectoryCurrentBadge"
+                      >Atual</span>
+                    </div>
+                    <h3 class="type-h4 font-display text-accent-link" x-text="exp.role"></h3>
+                  </div>
+                  <div class="type-meta font-mono text-ink-muted sm:text-right shrink-0">
+                    <p x-text="exp.period"></p>
+                    <p class="text-xs" x-text="exp.location"></p>
+                  </div>
+                </div>
+
+                <div x-show="exp.impactDelta" class="pt-1">
+                  <div class="metric-delta" x-show="exp.impactDelta">
+                    <span class="metric-delta__before" x-text="exp.impactDelta ? exp.impactDelta.before : ''"></span>
+                    <span class="metric-delta__arrow" aria-hidden="true">→</span>
+                    <span class="metric-delta__after" x-text="exp.impactDelta ? exp.impactDelta.after : ''"></span>
+                  </div>
+                </div>
+
+                <p class="type-body text-ink-secondary" x-text="exp.summary"></p>
+
+                <p
+                  x-show="exp.progression"
+                  class="rounded-lg border-l-4 border-l-accent-amber bg-accent-surface px-3.5 py-2.5 type-meta text-ink"
+                  x-text="exp.progression"
+                ></p>
+
+                <details class="timeline-details" :open="exp.current || exp.id === 'exp-disbrava'">
+                  <summary class="touch-target inline-flex items-center gap-1.5 type-meta font-semibold text-accent-link hover:text-accent-link-hover">
+                    <span class="timeline-details__chevron inline-block" aria-hidden="true">▸</span>
+                    <span x-text="t.trajectoryDetailsToggle">Ver atividades e entregas</span>
+                  </summary>
+                  <ul class="mt-3 space-y-2 text-sm text-ink-secondary">
+                    <template x-for="b in exp.bullets" :key="b">
+                      <li class="flex items-start gap-2">
+                        <span class="mt-2 h-1.5 w-1.5 rounded-full bg-accent-amber shrink-0" aria-hidden="true"></span>
+                        <span x-text="b"></span>
+                      </li>
+                    </template>
+                  </ul>
+                </details>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-subtle">
+                  <div class="flex flex-wrap gap-1.5">
+                    <template x-for="tool in exp.tools" :key="exp.id + '-' + tool">
+                      <span class="px-2 py-0.5 rounded-md text-xs font-mono bg-canvas text-ink-secondary border border-subtle" x-text="tool"></span>
+                    </template>
+                  </div>
+                  <button
+                    x-show="exp.relatedCaseSlug"
+                    type="button"
+                    @click="openProjectBySlug(exp.relatedCaseSlug)"
+                    class="touch-target inline-flex items-center gap-1.5 type-meta font-semibold text-accent-link hover:text-accent-link-hover shrink-0"
+                  >
+                    <span x-text="t.trajectoryCaseLinkBtn">Ver case relacionado</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </article>
+            </li>
+          </template>
+        </ol>
+
+        <!-- Formação Acadêmica e Certificações -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 pt-2">
+          <div class="lg:col-span-7 space-y-3">
+            <div class="flex items-center gap-2">
+              <i data-lucide="graduation-cap" class="w-5 h-5 text-accent-link"></i>
+              <h3 class="type-h3 font-display text-ink" x-text="t.educationTitle">Formação Acadêmica</h3>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <template x-for="edu in educationList" :key="edu.degree">
+                <article class="rounded-xl border border-subtle bg-surface p-4 space-y-1.5 min-w-0">
+                  <p class="type-badge font-mono text-accent-link" x-text="edu.period"></p>
+                  <h4 class="type-h4 font-display text-ink" x-text="edu.degree"></h4>
+                  <p class="type-meta text-ink-secondary" x-text="edu.institution"></p>
+                </article>
+              </template>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-3">
+            <div class="flex items-center gap-2">
+              <i data-lucide="award" class="w-5 h-5 text-accent-link"></i>
+              <h3 class="type-h3 font-display text-ink" x-text="t.certificationsTitle">Certificações</h3>
+            </div>
+            <div class="rounded-xl border border-subtle bg-surface divide-y divide-subtle">
+              <template x-for="cert in certificationList" :key="cert.name">
+                <div class="px-4 py-3 flex items-center justify-between gap-2 min-w-0">
+                  <span class="type-meta font-semibold text-ink" x-text="cert.name"></span>
+                  <span class="text-xs font-mono text-ink-muted shrink-0" x-text="cert.issuer"></span>
+                </div>
+              </template>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Seção D2: Contato Guiado Resiliente -->
+      <section id="contato" class="lazy-section lazy-section--contact space-y-5 pt-4 border-t border-subtle scroll-mt-20">
+        <div class="space-y-2">
+          <div class="flex items-center gap-2.5">
+            <i data-lucide="send" class="w-5 h-5 text-accent-link"></i>
+            <h2 class="type-h2 font-display text-ink" x-text="t.contactSectionTitle">Contato Guiado</h2>
+          </div>
+          <p class="type-body text-ink-secondary prose-measure" x-text="t.contactSectionSubtitle"></p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start">
+          <div class="lg:col-span-6 rounded-xl border border-subtle bg-surface p-5 sm:p-6 space-y-5">
+            <fieldset class="space-y-2.5">
+              <legend class="type-meta font-semibold text-ink" x-text="t.contactPurposeLabel">1. Motivo do contato</legend>
+              <div class="flex flex-wrap gap-2">
+                <template x-for="p in contactPurposes" :key="p.id">
+                  <button
+                    type="button"
+                    @click="contactPurpose = p.id"
+                    :aria-pressed="contactPurpose === p.id"
+                    :class="contactPurpose === p.id ? 'bg-accent-cta text-on-yellow border-accent-amber font-bold' : 'bg-canvas text-ink-secondary border-subtle hover:border-accent-amber hover:text-ink font-medium'"
+                    class="touch-target px-3.5 py-1.5 rounded-lg type-meta border transition-colors"
+                    x-text="p.label"
+                  ></button>
+                </template>
+              </div>
+            </fieldset>
+
+            <fieldset class="space-y-2.5">
+              <legend class="type-meta font-semibold text-ink" x-text="t.contactAreaLabel">2. Área ou contexto</legend>
+              <div class="flex flex-wrap gap-2">
+                <template x-for="a in contactAreas" :key="a.id">
+                  <button
+                    type="button"
+                    @click="contactArea = a.id"
+                    :aria-pressed="contactArea === a.id"
+                    :class="contactArea === a.id ? 'bg-accent-surface text-accent-link border-accent-border font-semibold' : 'bg-canvas text-ink-secondary border-subtle hover:border-accent-amber hover:text-ink font-medium'"
+                    class="touch-target px-3.5 py-1.5 rounded-lg type-meta border transition-colors"
+                    x-text="a.label"
+                  ></button>
+                </template>
+              </div>
+            </fieldset>
+
+            <div class="space-y-2">
+              <label for="contact-name" class="block type-meta font-semibold text-ink" x-text="t.contactNameLabel">3. Seu nome ou empresa (opcional)</label>
+              <input
+                id="contact-name"
+                type="text"
+                maxlength="60"
+                x-model="contactName"
+                :placeholder="t.contactNamePlaceholder"
+                class="w-full rounded-lg border border-subtle bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted focus:border-accent-amber focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 rounded-xl border border-subtle border-t-2 border-t-accent-amber bg-surface p-5 sm:p-6 space-y-4 min-w-0">
+            <p class="type-badge font-mono text-accent-link" x-text="t.contactPreviewLabel">Prévia da mensagem</p>
+            <div class="rounded-lg border border-subtle bg-code-bg p-4 space-y-2 type-code text-xs sm:text-sm text-ink-secondary overflow-x-auto">
+              <p><strong class="text-ink" x-text="t.contactToLabel + ':'"></strong> <span class="text-accent-link break-all" x-text="contactDraft.to"></span></p>
+              <p><strong class="text-ink" x-text="t.contactSubjectLabel + ':'"></strong> <span class="text-ink" x-text="contactDraft.subject"></span></p>
+              <pre class="whitespace-pre-wrap break-words font-mono text-ink-secondary pt-2 border-t border-subtle" x-text="contactDraft.body"></pre>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <a
+                :href="contactDraft.mailtoHref"
+                @click="trackEvent('open_mailto_guided')"
+                class="touch-target btn-tactile inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg type-meta font-bold bg-accent-cta text-on-yellow hover:bg-accent-cta-hover shadow-sm"
+              >
+                <i data-lucide="mail" class="w-4 h-4 shrink-0"></i>
+                <span x-text="t.contactMailtoBtn">Abrir no E-mail</span>
+              </a>
+              <button
+                type="button"
+                @click="copyContactMessage()"
+                class="touch-target btn-tactile inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg type-meta font-semibold bg-accent-surface text-accent-link border border-accent-border hover:border-accent-amber transition-colors"
+              >
+                <span x-show="!messageCopied" class="inline-flex"><i data-lucide="copy" class="w-4 h-4 shrink-0"></i></span>
+                <span x-show="messageCopied" class="inline-flex text-semantic-success"><i data-lucide="check" class="w-4 h-4 shrink-0"></i></span>
+                <span x-text="messageCopied ? t.contactMsgCopiedBtn : t.contactCopyMsgBtn">Copiar mensagem pronta</span>
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-subtle type-meta">
+              <span class="text-ink-muted" x-text="t.contactDirectHint">Acesso direto:</span>
+              <button
+                type="button"
+                @click="copyEmail()"
+                class="text-ink-secondary hover:text-accent-link underline underline-offset-4 transition-colors"
+                x-text="emailCopied ? t.emailCopiedBtn : t.copyEmailBtn"
+              >Copiar E-mail</button>
+              <span aria-hidden="true" class="text-subtle">•</span>
+              <a
+                :href="profile.linkedinUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-ink-secondary hover:text-accent-link underline underline-offset-4 transition-colors"
+              >LinkedIn</a>
+              <span aria-hidden="true" class="text-subtle">•</span>
+              <a
+                :href="profile.githubUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-ink-secondary hover:text-accent-link underline underline-offset-4 transition-colors"
+              >GitHub</a>
+            </div>
+          </div>
         </div>
       </section>
     </div>
@@ -216,6 +853,7 @@
     <!-- Visão Dedicada do Case Selecionado -->
     <template x-if="currentView === 'project' && currentProject">
       <section id="active-project" class="space-y-6">
+        <div class="reading-progress" aria-hidden="true"></div>
         <!-- Barra superior de retorno claro para os projetos -->
         <div class="flex items-center justify-between gap-3">
           <button
@@ -236,7 +874,7 @@
                 class="inline-flex items-center px-2.5 py-1 rounded-md type-badge font-mono bg-accent-surface text-accent-link border border-accent-border"
                 x-text="currentCategory"
               ></span>
-              <h1 class="type-h1 font-display text-ink" x-text="currentTitle"></h1>
+              <h1 id="active-project-heading" tabindex="-1" class="type-h1 font-display text-ink focus:outline-none" x-text="currentTitle"></h1>
             </div>
 
             <!-- Badges técnicas -->
@@ -247,6 +885,15 @@
                   x-text="tool"
                 ></span>
               </template>
+            </div>
+          </div>
+
+          <!-- Delta Antes -> Depois opcional (ideal para automação/SQL) -->
+          <div x-show="currentImpactDelta" class="rounded-lg border border-accent-border bg-accent-surface px-4 py-3">
+            <div class="metric-delta" x-show="currentImpactDelta">
+              <span class="metric-delta__before" x-text="currentImpactDelta ? currentImpactDelta.before : ''"></span>
+              <span class="metric-delta__arrow" aria-hidden="true">→</span>
+              <span class="metric-delta__after" x-text="currentImpactDelta ? currentImpactDelta.after : ''"></span>
             </div>
           </div>
 
@@ -264,7 +911,7 @@
             </template>
           </div>
 
-          <!-- Links secundários técnicos agrupados e discretos -->
+          <!-- Links secundários técnicos dinâmicos (retrocompatível + novos tipos) -->
           <div class="flex flex-wrap items-center gap-2.5 pt-4 border-t border-subtle">
             <button
               type="button"
@@ -275,60 +922,18 @@
               <span x-text="t.jumpToStageBtn">Ver Telas do Painel</span>
             </button>
 
-            <a
-              x-show="isValidLink(currentProject.pbipFolderUrl)"
-              :href="currentProject.pbipFolderUrl"
-              @click="trackEvent('open_pbip')"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="touch-target inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg type-meta font-medium border border-subtle bg-canvas text-ink-secondary hover:border-accent-amber hover:text-ink transition-colors"
-            >
-              <i data-lucide="folder-git-2" class="w-4 h-4 text-accent-link"></i>
-              <span x-text="t.auditPbipBtn">Código .pbip no GitHub</span>
-            </a>
-
-            <a
-              x-show="isValidLink(currentProject.scriptUrl)"
-              :href="currentProject.scriptUrl"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="touch-target inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg type-meta font-medium border border-subtle bg-canvas text-ink-secondary hover:border-accent-amber hover:text-ink transition-colors"
-            >
-              <i data-lucide="file-code-2" class="w-4 h-4 text-accent-link"></i>
-              <span x-text="t.auditScriptBtn">Script Python</span>
-            </a>
-
-            <a
-              x-show="isValidLink(currentProject.projectReadmeUrl)"
-              :href="currentProject.projectReadmeUrl"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="touch-target inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg type-meta font-medium border border-subtle bg-canvas text-ink-secondary hover:border-accent-amber hover:text-ink transition-colors"
-            >
-              <i data-lucide="file-text" class="w-4 h-4 text-ink-secondary"></i>
-              <span x-text="t.auditReadmeBtn">README do Projeto</span>
-            </a>
-
-            <a
-              x-show="isValidLink(currentProject.dataFolderUrl)"
-              :href="currentProject.dataFolderUrl"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="touch-target inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg type-meta font-medium border border-subtle bg-canvas text-ink-secondary hover:border-accent-amber hover:text-ink transition-colors"
-            >
-              <i data-lucide="file-spreadsheet" class="w-4 h-4 text-accent-link"></i>
-              <span x-text="t.auditDataBtn">Bases de Dados</span>
-            </a>
-
-            <a
-              x-show="isValidLink(currentProject.docHtmlPath)"
-              :href="currentProject.docHtmlPath"
-              @click="trackEvent('open_doc')"
-              class="touch-target inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg type-meta font-medium border border-subtle bg-canvas text-ink-secondary hover:border-accent-amber hover:text-ink transition-colors"
-            >
-              <i data-lucide="book-open" class="w-4 h-4 text-accent-link"></i>
-              <span x-text="t.auditDocBtn">Documentação do Modelo</span>
-            </a>
+            <template x-for="link in currentAuditLinks" :key="link.type + '-' + link.url">
+              <a
+                :href="link.url"
+                @click="link.track ? trackEvent(link.track) : null"
+                :target="link.external ? '_blank' : null"
+                :rel="link.external ? 'noopener noreferrer' : null"
+                class="touch-target inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg type-meta font-medium border border-subtle bg-canvas text-ink-secondary hover:border-accent-amber hover:text-ink transition-colors"
+              >
+                <i :data-lucide="link.icon" class="w-4 h-4 text-accent-link shrink-0"></i>
+                <span x-text="link.label"></span>
+              </a>
+            </template>
           </div>
         </div>
 
@@ -358,7 +963,7 @@
 
         <!-- Grid Narrativo de 3 colunas -->
         <div class="cards-subgrid-3">
-          <article class="rounded-xl border border-subtle bg-surface p-5 sm:p-6 card-sync-2">
+          <article data-reveal style="--stagger:0" class="rounded-xl border border-subtle bg-surface p-5 sm:p-6 card-sync-2">
             <div class="flex items-center gap-2 text-semantic-warning type-badge font-mono">
               <i data-lucide="alert-circle" class="w-4 h-4"></i>
               <h3 x-text="t.starContextTitle">O Contexto</h3>
@@ -366,7 +971,7 @@
             <p class="type-body text-ink-secondary" x-text="currentStory.context"></p>
           </article>
 
-          <article class="rounded-xl border border-subtle bg-surface p-5 sm:p-6 card-sync-2">
+          <article data-reveal style="--stagger:1" class="rounded-xl border border-subtle bg-surface p-5 sm:p-6 card-sync-2">
             <div class="flex items-center gap-2 text-accent-link type-badge font-mono">
               <i data-lucide="cpu" class="w-4 h-4"></i>
               <h3 x-text="t.starSolutionTitle">O Trabalho Feito</h3>
@@ -374,7 +979,7 @@
             <p class="type-body text-ink-secondary" x-text="currentStory.solution"></p>
           </article>
 
-          <article class="rounded-xl border border-subtle bg-surface p-5 sm:p-6 card-sync-2">
+          <article data-reveal style="--stagger:2" class="rounded-xl border border-subtle bg-surface p-5 sm:p-6 card-sync-2">
             <div class="flex items-center gap-2 text-semantic-success type-badge font-mono">
               <i data-lucide="trending-up" class="w-4 h-4"></i>
               <h3 x-text="t.starFindingsTitle">O Que Descobri</h3>
@@ -391,8 +996,8 @@
           </div>
 
           <div class="cards-subgrid-3">
-            <template x-for="item in currentQuestions" :key="item.page + '-' + item.question">
-              <article class="rounded-xl border border-subtle bg-surface p-5 sm:p-6 card-sync-3">
+            <template x-for="(item, qIdx) in currentQuestions" :key="item.page + '-' + item.question">
+              <article data-reveal :style="'--stagger:' + qIdx" class="rounded-xl border border-subtle bg-surface p-5 sm:p-6 card-sync-3">
                 <span
                   class="card-badge px-2.5 py-0.5 rounded-md type-badge font-mono bg-accent-surface text-accent-link border border-accent-border"
                   x-text="item.page"
@@ -443,170 +1048,280 @@
           </p>
         </div>
 
-        <!-- Palco 16:9 com preview em abas e padrão Facade click-to-load -->
+        <!-- Palco Polimórfico (Power BI Embed | Arquitetura | Código | Galeria) -->
         <div id="dashboard-stage" class="space-y-3.5 scroll-mt-20">
-          <div class="flex flex-wrap items-center justify-between gap-2.5">
-            <div class="flex flex-wrap items-center gap-3">
+          <!-- Modo: architecture-flow (Automação / n8n / ETL) -->
+          <template x-if="currentStageMode === 'architecture-flow'">
+            <div class="space-y-3.5">
               <div class="flex items-center gap-2 type-badge font-mono text-ink-secondary">
-                <i data-lucide="monitor-play" class="w-4 h-4 text-accent-link"></i>
-                <span x-text="t.stageBadge">Palco Interativo 16:9</span>
+                <i data-lucide="workflow" class="w-4 h-4 text-accent-link"></i>
+                <span x-text="t.stageArchitectureBadge">Arquitetura e Fluxo</span>
+              </div>
+              <div class="stage-surface">
+                <ol
+                  :class="currentStageLayout === 'flow' ? 'stage-flow' : 'stage-pipeline'"
+                >
+                  <template x-for="st in currentStageSteps" :key="st.step + '-' + st.title">
+                    <li :class="currentStageLayout === 'flow' ? 'stage-flow__item' : 'stage-pipeline__step'">
+                      <template x-if="currentStageLayout === 'flow'">
+                        <div class="flex items-start gap-3.5 w-full min-w-0">
+                          <span class="stage-flow__index" x-text="st.step"></span>
+                          <div class="stage-flow__body">
+                            <span x-show="st.tag" class="type-badge font-mono text-ink-muted" x-text="st.tag"></span>
+                            <h3 class="stage-pipeline__title" x-text="st.title"></h3>
+                            <p class="stage-pipeline__desc" x-text="st.desc"></p>
+                          </div>
+                        </div>
+                      </template>
+                      <template x-if="currentStageLayout !== 'flow'">
+                        <div class="flex flex-col gap-2 min-w-0">
+                          <div class="stage-pipeline__meta">
+                            <span x-text="st.step"></span>
+                            <span x-show="st.tag" class="stage-pipeline__tag" x-text="st.tag"></span>
+                          </div>
+                          <h3 class="stage-pipeline__title" x-text="st.title"></h3>
+                          <p class="stage-pipeline__desc" x-text="st.desc"></p>
+                        </div>
+                      </template>
+                    </li>
+                  </template>
+                </ol>
+              </div>
+            </div>
+          </template>
+
+          <!-- Modo: code-showcase (SQL / Python / JSON com x-text seguro) -->
+          <template x-if="currentStageMode === 'code-showcase'">
+            <div class="space-y-3.5">
+              <div class="flex flex-wrap items-center justify-between gap-2.5">
+                <div class="flex flex-wrap items-center gap-3">
+                  <div class="flex items-center gap-2 type-badge font-mono text-ink-secondary">
+                    <i data-lucide="file-code-2" class="w-4 h-4 text-accent-link"></i>
+                    <span x-text="t.stageCodeBadge">Código Auditável</span>
+                  </div>
+                  <div
+                    x-show="currentCodeTabs.length > 0"
+                    class="flex flex-wrap items-center gap-1.5"
+                    role="tablist"
+                    :aria-label="t.codeTabsAria"
+                  >
+                    <template x-for="(tab, idx) in currentCodeTabs" :key="tab.id">
+                      <button
+                        :id="'code-tab-' + idx"
+                        type="button"
+                        role="tab"
+                        :aria-selected="activeCodeTabIndex === idx"
+                        :tabindex="activeCodeTabIndex === idx ? 0 : -1"
+                        aria-controls="code-showcase-panel"
+                        @click="selectCodeTab(idx)"
+                        @keydown="handleCodeTabKeydown($event, idx)"
+                        :class="activeCodeTabIndex === idx ? 'bg-accent-surface text-accent-link border-accent-border' : 'bg-surface text-ink-secondary border-subtle hover:border-accent-amber hover:text-ink'"
+                        class="touch-target px-3 py-1 rounded-lg type-meta font-medium border transition-colors"
+                        x-text="tab.label"
+                      ></button>
+                    </template>
+                  </div>
+                </div>
+                <button
+                  x-show="activeCodeTab"
+                  type="button"
+                  @click="copyCodeSnippet(activeCodeTab.code, activeCodeTab.id)"
+                  class="touch-target btn-tactile inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg type-meta font-semibold bg-surface border border-subtle text-ink hover:border-accent-amber hover:text-accent-link transition-colors"
+                >
+                  <span x-show="copiedCodeId !== (activeCodeTab ? activeCodeTab.id : '')" class="inline-flex"><i data-lucide="copy" class="w-3.5 h-3.5"></i></span>
+                  <span x-show="copiedCodeId === (activeCodeTab ? activeCodeTab.id : '')" class="inline-flex text-semantic-success"><i data-lucide="check" class="w-3.5 h-3.5"></i></span>
+                  <span x-text="copiedCodeId === (activeCodeTab ? activeCodeTab.id : '') ? t.codeCopiedBtn : t.codeCopyBtn">Copiar código</span>
+                </button>
+              </div>
+              <div
+                id="code-showcase-panel"
+                role="tabpanel"
+                :aria-labelledby="activeCodeTab ? 'code-tab-' + activeCodeTabIndex : null"
+                x-show="activeCodeTab"
+                class="space-y-2.5"
+              >
+                <p x-show="activeCodeTab && activeCodeTab.summary" class="type-body text-ink-secondary" x-text="activeCodeTab ? activeCodeTab.summary : ''"></p>
+                <pre class="code-showcase p-4 type-code text-ink"><code x-text="activeCodeTab ? activeCodeTab.code : ''"></code></pre>
+              </div>
+            </div>
+          </template>
+
+          <!-- Modo: powerbi-embed (padrão) e gallery -->
+          <template x-if="currentStageMode === 'powerbi-embed' || currentStageMode === 'gallery'">
+            <div class="space-y-3.5">
+              <div class="flex flex-wrap items-center justify-between gap-2.5">
+                <div class="flex flex-wrap items-center gap-3">
+                  <div class="flex items-center gap-2 type-badge font-mono text-ink-secondary">
+                    <i data-lucide="monitor-play" class="w-4 h-4 text-accent-link"></i>
+                    <span x-text="currentStageMode === 'gallery' ? t.stageGalleryBadge : t.stageBadge">Palco Interativo 16:9</span>
+                  </div>
+
+                  <div
+                    x-show="!isIframeLoaded && currentPreviews.length > 0"
+                    class="flex flex-wrap items-center gap-1.5"
+                    role="tablist"
+                    :aria-label="t.previewTabsAria"
+                  >
+                    <template x-for="(preview, idx) in currentPreviews" :key="preview.id || idx">
+                      <button
+                        :id="'preview-tab-' + idx"
+                        type="button"
+                        role="tab"
+                        :aria-selected="activePreviewIndex === idx"
+                        :tabindex="activePreviewIndex === idx ? 0 : -1"
+                        aria-controls="dashboard-stage-panel"
+                        @click="selectPreview(idx)"
+                        @keydown="handlePreviewTabKeydown($event, idx)"
+                        :class="activePreviewIndex === idx ? 'bg-accent-surface text-accent-link border-accent-border' : 'bg-surface text-ink-secondary border-subtle hover:border-accent-amber hover:text-ink'"
+                        class="touch-target px-3 py-1 rounded-lg type-meta font-medium border transition-colors"
+                        x-text="preview.label"
+                      ></button>
+                    </template>
+                  </div>
+                </div>
+
+                <div x-show="currentStageMode === 'powerbi-embed'" class="flex flex-wrap items-center gap-2">
+                  <button
+                    x-show="!isIframeLoaded && isValidLink(currentProject.iframeUrl)"
+                    type="button"
+                    @click="loadIframe()"
+                    @pointerenter="preconnectIframe()"
+                    @focus="preconnectIframe()"
+                    class="touch-target btn-tactile inline-flex items-center justify-center gap-2 px-4 py-1.5 rounded-lg type-meta font-bold bg-accent-cta text-on-yellow hover:bg-accent-cta-hover shadow-sm"
+                  >
+                    <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+                    <span x-text="t.facadeLoadBtn">Carregar Dashboard Interativo</span>
+                  </button>
+
+                  <button
+                    x-show="isIframeLoaded"
+                    type="button"
+                    @click="unloadIframe()"
+                    class="touch-target inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-subtle bg-surface text-ink-secondary hover:border-accent-amber hover:text-ink transition-colors"
+                  >
+                    <i data-lucide="power" class="w-3.5 h-3.5 text-semantic-warning"></i>
+                    <span x-text="t.unloadBtn">Encerrar Embed</span>
+                  </button>
+
+                  <a
+                    x-show="isValidLink(currentProject.iframeUrl)"
+                    :href="currentProject.iframeUrl"
+                    @click="trackEvent('open_fullscreen')"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="touch-target hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-subtle bg-surface text-ink-secondary hover:border-accent-amber hover:text-ink transition-colors"
+                  >
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    <span x-text="t.openFullscreenBtn">Abrir em Tela Cheia</span>
+                  </a>
+                </div>
               </div>
 
-              <div
-                x-show="!isIframeLoaded && currentPreviews.length > 0"
-                class="flex flex-wrap items-center gap-1.5"
-                role="tablist"
-                :aria-label="t.previewTabsAria"
-              >
-                <template x-for="(preview, idx) in currentPreviews" :key="preview.id || idx">
+              <div class="iframe-frame aspect-video w-full" :class="{ 'iframe-frame--loaded': isIframeLoaded }">
+                <!-- Preview real em imagem antes do clique -->
+                <div
+                  id="dashboard-stage-panel"
+                  role="tabpanel"
+                  :aria-labelledby="currentPreviews.length > 0 ? 'preview-tab-' + activePreviewIndex : null"
+                  x-show="!isIframeLoaded && activePreview"
+                  class="absolute inset-0 bg-canvas"
+                >
+                  <img
+                    :src="activePreview ? activePreview.src : ''"
+                    :alt="activePreview ? currentTitle + ' — ' + activePreview.label : currentTitle"
+                    width="1280"
+                    height="720"
+                    loading="lazy"
+                    decoding="async"
+                    class="w-full h-full object-contain bg-canvas"
+                  />
+                </div>
+
+                <!-- Capa Facade Executiva fallback caso o projeto ainda não tenha prints -->
+                <div
+                  x-show="!isIframeLoaded && !activePreview && currentStageMode === 'powerbi-embed'"
+                  class="absolute inset-0 flex flex-col items-center justify-center p-4 sm:p-8 text-center gap-3 sm:gap-5"
+                >
+                  <span
+                    class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full type-badge font-mono bg-canvas text-accent-link border border-subtle"
+                    x-text="t.facadeEyebrow"
+                  >
+                    Preview Executivo • Power BI
+                  </span>
+
+                  <div class="space-y-1.5 max-w-xl">
+                    <h3 class="type-h3 font-display text-ink" x-text="t.facadeTitle">
+                      Relatório Power BI sob demanda
+                    </h3>
+                    <p class="hidden sm:block type-meta text-ink-secondary leading-relaxed" x-text="t.facadeSubtitle">
+                      Carregue o relatório ao vivo sob demanda, sem pesar na abertura da página.
+                    </p>
+                  </div>
+
+                  <!-- Pílulas dos KPIs reais do projeto ativo -->
+                  <div
+                    x-show="currentKpis.length > 0"
+                    class="grid grid-cols-2 sm:flex sm:flex-wrap sm:justify-center gap-2 sm:gap-3 w-full max-w-2xl"
+                  >
+                    <template x-for="kpi in currentKpis" :key="'facade-' + kpi.label">
+                      <div class="rounded-lg border border-subtle bg-canvas px-3 py-1.5 sm:px-4 sm:py-2 flex items-center justify-center gap-1.5">
+                        <span
+                          class="font-display text-xs sm:text-sm font-bold whitespace-nowrap tabular-kpi"
+                          :class="kpiAccentClass(kpi.accent)"
+                          x-text="kpi.value"
+                        ></span>
+                        <span class="text-[11px] sm:text-xs text-ink-secondary whitespace-nowrap" x-text="kpi.label"></span>
+                      </div>
+                    </template>
+                  </div>
+
+                  <!-- Único CTA Primário de alto contraste -->
                   <button
                     type="button"
-                    role="tab"
-                    :aria-selected="activePreviewIndex === idx"
-                    @click="selectPreview(idx)"
-                    :class="activePreviewIndex === idx ? 'bg-accent-surface text-accent-link border-accent-border' : 'bg-surface text-ink-secondary border-subtle hover:border-accent-amber hover:text-ink'"
-                    class="touch-target px-3 py-1 rounded-lg type-meta font-medium border transition-colors"
-                    x-text="preview.label"
-                  ></button>
+                    x-show="isValidLink(currentProject.iframeUrl)"
+                    @click="loadIframe()"
+                    @pointerenter="preconnectIframe()"
+                    @focus="preconnectIframe()"
+                    class="touch-target btn-tactile inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-lg text-xs sm:text-sm font-bold bg-accent-cta text-on-yellow hover:bg-accent-cta-hover shadow-sm"
+                  >
+                    <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+                    <span x-text="t.facadeLoadBtn">Carregar Dashboard Interativo</span>
+                  </button>
+                </div>
+
+                <!-- Iframe injetado apenas após clique -->
+                <template x-if="isIframeLoaded && currentStageMode === 'powerbi-embed'">
+                  <iframe
+                    :src="currentProject.iframeUrl"
+                    :title="currentIframeTitle"
+                    class="w-full h-full border-0"
+                    loading="lazy"
+                    allowfullscreen="true"
+                  ></iframe>
                 </template>
               </div>
-            </div>
 
-            <div class="flex flex-wrap items-center gap-2">
-              <button
-                x-show="!isIframeLoaded && isValidLink(currentProject.iframeUrl)"
-                type="button"
-                @click="loadIframe()"
-                @pointerenter="preconnectIframe()"
-                @focus="preconnectIframe()"
-                class="touch-target inline-flex items-center justify-center gap-2 px-4 py-1.5 rounded-lg type-meta font-bold bg-accent-cta text-on-yellow hover:bg-accent-cta-hover shadow-sm transition-colors"
-              >
-                <i data-lucide="play" class="w-4 h-4 fill-current"></i>
-                <span x-text="t.facadeLoadBtn">Carregar Dashboard Interativo</span>
-              </button>
-
-              <button
-                x-show="isIframeLoaded"
-                type="button"
-                @click="unloadIframe()"
-                class="touch-target inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-subtle bg-surface text-ink-secondary hover:border-accent-amber hover:text-ink transition-colors"
-              >
-                <i data-lucide="power" class="w-3.5 h-3.5 text-semantic-warning"></i>
-                <span x-text="t.unloadBtn">Encerrar Embed</span>
-              </button>
-
-              <a
-                x-show="isValidLink(currentProject.iframeUrl)"
-                :href="currentProject.iframeUrl"
-                @click="trackEvent('open_fullscreen')"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="touch-target hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-subtle bg-surface text-ink-secondary hover:border-accent-amber hover:text-ink transition-colors"
-              >
-                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                <span x-text="t.openFullscreenBtn">Abrir em Tela Cheia</span>
-              </a>
-            </div>
-          </div>
-
-          <div class="iframe-frame aspect-video w-full" :class="{ 'iframe-frame--loaded': isIframeLoaded }">
-            <!-- Preview real em imagem antes do clique -->
-            <div
-              x-show="!isIframeLoaded && activePreview"
-              class="absolute inset-0 bg-canvas"
-            >
-              <img
-                :src="activePreview ? activePreview.src : ''"
-                :alt="activePreview ? currentTitle + ' — ' + activePreview.label : currentTitle"
-                loading="lazy"
-                decoding="async"
-                class="w-full h-full object-contain bg-canvas"
-              />
-            </div>
-
-            <!-- Capa Facade Executiva fallback caso o projeto ainda não tenha prints -->
-            <div
-              x-show="!isIframeLoaded && !activePreview"
-              class="absolute inset-0 flex flex-col items-center justify-center p-4 sm:p-8 text-center gap-3 sm:gap-5"
-            >
-              <span
-                class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full type-badge font-mono bg-canvas text-accent-link border border-subtle"
-                x-text="t.facadeEyebrow"
-              >
-                Preview Executivo • Power BI
-              </span>
-
-              <div class="space-y-1.5 max-w-xl">
-                <h3 class="type-h3 font-display text-ink" x-text="t.facadeTitle">
-                  Relatório Power BI sob demanda
-                </h3>
-                <p class="hidden sm:block type-meta text-ink-secondary leading-relaxed" x-text="t.facadeSubtitle">
-                  Carregue o relatório ao vivo sob demanda, sem pesar na abertura da página.
-                </p>
-              </div>
-
-              <!-- Pílulas dos KPIs reais do projeto ativo -->
+              <!-- Destaque mobile (< 640px) para Tela Cheia -->
               <div
-                x-show="currentKpis.length > 0"
-                class="grid grid-cols-2 sm:flex sm:flex-wrap sm:justify-center gap-2 sm:gap-3 w-full max-w-2xl"
+                x-show="currentStageMode === 'powerbi-embed' && isValidLink(currentProject.iframeUrl)"
+                class="sm:hidden rounded-xl border border-accent-border bg-accent-surface p-4 space-y-2.5"
               >
-                <template x-for="kpi in currentKpis" :key="'facade-' + kpi.label">
-                  <div class="rounded-lg border border-subtle bg-canvas px-3 py-1.5 sm:px-4 sm:py-2 flex items-center justify-center gap-1.5">
-                    <span
-                      class="font-display text-xs sm:text-sm font-bold whitespace-nowrap tabular-kpi"
-                      :class="kpiAccentClass(kpi.accent)"
-                      x-text="kpi.value"
-                    ></span>
-                    <span class="text-[11px] sm:text-xs text-ink-secondary whitespace-nowrap" x-text="kpi.label"></span>
-                  </div>
-                </template>
+                <p class="text-xs text-ink-secondary text-center" x-text="t.mobileStageHint">
+                  Melhor visualização interativa no celular:
+                </p>
+                <a
+                  :href="currentProject.iframeUrl"
+                  @click="trackEvent('open_fullscreen')"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="touch-target w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold bg-canvas text-accent-link border border-accent-border hover:border-accent-amber transition-colors"
+                >
+                  <i data-lucide="external-link" class="w-4 h-4"></i>
+                  <span x-text="t.openFullscreenMobileBtn">Abrir Relatório em Tela Cheia</span>
+                </a>
               </div>
-
-              <!-- Único CTA Primário de alto contraste -->
-              <button
-                type="button"
-                x-show="isValidLink(currentProject.iframeUrl)"
-                @click="loadIframe()"
-                @pointerenter="preconnectIframe()"
-                @focus="preconnectIframe()"
-                class="touch-target inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-lg text-xs sm:text-sm font-bold bg-accent-cta text-on-yellow hover:bg-accent-cta-hover shadow-sm transition-colors"
-              >
-                <i data-lucide="play" class="w-4 h-4 fill-current"></i>
-                <span x-text="t.facadeLoadBtn">Carregar Dashboard Interativo</span>
-              </button>
             </div>
-
-            <!-- Iframe injetado apenas após clique -->
-            <template x-if="isIframeLoaded">
-              <iframe
-                :src="currentProject.iframeUrl"
-                :title="currentIframeTitle"
-                class="w-full h-full border-0"
-                loading="lazy"
-                allowfullscreen="true"
-              ></iframe>
-            </template>
-          </div>
-
-          <!-- Destaque mobile (< 640px) para Tela Cheia -->
-          <div
-            x-show="isValidLink(currentProject.iframeUrl)"
-            class="sm:hidden rounded-xl border border-accent-border bg-accent-surface p-4 space-y-2.5"
-          >
-            <p class="text-xs text-ink-secondary text-center" x-text="t.mobileStageHint">
-              Melhor visualização interativa no celular:
-            </p>
-            <a
-              :href="currentProject.iframeUrl"
-              @click="trackEvent('open_fullscreen')"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="touch-target w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold bg-canvas text-accent-link border border-accent-border hover:border-accent-amber transition-colors"
-            >
-              <i data-lucide="external-link" class="w-4 h-4"></i>
-              <span x-text="t.openFullscreenMobileBtn">Abrir Relatório em Tela Cheia</span>
-            </a>
-          </div>
+          </template>
         </div>
 
         <div class="flex justify-start pt-1">
@@ -626,7 +1341,7 @@
   <!-- Footer -->
   <footer class="border-t border-subtle bg-canvas">
     <div class="site-container py-6 space-y-4">
-      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pb-4 border-b border-subtle">
+      <div x-show="currentView === 'project'" class="flex flex-col sm:flex-row items-center justify-between gap-3 pb-4 border-b border-subtle">
         <p class="type-meta font-semibold text-ink" x-text="t.footerContactTitle">
           Vamos conversar sobre dados e BI
         </p>

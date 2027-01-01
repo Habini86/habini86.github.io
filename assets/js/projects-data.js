@@ -1,57 +1,691 @@
 /**
- * COMO ADICIONAR UM NOVO PROJETO:
- * 1. Duplique a pasta `projects/01-template-bi/` para `projects/02-nome-do-projeto/`
- *    mantendo `data/raw/`, `powerbi/`, `scripts/`, `docs/` e atualizando o `README.md`.
- * 2. Copie a estrutura abaixo para `window.PORTFOLIO_CONFIG.projects`, ajuste `id`, `slug`,
- *    textos bilíngues `pt`/`en`, links do GitHub para a nova pasta e a `iframeUrl`.
- * 3. Escreva em primeira pessoa, com verbos de ação, explicando o negócio antes dos números
- *    e sem usar parênteses explicativos no texto corrido.
+ * COMO ADICIONAR UM NOVO PROJETO (MULTI-DISCIPLINA — SEM EDITAR HTML/CSS):
+ * Consulte os 3 contratos completos em `.agents/skills/novo-case/SKILL.md`:
  *
- * Exemplo de bloco para o Projeto 02:
- * {
- *   id: '02-vendas-comerciais',
- *   slug: '02-vendas-comerciais',
- *   category: { pt: 'Comercial e Margem', en: 'Sales and Margin' },
- *   tools: ['Power BI', 'SQL', 'Star Schema'],
- *   title: { pt: 'Painel Executivo de Vendas', en: 'Executive Sales Dashboard' },
- *   summary: {
- *     pt: 'Resumo de 2 linhas sobre o negócio, o período dos dados e o que o painel resolve.',
- *     en: '2-line summary of the business, data timeframe, and what the report solves.'
- *   },
- *   businessContext: {
- *     pt: { aboutBusiness: '...', aboutData: '...' },
- *     en: { aboutBusiness: '...', aboutData: '...' }
- *   },
- *   storytelling: {
- *     pt: { context: '...', solution: '...', findings: '...', howToTest: '...' },
- *     en: { context: '...', solution: '...', findings: '...', howToTest: '...' }
- *   },
- *   questions: {
- *     pt: [{ page: 'Estratégico', question: '...', answer: '...', reasoning: '...' }],
- *     en: [{ page: 'Strategic', question: '...', answer: '...', reasoning: '...' }]
- *   },
- *   kpis: [
- *     { value: { pt: 'R$ 10 Mi', en: 'R$ 10M' }, label: { pt: 'Receita Líq.', en: 'Net Revenue' }, accent: 'gold' }
- *   ],
- *   thumbPath: './assets/img/thumbs/02-vendas-comerciais.jpg',
- *   previews: [
- *     { id: 'estrategico', label: { pt: 'Estratégico', en: 'Strategic' }, src: './projects/02-vendas-comerciais/docs/preview_1.jpg' }
- *   ],
- *   iframeUrl: 'https://app.powerbi.com/view?r=SEU_CODIGO_PUBLISH_TO_WEB',
- *   pbipFolderUrl: 'https://github.com/Habini86/habini86.github.io/tree/main/projects/02-vendas-comerciais/powerbi',
- *   scriptUrl: '',
- *   dataFolderUrl: 'https://github.com/Habini86/habini86.github.io/tree/main/projects/02-vendas-comerciais/data/raw',
- *   projectReadmeUrl: 'https://github.com/Habini86/habini86.github.io/blob/main/projects/02-vendas-comerciais/README.md',
- *   docHtmlPath: ''
- * }
+ * 1. Power BI (`track: 'bi'`, `stage.mode: 'powerbi-embed'`):
+ *    Duplique `projects/01-template-bi/`, audite 1:1 contra `.pbip/.tmdl/.pbir`,
+ *    preencha `thumbPath`, `previews[]`, `iframeUrl`, `pbipFolderUrl` e `docHtmlPath`.
+ *
+ * 2. Automação / n8n / RPA (`track: 'automation'`, `stage.mode: 'architecture-flow'`):
+ *    Use `impactDelta: { before, after }`, `stage: { mode: 'architecture-flow', layout: 'pipeline' | 'flow', steps: [...] }`
+ *    e `links[]` (`type: 'workflow' | 'sql' | 'script' | 'readme' | 'doc'`) com payloads anonimizados (LGPD).
+ *
+ * 3. SQL / Python (`track: 'sql' | 'python'`, `stage.mode: 'code-showcase' | 'gallery'`):
+ *    Use `stage: { mode: 'code-showcase', codeTabs: [{ id, label, lang, summary, code }] }`
+ *    (renderizado via `x-text`, seguro contra XSS) ou `mode: 'gallery'` com `previews[]`.
+ *
+ * REGRA DE FILTRO AUTOMÁTICO:
+ * `availableTracks` exibe a barra de filtros apenas quando houver >= 2 trilhas distintas publicadas.
+ * Escreva sempre em 1ª pessoa ativa com paridade 100% `pt`/`en`, sem telefone celular.
  */
 
 window.PORTFOLIO_CONFIG = {
   profile: {
+    name: 'Vinicius Zerbini',
     username: 'Habini86',
     email: 'vinicius11234585@gmail.com',
     githubUrl: 'https://github.com/Habini86',
-    linkedinUrl: 'https://www.linkedin.com/in/vinicius-zerbini/'
+    linkedinUrl: 'https://www.linkedin.com/in/vinicius-zerbini',
+    role: {
+      pt: 'Analista de Dados & BI | SQL, Power BI, Python & Automação',
+      en: 'Data & BI Analyst | SQL, Power BI, Python & Automation'
+    },
+    location: {
+      pt: 'Palmas, TO — Remoto, Híbrido ou Presencial',
+      en: 'Palmas, TO (Brazil) — Remote, Hybrid, or On-site'
+    },
+    educationBadge: {
+      pt: 'Tecnólogo em ADS — IFTO (Concluído)',
+      en: 'B.Tech in Systems Analysis & Dev — IFTO (Completed)'
+    },
+    cvOptions: [
+      {
+        id: 'dados-sql-bi',
+        path: './assets/cv/vinicius-zerbini-dados-sql-bi.pdf',
+        filename: 'Vinicius-Zerbini-Dados-SQL-Python-BI.pdf',
+        label: { pt: 'Dados, SQL & Python', en: 'Data, SQL & Python' },
+        desc: {
+          pt: 'PostgreSQL, DuckDB, Python, ETL e Power BI',
+          en: 'PostgreSQL, DuckDB, Python, ETL, and Power BI'
+        }
+      },
+      {
+        id: 'powerbi-financas',
+        path: './assets/cv/vinicius-zerbini-powerbi-financas.pdf',
+        filename: 'Vinicius-Zerbini-PowerBI-Financas.pdf',
+        label: { pt: 'Power BI & Finanças', en: 'Power BI & Finance' },
+        desc: {
+          pt: 'DAX, Star Schema, DRE, Margem Real e ERP',
+          en: 'DAX, Star Schema, P&L, Real Margin, and ERP'
+        }
+      }
+    ],
+    highlights: [
+      {
+        value: { pt: 'R$ 480 mil', en: 'R$ 480K' },
+        label: {
+          pt: 'regularizados no ERP (-70% pendências)',
+          en: 'reconciled in ERP (-70% backlog)'
+        },
+        accent: 'gold'
+      },
+      {
+        value: { pt: '8h/sem', en: '8h/wk' },
+        label: {
+          pt: 'poupadas em 48 empresas via RPA',
+          en: 'saved across 48 companies via RPA'
+        },
+        accent: 'emerald'
+      },
+      {
+        value: { pt: '~50/mês', en: '~50/mo' },
+        label: {
+          pt: 'chamados padronizados (n8n + GLPI + SQL)',
+          en: 'tickets standardized (n8n + GLPI + SQL)'
+        },
+        accent: 'amber'
+      }
+    ]
+  },
+
+  tracks: [
+    { id: 'all', label: { pt: 'Todos', en: 'All' } },
+    { id: 'bi', label: { pt: 'Power BI & BI', en: 'Power BI & BI' } },
+    { id: 'automation', label: { pt: 'Automação & RPA', en: 'Automation & RPA' } },
+    { id: 'sql', label: { pt: 'SQL & Dados', en: 'SQL & Data' } },
+    { id: 'python', label: { pt: 'Python & ETL', en: 'Python & ETL' } }
+  ],
+
+  skills: {
+    groups: [
+      { id: 'bi', label: { pt: 'Power BI & Modelagem', en: 'Power BI & Modeling' } },
+      { id: 'data-sql', label: { pt: 'SQL & Dados', en: 'SQL & Data' } },
+      { id: 'automation-ai', label: { pt: 'Automação & IA', en: 'Automation & AI' } },
+      { id: 'finance-erp', label: { pt: 'Finanças & ERP', en: 'Finance & ERP' } }
+    ],
+    items: [
+      {
+        id: 'powerbi',
+        groupId: 'bi',
+        name: 'Power BI & .pbip',
+        short: 'BI',
+        context: { pt: 'Dashboards e versionamento Git', en: 'Dashboards & Git versioning' },
+        summary: {
+          pt: 'Construo painéis executivos e operacionais em formato .pbip com TMDL e PBIR, garantindo auditoria completa de modelo, páginas e medidas fora de binários fechados.',
+          en: 'I build executive and operational reports in .pbip format with TMDL and PBIR so models, pages, and measures stay auditable in Git.'
+        },
+        deliverables: {
+          pt: [
+            'LH Nautical com 3 páginas, 25 medidas e 42 relacionamentos versionados.',
+            'Grupo Disbrava com 2 páginas, 30 medidas e publicação web sob demanda.'
+          ],
+          en: [
+            'LH Nautical with 3 pages, 25 measures, and 42 versioned relationships.',
+            'Grupo Disbrava with 2 pages, 30 measures, and on-demand web embed.'
+          ]
+        },
+        evidences: [
+          { type: 'case', target: '01-lh-nautical', label: { pt: 'Case LH Nautical', en: 'LH Nautical Case' } },
+          { type: 'case', target: 'consumo-papel-disbrava', label: { pt: 'Case Disbrava', en: 'Disbrava Case' } }
+        ]
+      },
+      {
+        id: 'dax',
+        groupId: 'bi',
+        name: 'DAX',
+        short: 'KPIs',
+        context: { pt: 'Cálculos financeiros e auditoria', en: 'Financial math & auditing' },
+        summary: {
+          pt: 'Escrevo medidas em nível de linha e contexto controlado com SUMX, RELATED, TREATAS, EXCEPT e SELECTEDVALUE, evitando ambiguidade bidirecional global.',
+          en: 'I write row-level and scoped-context measures using SUMX, RELATED, TREATAS, EXCEPT, and SELECTEDVALUE while avoiding global bidirectional ambiguity.'
+        },
+        deliverables: {
+          pt: [
+            'Margem real líquida de 26,82% e ciclo de caixa de 32 dias na LH Nautical.',
+            'Normalização de ciclos irregulares de 25 a 55 dias para base 30D na Disbrava.'
+          ],
+          en: [
+            '26.82% real net margin and 32-day cash cycle in LH Nautical.',
+            'Normalized 25–55 day reading cycles onto a 30D baseline in Disbrava.'
+          ]
+        },
+        evidences: [
+          { type: 'case', target: '01-lh-nautical', label: { pt: '25 medidas LH Nautical', en: '25 LH Nautical measures' } },
+          { type: 'case', target: 'consumo-papel-disbrava', label: { pt: '30 medidas Disbrava', en: '30 Disbrava measures' } }
+        ]
+      },
+      {
+        id: 'powerquery',
+        groupId: 'bi',
+        name: 'Power Query M',
+        short: 'ETL',
+        context: { pt: 'Ingestão e tratamento sem Gateway', en: 'Ingestion & shaping without Gateway' },
+        summary: {
+          pt: 'Estruturo consultas parametrizadas, tipagem rigorosa e limpeza de bases CSV e Excel diretamente no Power Query M, preservando rastreabilidade da origem.',
+          en: 'I build parameterized queries, strict typing, and CSV/Excel cleanup directly in Power Query M while preserving source traceability.'
+        },
+        deliverables: {
+          pt: [
+            'Ingestão parametrizada dos 24 CSVs do ERP na LH Nautical.',
+            'Carga embarcada via Table.FromRows das 13 leituras na Disbrava.'
+          ],
+          en: [
+            'Parameterized ingestion of 24 ERP CSVs in LH Nautical.',
+            'Embedded Table.FromRows load of 13 meter readings in Disbrava.'
+          ]
+        },
+        evidences: [
+          { type: 'case', target: 'consumo-papel-disbrava', label: { pt: 'Ver Case Disbrava', en: 'View Disbrava Case' } },
+          { type: 'exp', target: 'exp-disbrava', label: { pt: 'Atuação na Disbrava', en: 'Disbrava Role' } }
+        ]
+      },
+      {
+        id: 'starschema',
+        groupId: 'bi',
+        name: 'Star Schema',
+        short: 'Model',
+        context: { pt: 'Modelagem dimensional escalável', en: 'Scalable dimensional modeling' },
+        summary: {
+          pt: 'Separo fatos de dimensões com calendário único e relacionamentos 1:* unidirecionais para manter performance estável e métricas consistentes entre áreas.',
+          en: 'I separate facts and dimensions with a single calendar table and 1:* single-direction relationships for stable performance and trustworthy KPIs.'
+        },
+        deliverables: {
+          pt: [
+            '8 dimensões, 9 tabelas fato e 42 relacionamentos (30 ativos / 12 inativos).',
+            'Auto Time Intelligence desativado com dCalendario centralizada.'
+          ],
+          en: [
+            '8 dimensions, 9 fact tables, and 42 relationships (30 active / 12 inactive).',
+            'Auto Time Intelligence disabled with a centralized dCalendario.'
+          ]
+        },
+        evidences: [
+          { type: 'case', target: '01-lh-nautical', label: { pt: 'Ver Modelo LH Nautical', en: 'View LH Nautical Model' } }
+        ]
+      },
+      {
+        id: 'postgresql',
+        groupId: 'data-sql',
+        name: 'PostgreSQL & SQL',
+        short: 'SQL',
+        context: { pt: 'Consultas, SLA e controle de sessões', en: 'Queries, SLA & session state' },
+        summary: {
+          pt: 'Estruturo consultas com JOINs, CTEs, Views e agregações para auditar cadastros, medir SLA de chamados e controlar sessões de automação em produção.',
+          en: 'I write queries with JOINs, CTEs, Views, and aggregations to audit records, track ticket SLAs, and manage automation session state in production.'
+        },
+        deliverables: {
+          pt: [
+            'Histórico e gargalos de atendimento no GLPI acompanhados via PostgreSQL no Detran-TO.',
+            'DDL e validação CSV vs SQL com proteção de zeros à esquerda na LH Nautical.'
+          ],
+          en: [
+            'GLPI service history and SLA bottlenecks monitored via PostgreSQL at Detran-TO.',
+            'DDL and CSV-vs-SQL validation protecting leading zeros in LH Nautical.'
+          ]
+        },
+        evidences: [
+          { type: 'exp', target: 'exp-detran', label: { pt: 'Atuação no Detran-TO', en: 'Detran-TO Role' } },
+          { type: 'case', target: '01-lh-nautical', label: { pt: 'Validação LH Nautical', en: 'LH Nautical Audit' } }
+        ]
+      },
+      {
+        id: 'duckdb',
+        groupId: 'data-sql',
+        name: 'DuckDB',
+        short: 'OLAP',
+        context: { pt: 'Validação analítica local', en: 'Local analytical validation' },
+        summary: {
+          pt: 'Uso DuckDB para consultar grandes lotes de CSVs localmente em SQL antes da modelagem no Power BI, checando chaves, nulos e reconciliação de totais.',
+          en: 'I use DuckDB to query CSV batches locally in SQL before Power BI modeling, checking keys, nulls, and total reconciliation.'
+        },
+        deliverables: {
+          pt: [
+            'Auditoria de integridade sobre 49 mil pedidos e 810 mil itens vendidos.',
+            'Reconciliação de receita bruta, impostos e devoluções antes do PBIP.'
+          ],
+          en: [
+            'Integrity audit across 49K orders and 810K items sold.',
+            'Gross revenue, tax, and return reconciliation prior to PBIP modeling.'
+          ]
+        },
+        evidences: [
+          { type: 'case', target: '01-lh-nautical', label: { pt: 'Case LH Nautical', en: 'LH Nautical Case' } }
+        ]
+      },
+      {
+        id: 'python',
+        groupId: 'data-sql',
+        name: 'Python & Pandas',
+        short: 'Py',
+        context: { pt: 'ETL, EDA e automação de planilhas', en: 'ETL, EDA & spreadsheet pipelines' },
+        summary: {
+          pt: 'Escrevo scripts em Python e Pandas para auditar esquemas, padronizar arquivos operacionais e alimentar rotinas automáticas integradas ao Google Sheets.',
+          en: 'I write Python and Pandas scripts to audit schemas, standardize operational files, and feed automated pipelines into Google Sheets.'
+        },
+        deliverables: {
+          pt: [
+            'Pipeline etl_lh_nautical.py e notebook indicium.ipynb versionados no GitHub.',
+            'Integração Python no PythonAnywhere com Google Apps Script na Disbrava.'
+          ],
+          en: [
+            'etl_lh_nautical.py script and indicium.ipynb notebook versioned on GitHub.',
+            'PythonAnywhere scripts paired with Google Apps Script at Disbrava.'
+          ]
+        },
+        evidences: [
+          { type: 'case', target: '01-lh-nautical', label: { pt: 'Script LH Nautical', en: 'LH Nautical Script' } },
+          { type: 'exp', target: 'exp-disbrava', label: { pt: 'Atuação na Disbrava', en: 'Disbrava Role' } }
+        ]
+      },
+      {
+        id: 'dataquality',
+        groupId: 'data-sql',
+        name: 'Auditoria de Dados',
+        short: 'QA',
+        context: { pt: 'Consistência e confiabilidade', en: 'Consistency & reliability' },
+        summary: {
+          pt: 'Cruzo tabelas do ERP, notas fiscais e cadastros para expor lacunas silenciosas antes que elas cheguem aos relatórios da diretoria.',
+          en: 'I cross-check ERP tables, invoices, and master data to catch silent gaps before numbers reach executive reports.'
+        },
+        deliverables: {
+          pt: [
+            'Identificação de 7.335 pedidos pagos ou confirmados sem NF-e na LH Nautical.',
+            'Auditoria cadastral e de qualidade no GLPI no Detran-TO.'
+          ],
+          en: [
+            'Flagged 7,335 paid or confirmed orders missing NF-e in LH Nautical.',
+            'Record quality and consistency auditing in GLPI at Detran-TO.'
+          ]
+        },
+        evidences: [
+          { type: 'case', target: '01-lh-nautical', label: { pt: 'Auditoria NF-e', en: 'NF-e Audit' } },
+          { type: 'exp', target: 'exp-detran', label: { pt: 'Qualidade no Detran-TO', en: 'Detran-TO Quality' } }
+        ]
+      },
+      {
+        id: 'n8n',
+        groupId: 'automation-ai',
+        name: 'n8n & APIs REST',
+        short: 'Flow',
+        context: { pt: 'Orquestração de atendimento', en: 'Service orchestration' },
+        summary: {
+          pt: 'Desenvolvo fluxos no n8n conectando webhooks, APIs REST e banco de dados para eliminar registros informais e padronizar a entrada de demandas.',
+          en: 'I build n8n workflows linking webhooks, REST APIs, and databases to eliminate ad-hoc requests and standardize ticket intake.'
+        },
+        deliverables: {
+          pt: [
+            'Chatbot WhatsApp via Evolution API integrado ao GLPI com sessões no PostgreSQL.',
+            'Cerca de 50 chamados mensais padronizados no Detran-TO.'
+          ],
+          en: [
+            'WhatsApp bot via Evolution API integrated with GLPI and PostgreSQL sessions.',
+            'Around 50 monthly tickets standardized at Detran-TO.'
+          ]
+        },
+        evidences: [
+          { type: 'exp', target: 'exp-detran', label: { pt: 'Ver Entrega no Detran-TO', en: 'View Detran-TO Delivery' } }
+        ]
+      },
+      {
+        id: 'powerautomate',
+        groupId: 'automation-ai',
+        name: 'Power Automate',
+        short: 'RPA',
+        context: { pt: 'Extração contábil repetitiva', en: 'Repetitive accounting extraction' },
+        summary: {
+          pt: 'Automatizo downloads, navegação e consolidação de relatórios em desktop com Power Automate para devolver horas semanais à gestão.',
+          en: 'I automate desktop downloads, navigation, and report consolidation with Power Automate to return weekly hours to management.'
+        },
+        deliverables: {
+          pt: [
+            'Extração automática de relatórios contábeis de 48 empresas do grupo.',
+            'Economia de 8 horas semanais da diretoria financeira na Disbrava Ford.'
+          ],
+          en: [
+            'Automated accounting report extraction for 48 group companies.',
+            '8 hours saved per week for finance leadership at Disbrava Ford.'
+          ]
+        },
+        evidences: [
+          { type: 'exp', target: 'exp-disbrava', label: { pt: 'Ver Entrega na Disbrava', en: 'View Disbrava Delivery' } }
+        ]
+      },
+      {
+        id: 'appsscript',
+        groupId: 'automation-ai',
+        name: 'Apps Script',
+        short: 'GAS',
+        context: { pt: 'Automação leve em nuvem', en: 'Lightweight cloud automation' },
+        summary: {
+          pt: 'Conecto scripts Python a planilhas Google Sheets com Apps Script para manter controles operacionais atualizados sem intervenção manual.',
+          en: 'I connect Python scripts to Google Sheets via Apps Script to keep operational trackers up to date without manual work.'
+        },
+        deliverables: {
+          pt: [
+            'Atualização automatizada de controles financeiros e operacionais na Disbrava.',
+            'Eliminação de etapas manuais de download e formatação.'
+          ],
+          en: [
+            'Automated refresh of financial and operational sheets at Disbrava.',
+            'Eliminated manual download and formatting steps.'
+          ]
+        },
+        evidences: [
+          { type: 'exp', target: 'exp-disbrava', label: { pt: 'Atuação na Disbrava', en: 'Disbrava Role' } }
+        ]
+      },
+      {
+        id: 'genai',
+        groupId: 'automation-ai',
+        name: 'IA com LGPD',
+        short: 'AI',
+        context: { pt: 'Aceleração técnica segura', en: 'Safe technical acceleration' },
+        summary: {
+          pt: 'Utilizo Claude e Gemini com prompts estruturados para revisar SQL, acelerar fluxos n8n e documentar modelos sem expor dados sensíveis.',
+          en: 'I use Claude and Gemini with structured prompts to review SQL, accelerate n8n flows, and document models without exposing sensitive data.'
+        },
+        deliverables: {
+          pt: [
+            'Revisão de consultas PostgreSQL e documentação técnica no Detran-TO.',
+            'Aceleração de scripts Python e medidas DAX na Disbrava respeitando LGPD.'
+          ],
+          en: [
+            'PostgreSQL review and technical documentation at Detran-TO.',
+            'Faster Python scripts and DAX authoring at Disbrava with strict privacy care.'
+          ]
+        },
+        evidences: [
+          { type: 'exp', target: 'exp-detran', label: { pt: 'Uso no Detran-TO', en: 'Detran-TO Usage' } },
+          { type: 'exp', target: 'exp-disbrava', label: { pt: 'Uso na Disbrava', en: 'Disbrava Usage' } }
+        ]
+      },
+      {
+        id: 'dre',
+        groupId: 'finance-erp',
+        name: 'DRE & Margem Real',
+        short: 'P&L',
+        context: { pt: 'Visão líquida de resultado', en: 'Net profitability view' },
+        summary: {
+          pt: 'Estruturo DRE líquida separando impostos, devoluções e CMV da receita bruta para apoiar precificação e leitura real de resultado por unidade.',
+          en: 'I build net P&L views separating taxes, returns, and COGS from gross revenue so leadership sees true margin by unit.'
+        },
+        deliverables: {
+          pt: [
+            'Apuração de R$ 1,13 Bi líquidos e R$ 302,42 Mi de lucro real na LH Nautical.',
+            'Pacote mensal conciliado para apoio à DRE na Disbrava Ford.'
+          ],
+          en: [
+            'Consolidated R$ 1.13B net revenue and R$ 302.42M real profit in LH Nautical.',
+            'Monthly reconciled package supporting P&L closing at Disbrava Ford.'
+          ]
+        },
+        evidences: [
+          { type: 'case', target: '01-lh-nautical', label: { pt: 'DRE LH Nautical', en: 'LH Nautical P&L' } },
+          { type: 'exp', target: 'exp-disbrava', label: { pt: 'Fechamento Disbrava', en: 'Disbrava Closing' } }
+        ]
+      },
+      {
+        id: 'conciliacao',
+        groupId: 'finance-erp',
+        name: 'Conciliação ERP',
+        short: 'ERP',
+        context: { pt: 'Saneamento de títulos e saldos', en: 'Balance & ledger cleanup' },
+        summary: {
+          pt: 'Cruzo recebimentos, notas fiscais, repasses de marketplace e títulos em aberto no ERP DealerNet para zerar divergências financeiras.',
+          en: 'I cross-check receipts, invoices, marketplace payouts, and open items inside the DealerNet ERP to eliminate balance discrepancies.'
+        },
+        deliverables: {
+          pt: [
+            'Redução de 70% das pendências históricas em 3 concessionárias: de R$ 682 mil para R$ 200 mil.',
+            'Mais de R$ 480 mil regularizados e baixa conciliada do Mercado Livre.'
+          ],
+          en: [
+            '70% backlog reduction across 3 dealerships: from R$ 682K down to R$ 200K.',
+            'Over R$ 480K reconciled plus Mercado Livre payout auditing.'
+          ]
+        },
+        evidences: [
+          { type: 'exp', target: 'exp-disbrava', label: { pt: 'Ver Resultado Disbrava', en: 'View Disbrava Impact' } }
+        ]
+      },
+      {
+        id: 'custos',
+        groupId: 'finance-erp',
+        name: 'Gestão de Custos',
+        short: 'Cost',
+        context: { pt: 'Diagnóstico de desperdício', en: 'Waste diagnostics' },
+        summary: {
+          pt: 'Transformo despesas físicas e centros de custo em indicadores acionáveis para priorizar digitalização e redução de gastos recorrentes.',
+          en: 'I turn physical expenses and cost centers into actionable indicators to prioritize digitization and recurring spend reduction.'
+        },
+        deliverables: {
+          pt: [
+            '191.695 páginas analisadas apontando 66% do consumo no Financeiro Ford.',
+            'Potencial de corte de até 50% do custo estimado de R$ 11.463.'
+          ],
+          en: [
+            '191,695 pages analyzed showing 66% concentration in Ford Finance.',
+            'Potential cut of up to 50% from R$ 11,463 estimated spend.'
+          ]
+        },
+        evidences: [
+          { type: 'case', target: 'consumo-papel-disbrava', label: { pt: 'Case Consumo de Papel', en: 'Paper Audit Case' } }
+        ]
+      },
+      {
+        id: 'sla',
+        groupId: 'finance-erp',
+        name: 'Indicadores SLA',
+        short: 'SLA',
+        context: { pt: 'Gargalos de atendimento', en: 'Service bottlenecks' },
+        summary: {
+          pt: 'Transformo dados brutos de fila e atendimento em métricas gerenciais de prazo para cobrança de fornecedores e melhoria de processo.',
+          en: 'I turn raw queue and ticket logs into management SLA metrics to follow up on vendors and improve workflows.'
+        },
+        deliverables: {
+          pt: [
+            'Monitoramento contínuo de chamados e gargalos no GLPI no Detran-TO.',
+            'Suporte presencial e remoto a mais de 80 usuários na Disbrava Ford.'
+          ],
+          en: [
+            'Ongoing ticket and bottleneck monitoring in GLPI at Detran-TO.',
+            'On-site and remote support for 80+ users at Disbrava Ford.'
+          ]
+        },
+        evidences: [
+          { type: 'exp', target: 'exp-detran', label: { pt: 'SLA no Detran-TO', en: 'Detran-TO SLA' } },
+          { type: 'exp', target: 'exp-disbrava', label: { pt: 'Suporte na Disbrava', en: 'Disbrava Support' } }
+        ]
+      }
+    ]
+  },
+
+  career: {
+    experience: [
+      {
+        id: 'exp-detran',
+        current: true,
+        company: 'Detran-TO',
+        role: {
+          pt: 'Analista de TI | Dados, Indicadores e Automação de Processos',
+          en: 'IT Analyst | Data, Indicators & Process Automation'
+        },
+        period: { pt: 'Mai 2026 – Presente', en: 'May 2026 – Present' },
+        location: { pt: 'Araguaína, TO', en: 'Araguaína, TO, Brazil' },
+        progression: null,
+        impactDelta: {
+          before: { pt: 'Pedidos informais', en: 'Ad-hoc requests' },
+          after: { pt: '~50 chamados/mês padronizados', en: '~50 tickets/mo standardized' }
+        },
+        summary: {
+          pt: 'Atuo na sustentação de sistemas críticos, na análise de dados operacionais e na automação do atendimento técnico às unidades.',
+          en: 'I support critical systems, analyze operational data, and automate technical service intake across regional units.'
+        },
+        bullets: {
+          pt: [
+            'Desenvolvi do zero um chatbot no n8n integrando WhatsApp via Evolution API ao GLPI, com PostgreSQL controlando sessões e consulta de tickets, padronizando cerca de 50 atendimentos mensais.',
+            'Estruturo consultas SQL no PostgreSQL com JOINs, CTEs, Views e agregações para extrair históricos, auditar consistência cadastral, calcular SLA e mapear gargalos recorrentes.',
+            'Transformo dados de atendimento em indicadores gerenciais e mantenho sistemas, biometria de CNH, rede local e acessos vinculados ao CPF em conformidade com a LGPD.',
+            'Uso Claude e Gemini com prompts estruturados para acelerar fluxos n8n, revisar SQL e documentar processos sem expor dados sensíveis.'
+          ],
+          en: [
+            'I built an n8n chatbot from scratch integrating WhatsApp via Evolution API into GLPI, using PostgreSQL to manage sessions and ticket lookups for ~50 standardized requests monthly.',
+            'I write PostgreSQL queries with JOINs, CTEs, Views, and aggregations to pull history, audit records, calculate SLAs, and map recurring bottlenecks.',
+            'I convert service data into management indicators while maintaining critical systems, CNH biometrics, LAN infrastructure, and CPF-linked access under LGPD rules.',
+            'I use Claude and Gemini with structured prompts to speed up n8n flows, review SQL, and document processes without exposing sensitive data.'
+          ]
+        },
+        tools: ['PostgreSQL', 'SQL', 'n8n', 'Evolution API', 'GLPI', 'APIs REST', 'SLA', 'LGPD'],
+        relatedCaseSlug: ''
+      },
+      {
+        id: 'exp-disbrava',
+        current: false,
+        company: 'Disbrava Ford',
+        role: {
+          pt: 'Assistente Administrativo Financeiro | BI, Dados e Automação',
+          en: 'Finance & Admin Analyst | BI, Data & Automation'
+        },
+        period: { pt: 'Out 2023 – Out 2025', en: 'Oct 2023 – Oct 2025' },
+        location: { pt: 'Araguaína, TO', en: 'Araguaína, TO, Brazil' },
+        progression: {
+          pt: 'Evolução interna: comecei no Suporte de TI no 1º ano (Out 2023 – Out 2024) atendendo 80+ usuários e automatizando planilhas, até assumir dedicação exclusiva a Finanças, BI e Automação reportando à diretoria.',
+          en: 'Internal growth: started in IT Support during year 1 (Oct 2023 – Oct 2024) assisting 80+ users and automating spreadsheets, moving to full-time Finance, BI, and Automation reporting to leadership.'
+        },
+        impactDelta: {
+          before: { pt: 'R$ 682 mil pendentes', en: 'R$ 682K open backlog' },
+          after: { pt: 'R$ 480 mil regularizados (-70%)', en: 'R$ 480K reconciled (-70%)' }
+        },
+        summary: {
+          pt: 'Cuidei de relatórios gerenciais, auditoria no ERP DealerNet, conciliação financeira e automações contábeis para um grupo com 48 empresas.',
+          en: 'I handled management reporting, DealerNet ERP auditing, financial reconciliation, and accounting automation across a 48-company group.'
+        },
+        bullets: {
+          pt: [
+            'Reduzi em 70% as pendências históricas de três concessionárias, de R$ 682 mil para R$ 200 mil, regularizando mais de R$ 480 mil no ERP.',
+            'Automatizei com Power Automate Desktop a extração de relatórios contábeis das 48 empresas para fechamentos mensais e metas semanais, poupando 8 horas semanais da diretoria financeira.',
+            'Construí dashboards no Power BI com DAX e Power Query para margem real, fluxo de caixa, contas a receber, inadimplência e diagnóstico de 191.695 páginas impressas.',
+            'Integrei scripts Python no PythonAnywhere ao Google Apps Script para atualizar planilhas e executei conciliação bancária, baixas no ERP e auditoria de repasses do Mercado Livre.'
+          ],
+          en: [
+            'I cut legacy backlog by 70% across three dealerships, from R$ 682K down to R$ 200K, reconciling over R$ 480K inside the ERP.',
+            'I automated accounting report extraction for 48 companies with Power Automate Desktop for monthly closings and weekly targets, saving 8 hours per week for finance leadership.',
+            'I built Power BI dashboards with DAX and Power Query tracking real margin, cash flow, receivables, delinquency, and a 191,695-page paper consumption audit.',
+            'I linked PythonAnywhere scripts with Google Apps Script to refresh sheets and handled daily bank reconciliation, ERP postings, and Mercado Livre payout audits.'
+          ]
+        },
+        tools: ['Power BI', 'DAX', 'Power Query', 'Power Automate', 'Python', 'ERP DealerNet', 'Conciliação'],
+        relatedCaseSlug: 'consumo-papel-disbrava'
+      },
+      {
+        id: 'exp-dith2',
+        current: false,
+        company: 'Dith2 Agência Digital',
+        role: {
+          pt: 'Desenvolvedor Front-end',
+          en: 'Front-end Developer'
+        },
+        period: { pt: 'Fev 2023 – Jun 2023', en: 'Feb 2023 – Jun 2023' },
+        location: { pt: 'Araguaína, TO', en: 'Araguaína, TO, Brazil' },
+        progression: null,
+        impactDelta: null,
+        summary: {
+          pt: 'Atuei no desenvolvimento e manutenção de sites institucionais responsivos para clientes da agência.',
+          en: 'I developed and maintained responsive institutional websites for agency clients.'
+        },
+        bullets: {
+          pt: [
+            'Estruturei e publiquei páginas responsivas em WordPress com customizações em HTML e CSS.',
+            'Ajustei cada entrega à identidade visual e aos requisitos de performance e responsividade de cada cliente.'
+          ],
+          en: [
+            'I structured and shipped responsive WordPress pages with custom HTML and CSS.',
+            'I tailored each delivery to client brand guidelines, performance, and mobile responsiveness.'
+          ]
+        },
+        tools: ['HTML', 'CSS', 'WordPress', 'Responsividade'],
+        relatedCaseSlug: ''
+      }
+    ],
+    education: [
+      {
+        institution: 'IFTO — Instituto Federal do Tocantins',
+        degree: {
+          pt: 'Superior de Tecnologia em Análise e Desenvolvimento de Sistemas',
+          en: 'B.Tech in Systems Analysis and Development'
+        },
+        period: { pt: 'Jan 2023 – Dez 2025 • Concluído', en: 'Jan 2023 – Dec 2025 • Completed' }
+      },
+      {
+        institution: 'IFTO — Instituto Federal do Tocantins',
+        degree: {
+          pt: 'Técnico Integrado em Informática',
+          en: 'Integrated Technical Degree in Informatics'
+        },
+        period: { pt: 'Jan 2020 – Dez 2022 • Concluído', en: 'Jan 2020 – Dec 2022 • Completed' }
+      }
+    ],
+    certifications: [
+      {
+        name: { pt: 'SQL (Basic)', en: 'SQL (Basic)' },
+        issuer: { pt: 'HackerRank', en: 'HackerRank' }
+      },
+      {
+        name: { pt: 'TypeScript', en: 'TypeScript' },
+        issuer: { pt: 'Certificação Técnica', en: 'Technical Certification' }
+      },
+      {
+        name: { pt: 'JavaScript Avançado', en: 'Advanced JavaScript' },
+        issuer: { pt: 'Certificação Técnica', en: 'Technical Certification' }
+      }
+    ]
+  },
+
+  contactOptions: {
+    purposes: [
+      {
+        id: 'hiring',
+        label: { pt: 'Vaga / Entrevista', en: 'Job / Interview' },
+        subject: { pt: 'Oportunidade em Dados e BI', en: 'Data & BI Opportunity' },
+        intro: {
+          pt: 'Gostaria de conversar sobre uma oportunidade na área de dados e BI.',
+          en: 'I would like to discuss a Data & BI opportunity.'
+        }
+      },
+      {
+        id: 'bi',
+        label: { pt: 'Projeto de Power BI', en: 'Power BI Project' },
+        subject: { pt: 'Projeto de Power BI e Indicadores', en: 'Power BI & KPI Project' },
+        intro: {
+          pt: 'Gostaria de conversar sobre estruturação de indicadores e dashboards no Power BI.',
+          en: 'I would like to discuss KPI modeling and Power BI dashboards.'
+        }
+      },
+      {
+        id: 'automation',
+        label: { pt: 'Automação / n8n / RPA', en: 'Automation / n8n / RPA' },
+        subject: { pt: 'Automação de Processos', en: 'Process Automation' },
+        intro: {
+          pt: 'Gostaria de conversar sobre automação de rotinas com n8n, Power Automate ou Python.',
+          en: 'I would like to discuss workflow automation using n8n, Power Automate, or Python.'
+        }
+      },
+      {
+        id: 'sql',
+        label: { pt: 'Consultoria SQL & Dados', en: 'SQL & Data Consulting' },
+        subject: { pt: 'Consultoria em SQL e Dados', en: 'SQL & Data Consulting' },
+        intro: {
+          pt: 'Gostaria de conversar sobre auditoria, consultas SQL ou modelagem de dados.',
+          en: 'I would like to discuss data auditing, SQL queries, or data modeling.'
+        }
+      }
+    ],
+    areas: [
+      { id: 'data-bi', label: { pt: 'Dados & BI', en: 'Data & BI' } },
+      { id: 'finance', label: { pt: 'Financeiro & Controladoria', en: 'Finance & Controlling' } },
+      { id: 'operations', label: { pt: 'Operações & SLA', en: 'Operations & SLA' } },
+      { id: 'other', label: { pt: 'Outro contexto', en: 'Other context' } }
+    ]
   },
 
   analytics: {
@@ -68,6 +702,14 @@ window.PORTFOLIO_CONFIG = {
       brandTitle: 'Habini86',
       brandSubtitle: 'Portfólio BI',
       navAria: 'Links principais',
+      navSectionsAria: 'Navegação das seções',
+      navProjects: 'Projetos',
+      navSkills: 'Competências',
+      navTrajectory: 'Trajetória',
+      navContact: 'Contato',
+      navMenuOpenAria: 'Abrir menu de navegação',
+      navMenuCloseAria: 'Fechar menu de navegação',
+      navMenuLabel: 'Menu',
       catalogAria: 'Catálogo de projetos',
       navGithub: 'GitHub',
       navLinkedin: 'LinkedIn',
@@ -132,13 +774,81 @@ window.PORTFOLIO_CONFIG = {
       cookieBannerText: 'Este site coleta alguns dados de navegação. Você aceita o uso de cookies?',
       cookieAcceptBtn: 'Aceitar',
       cookieDeclineBtn: 'Recusar',
-      footerCookiePrefsBtn: 'Preferências de cookies'
+      footerCookiePrefsBtn: 'Preferências de cookies',
+      announceCaseOpened: 'Case aberto:',
+      announceHomeReturned: 'Voltou para a página inicial do portfólio.',
+      announceThemeDark: 'Tema escuro ativado.',
+      announceThemeLight: 'Tema claro ativado.',
+      announceLangChanged: 'Idioma alterado para Português.',
+      announceEmailCopied: 'E-mail copiado para a área de transferência.',
+      announcePreviewChanged: 'Prévia exibida:',
+      announceTrackChanged: 'Filtro aplicado:',
+      announceSkillChanged: 'Competência selecionada:',
+      announceCodeCopied: 'Código copiado para a área de transferência.',
+      announceMessageCopied: 'Mensagem pronta copiada para a área de transferência.',
+      heroCtaProjects: 'Ver Projetos',
+      heroCtaCv: 'Baixar CV (PDF)',
+      heroCtaContact: 'Falar Comigo',
+      cvMenuTitle: 'Escolha o foco do currículo:',
+      cvCheckingLabel: 'Verificando arquivo...',
+      cvFallbackPrefix: 'O arquivo solicitado ainda não está publicado. Baixei a versão disponível:',
+      cvUnavailableTitle: 'PDFs do currículo em atualização no repositório.',
+      cvUnavailableBody: 'Para não abrir uma página vazia, você pode me chamar no LinkedIn ou enviar uma mensagem pronta abaixo.',
+      cvUnavailableContactBtn: 'Ir para Contato Guiado',
+      cvUnavailableLinkedinBtn: 'Abrir LinkedIn',
+      cvDownloadedPrefix: 'Download iniciado:',
+      filterTracksAria: 'Filtrar projetos por trilha',
+      skillsLabel: 'Competências e Evidências',
+      skillsSubtitle: 'Cada competência abaixo leva direto a um case auditável ou a uma entrega real na minha trajetória.',
+      skillsKeyboardHint: 'Dica: use as setas do teclado para navegar entre as teclas.',
+      skillsDeliverablesLabel: 'Entregas reais',
+      skillsEvidenceLabel: 'Ver evidência',
+      skillsGridAria: 'Lista interativa de competências',
+      trajectoryLabel: 'Trajetória Profissional',
+      trajectorySubtitle: 'Da sustentação de TI ao financeiro, BI, SQL e automação em produção.',
+      trajectoryCurrentBadge: 'Atual',
+      trajectoryDetailsToggle: 'Ver atividades e entregas',
+      trajectoryCaseLinkBtn: 'Ver case relacionado',
+      educationTitle: 'Formação Acadêmica',
+      certificationsTitle: 'Certificações',
+      contactSectionTitle: 'Contato Guiado',
+      contactSectionSubtitle: 'Monte uma mensagem rápida ou copie o texto pronto caso não use cliente de e-mail no navegador.',
+      contactPurposeLabel: '1. Motivo do contato',
+      contactAreaLabel: '2. Área ou contexto',
+      contactNameLabel: '3. Seu nome ou empresa (opcional)',
+      contactNamePlaceholder: 'Ex.: Ana — Empresa X',
+      contactPreviewLabel: 'Prévia da mensagem',
+      contactToLabel: 'Para',
+      contactSubjectLabel: 'Assunto',
+      contactMailtoBtn: 'Abrir no E-mail',
+      contactCopyMsgBtn: 'Copiar mensagem pronta',
+      contactMsgCopiedBtn: 'Mensagem copiada',
+      contactDirectHint: 'Acesso direto:',
+      codeCopyBtn: 'Copiar código',
+      codeCopiedBtn: 'Código copiado',
+      codeTabsAria: 'Arquivos de código do case',
+      stageArchitectureBadge: 'Arquitetura e Fluxo',
+      stageCodeBadge: 'Código Auditável',
+      stageGalleryBadge: 'Evidências e Telas',
+      auditWorkflowBtn: 'Fluxo n8n (JSON)',
+      auditSqlBtn: 'Consultas SQL',
+      auditGenericLinkBtn: 'Ver artefato',
+      impactDeltaBeforeLabel: 'Antes',
+      impactDeltaAfterLabel: 'Depois'
     },
     en: {
       documentTitle: 'BI Portfolio | Habini86',
       brandTitle: 'Habini86',
       brandSubtitle: 'BI Portfolio',
       navAria: 'Main links',
+      navSectionsAria: 'Section navigation',
+      navProjects: 'Projects',
+      navSkills: 'Skills',
+      navTrajectory: 'Experience',
+      navContact: 'Contact',
+      navMenuOpenAria: 'Open navigation menu',
+      navMenuCloseAria: 'Close navigation menu',
+      navMenuLabel: 'Menu',
       catalogAria: 'Project catalog',
       navGithub: 'GitHub',
       navLinkedin: 'LinkedIn',
@@ -203,7 +913,67 @@ window.PORTFOLIO_CONFIG = {
       cookieBannerText: 'This site collects some browsing data. Do you accept cookies?',
       cookieAcceptBtn: 'Accept',
       cookieDeclineBtn: 'Decline',
-      footerCookiePrefsBtn: 'Cookie preferences'
+      footerCookiePrefsBtn: 'Cookie preferences',
+      announceCaseOpened: 'Opened case:',
+      announceHomeReturned: 'Returned to portfolio home.',
+      announceThemeDark: 'Dark theme enabled.',
+      announceThemeLight: 'Light theme enabled.',
+      announceLangChanged: 'Language switched to English.',
+      announceEmailCopied: 'Email copied to clipboard.',
+      announcePreviewChanged: 'Showing preview:',
+      announceTrackChanged: 'Filter applied:',
+      announceSkillChanged: 'Selected skill:',
+      announceCodeCopied: 'Code copied to clipboard.',
+      announceMessageCopied: 'Formatted message copied to clipboard.',
+      heroCtaProjects: 'View Projects',
+      heroCtaCv: 'Download CV (PDF)',
+      heroCtaContact: 'Get in Touch',
+      cvMenuTitle: 'Choose your resume focus:',
+      cvCheckingLabel: 'Checking file...',
+      cvFallbackPrefix: 'The requested file is not published yet. Downloaded the available version instead:',
+      cvUnavailableTitle: 'Resume PDFs are currently being updated in the repository.',
+      cvUnavailableBody: 'To avoid a broken page, you can reach out directly on LinkedIn or send a ready-to-copy message below.',
+      cvUnavailableContactBtn: 'Go to Guided Contact',
+      cvUnavailableLinkedinBtn: 'Open LinkedIn',
+      cvDownloadedPrefix: 'Download started:',
+      filterTracksAria: 'Filter projects by track',
+      skillsLabel: 'Skills & Real Evidence',
+      skillsSubtitle: 'Every skill below links directly to an auditable case study or a concrete delivery in my career.',
+      skillsKeyboardHint: 'Tip: use arrow keys to move across skill keys.',
+      skillsDeliverablesLabel: 'Real deliveries',
+      skillsEvidenceLabel: 'View evidence',
+      skillsGridAria: 'Interactive skills list',
+      trajectoryLabel: 'Experience & Career',
+      trajectorySubtitle: 'From IT support into finance, BI, SQL, and production automation.',
+      trajectoryCurrentBadge: 'Current',
+      trajectoryDetailsToggle: 'View responsibilities and impact',
+      trajectoryCaseLinkBtn: 'Open related case',
+      educationTitle: 'Education',
+      certificationsTitle: 'Certifications',
+      contactSectionTitle: 'Guided Contact',
+      contactSectionSubtitle: 'Draft a quick message or copy the ready-to-send text if you do not use a desktop mail app.',
+      contactPurposeLabel: '1. Reason for reaching out',
+      contactAreaLabel: '2. Area or context',
+      contactNameLabel: '3. Your name or company (optional)',
+      contactNamePlaceholder: 'E.g., Alex — Company X',
+      contactPreviewLabel: 'Message preview',
+      contactToLabel: 'To',
+      contactSubjectLabel: 'Subject',
+      contactMailtoBtn: 'Open Email Client',
+      contactCopyMsgBtn: 'Copy ready message',
+      contactMsgCopiedBtn: 'Message copied',
+      contactDirectHint: 'Direct links:',
+      codeCopyBtn: 'Copy code',
+      codeCopiedBtn: 'Code copied',
+      codeTabsAria: 'Case code files',
+      stageArchitectureBadge: 'Architecture & Flow',
+      stageCodeBadge: 'Auditable Code',
+      stageGalleryBadge: 'Evidence & Screens',
+      auditWorkflowBtn: 'n8n Workflow (JSON)',
+      auditSqlBtn: 'SQL Queries',
+      auditGenericLinkBtn: 'Open artifact',
+      impactDeltaBeforeLabel: 'Before',
+      impactDeltaAfterLabel: 'After'
     }
   },
 
@@ -211,6 +981,8 @@ window.PORTFOLIO_CONFIG = {
     {
       id: '01-lh-nautical',
       slug: '01-lh-nautical',
+      track: 'bi',
+      stage: { mode: 'powerbi-embed' },
       category: {
         pt: 'Varejo Náutico e Operações',
         en: 'Marine Retail & Operations'
@@ -353,6 +1125,8 @@ window.PORTFOLIO_CONFIG = {
     {
       id: 'consumo-papel-disbrava',
       slug: 'consumo-papel-disbrava',
+      track: 'bi',
+      stage: { mode: 'powerbi-embed' },
       category: {
         pt: 'Eficiência Operacional e Custos',
         en: 'Operational Efficiency & Costs'

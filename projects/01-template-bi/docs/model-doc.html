@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="../../../assets/js/theme-init.js?v=20270104"></script>
   <title>Projeto BI — Documentação do Modelo Semântico</title>
   <meta
     name="description"
@@ -16,11 +17,11 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="../../../assets/css/style.css?v=20261229" />
+  <link rel="stylesheet" href="../../../assets/css/style.css?v=20270104" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="../../../assets/js/tailwind.config.js?v=20261229"></script>
+  <script src="../../../assets/js/tailwind.config.js?v=20270104"></script>
   <script defer src="https://unpkg.com/lucide@1.89.0/dist/umd/lucide.min.js"></script>
-  <script defer src="./model-doc.js?v=20261229"></script>
+  <script defer src="./model-doc.js?v=20270104"></script>
   <script defer src="https://unpkg.com/alpinejs@3.17.6/dist/cdn.min.js"></script>
 </head>
 <body class="bg-canvas text-ink font-sans min-h-screen flex flex-col antialiased transition-colors duration-200" x-data="modelDocApp" x-cloak>
@@ -31,6 +32,7 @@
   >
     Pular para o conteúdo principal
   </a>
+  <div class="reading-progress" aria-hidden="true"></div>
 
   <header class="sticky top-0 z-30 border-b border-subtle bg-header-bg backdrop-blur">
     <div class="site-container min-h-[4rem] flex flex-wrap items-center justify-between gap-2 sm:gap-4 py-1 sm:py-0">
@@ -210,7 +212,7 @@
     </section>
 
     <!-- Tabelas e Chaves -->
-    <section class="space-y-4">
+    <section class="lazy-section lazy-section--docs-table space-y-4">
       <h2 class="type-h2 font-display text-ink" x-text="t.structureHeading">
         Estrutura Dimensional em Star Schema
       </h2>
@@ -250,7 +252,7 @@
     </section>
 
     <!-- Medidas DAX -->
-    <section class="space-y-4">
+    <section class="lazy-section lazy-section--docs-dax space-y-4">
       <h2 class="type-h2 font-display text-ink">
         <span x-text="t.daxHeadingPrefix">Catálogo de Medidas DAX em</span>
         <a
