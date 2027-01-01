@@ -588,7 +588,7 @@ document.addEventListener('alpine:init', () => {
           .map((item) => ({
             id: item.id,
             groupId: item.groupId,
-            name: item.name,
+            name: this.localizeText(item.name),
             short: item.short || '',
             context: this.localizeText(item.context),
             summary: this.localizeText(item.summary),
@@ -698,7 +698,9 @@ document.addEventListener('alpine:init', () => {
           : null,
         summary: this.localizeText(exp.summary),
         bullets: (exp.bullets && (exp.bullets[this.lang] || exp.bullets.pt)) || [],
-        tools: Array.isArray(exp.tools) ? exp.tools : [],
+        tools: Array.isArray(exp.tools)
+          ? exp.tools
+          : ((exp.tools && (exp.tools[this.lang] || exp.tools.pt)) || []),
         relatedCaseSlug: exp.relatedCaseSlug || ''
       }));
     },

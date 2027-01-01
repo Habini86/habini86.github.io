@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script src="../../../assets/js/theme-init.js?v=20270104"></script>
+  <script src="../../../assets/js/theme-init.js?v=20270105"></script>
   <title>Projeto BI — Documentação do Modelo Semântico</title>
   <meta
     name="description"
@@ -17,11 +17,11 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="../../../assets/css/style.css?v=20270104" />
+  <link rel="stylesheet" href="../../../assets/css/style.css?v=20270105" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="../../../assets/js/tailwind.config.js?v=20270104"></script>
+  <script src="../../../assets/js/tailwind.config.js?v=20270105"></script>
   <script defer src="https://unpkg.com/lucide@1.89.0/dist/umd/lucide.min.js"></script>
-  <script defer src="./model-doc.js?v=20270104"></script>
+  <script defer src="./model-doc.js?v=20270105"></script>
   <script defer src="https://unpkg.com/alpinejs@3.17.6/dist/cdn.min.js"></script>
 </head>
 <body class="bg-canvas text-ink font-sans min-h-screen flex flex-col antialiased transition-colors duration-200" x-data="modelDocApp" x-cloak>
@@ -277,7 +277,7 @@
               </div>
               <div class="flex items-center gap-2.5 shrink-0">
                 <span class="px-2.5 py-0.5 rounded-md type-badge font-mono bg-canvas text-ink-secondary border border-subtle">
-                  <span x-text="group.items.length"></span> <span x-text="t.measuresCountSuffix">medidas</span>
+                  <span x-text="group.items.length"></span> <span x-text="group.items.length === 1 ? (lang === 'en' ? 'measure' : 'medida') : t.measuresCountSuffix">medidas</span>
                 </span>
                 <i data-lucide="chevron-down" class="w-4 h-4 text-ink-muted transition-transform group-open:rotate-180"></i>
               </div>

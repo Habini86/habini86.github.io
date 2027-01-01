@@ -131,9 +131,13 @@ button:focus-visible,
 
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
   gap: clamp(1.25rem, 2.5vw, 2rem);
   align-items: stretch;
+}
+
+.projects-grid--single {
+  max-width: 40rem;
 }
 
 .cards-subgrid-2,
@@ -490,6 +494,7 @@ html.light .cookie-banner-btn-accept:hover {
 .hero-backdrop {
   position: relative;
   isolation: isolate;
+  z-index: 20;
 }
 
 .hero-backdrop::before {

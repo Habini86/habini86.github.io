@@ -280,7 +280,7 @@ window.PORTFOLIO_CONFIG = {
       {
         id: 'dataquality',
         groupId: 'data-sql',
-        name: 'Auditoria de Dados',
+        name: { pt: 'Auditoria de Dados', en: 'Data Auditing' },
         short: 'QA',
         context: { pt: 'Consistência e confiabilidade', en: 'Consistency & reliability' },
         summary: {
@@ -377,7 +377,7 @@ window.PORTFOLIO_CONFIG = {
       {
         id: 'genai',
         groupId: 'automation-ai',
-        name: 'IA com LGPD',
+        name: { pt: 'IA com LGPD', en: 'AI & Privacy (LGPD)' },
         short: 'AI',
         context: { pt: 'Aceleração técnica segura', en: 'Safe technical acceleration' },
         summary: {
@@ -402,7 +402,7 @@ window.PORTFOLIO_CONFIG = {
       {
         id: 'dre',
         groupId: 'finance-erp',
-        name: 'DRE & Margem Real',
+        name: { pt: 'DRE & Margem Real', en: 'P&L & Real Margin' },
         short: 'P&L',
         context: { pt: 'Visão líquida de resultado', en: 'Net profitability view' },
         summary: {
@@ -427,7 +427,7 @@ window.PORTFOLIO_CONFIG = {
       {
         id: 'conciliacao',
         groupId: 'finance-erp',
-        name: 'Conciliação ERP',
+        name: { pt: 'Conciliação ERP', en: 'ERP Reconciliation' },
         short: 'ERP',
         context: { pt: 'Saneamento de títulos e saldos', en: 'Balance & ledger cleanup' },
         summary: {
@@ -451,7 +451,7 @@ window.PORTFOLIO_CONFIG = {
       {
         id: 'custos',
         groupId: 'finance-erp',
-        name: 'Gestão de Custos',
+        name: { pt: 'Gestão de Custos', en: 'Cost Management' },
         short: 'Cost',
         context: { pt: 'Diagnóstico de desperdício', en: 'Waste diagnostics' },
         summary: {
@@ -475,7 +475,7 @@ window.PORTFOLIO_CONFIG = {
       {
         id: 'sla',
         groupId: 'finance-erp',
-        name: 'Indicadores SLA',
+        name: { pt: 'Indicadores SLA', en: 'SLA Indicators' },
         short: 'SLA',
         context: { pt: 'Gargalos de atendimento', en: 'Service bottlenecks' },
         summary: {
@@ -574,7 +574,10 @@ window.PORTFOLIO_CONFIG = {
             'I linked PythonAnywhere scripts with Google Apps Script to refresh sheets and handled daily bank reconciliation, ERP postings, and Mercado Livre payout audits.'
           ]
         },
-        tools: ['Power BI', 'DAX', 'Power Query', 'Power Automate', 'Python', 'ERP DealerNet', 'Conciliação'],
+        tools: {
+          pt: ['Power BI', 'DAX', 'Power Query', 'Power Automate', 'Python', 'ERP DealerNet', 'Conciliação'],
+          en: ['Power BI', 'DAX', 'Power Query', 'Power Automate', 'Python', 'ERP DealerNet', 'Reconciliation']
+        },
         relatedCaseSlug: 'consumo-papel-disbrava'
       },
       {
@@ -603,7 +606,10 @@ window.PORTFOLIO_CONFIG = {
             'I tailored each delivery to client brand guidelines, performance, and mobile responsiveness.'
           ]
         },
-        tools: ['HTML', 'CSS', 'WordPress', 'Responsividade'],
+        tools: {
+          pt: ['HTML', 'CSS', 'WordPress', 'Responsividade'],
+          en: ['HTML', 'CSS', 'WordPress', 'Responsive Design']
+        },
         relatedCaseSlug: ''
       }
     ],
