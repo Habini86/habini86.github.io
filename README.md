@@ -44,14 +44,14 @@ Entregas reais de **SQL em PostgreSQL**, **n8n + WhatsApp (Evolution API) + GLPI
 
 ---
 
-## 3. Ativação do Download de CV (`./assets/cv/`)
+## 3. Download de CV (`./assets/cv/`)
 
-O botão **Baixar CV (PDF)** no Hero suporta dois arquivos de foco dentro de `./assets/cv/`:
+O botão **Baixar CV (PDF)** no Hero oferece dois currículos ativos em `./assets/cv/`:
 
-- `./assets/cv/vinicius-zerbini-dados-sql-bi.pdf` *(Dados, SQL & Python)*
-- `./assets/cv/vinicius-zerbini-powerbi-financas.pdf` *(Power BI & Finanças)*
+- `./assets/cv/vinicius-zerbini-analise-dados-bi.pdf` *(Análise de Dados & BI)*
+- `./assets/cv/vinicius-zerbini-financeiro.pdf` *(Analista / Assistente Financeiro)*
 
-**Trava anti-404 automática:** o clique verifica via `HEAD` se o PDF existe antes de disparar o download. Enquanto os arquivos não forem depositados em `./assets/cv/`, o visitante não cai em página 404 — vê uma mensagem amigável com atalho para o **Contato Guiado** e **LinkedIn**. Se apenas um dos dois arquivos existir, o portfólio baixa a versão disponível avisando o usuário.
+**Trava anti-404 automática:** o clique verifica via `HEAD` se o PDF existe antes de disparar o download. Caso algum arquivo seja removido ou substituído, o portfólio faz fallback para o outro arquivo disponível ou exibe uma mensagem amigável com atalho para o **Contato Guiado** e **LinkedIn**.
 
 ---
 

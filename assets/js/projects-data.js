@@ -35,28 +35,28 @@ window.PORTFOLIO_CONFIG = {
       en: 'Palmas, TO (Brazil) — Remote, Hybrid, or On-site'
     },
     educationBadge: {
-      pt: 'Tecnólogo em ADS — IFTO (Concluído)',
-      en: 'B.Tech in Systems Analysis & Dev — IFTO (Completed)'
+      pt: 'Graduação Superior em ADS — IFTO (Concluído)',
+      en: 'Higher Education Degree in Systems Analysis & Dev — IFTO (Completed)'
     },
     cvOptions: [
       {
-        id: 'dados-sql-bi',
-        path: './assets/cv/vinicius-zerbini-dados-sql-bi.pdf',
-        filename: 'Vinicius-Zerbini-Dados-SQL-Python-BI.pdf',
-        label: { pt: 'Dados, SQL & Python', en: 'Data, SQL & Python' },
+        id: 'analise-dados-bi',
+        path: './assets/cv/vinicius-zerbini-analise-dados-bi.pdf',
+        filename: 'Vinicius-Zerbini-Analise-Dados-BI.pdf',
+        label: { pt: 'Análise de Dados & BI', en: 'Data Analytics & BI' },
         desc: {
-          pt: 'PostgreSQL, DuckDB, Python, ETL e Power BI',
-          en: 'PostgreSQL, DuckDB, Python, ETL, and Power BI'
+          pt: 'Power BI, SQL, Python e Automação',
+          en: 'Power BI, SQL, Python & Automation'
         }
       },
       {
-        id: 'powerbi-financas',
-        path: './assets/cv/vinicius-zerbini-powerbi-financas.pdf',
-        filename: 'Vinicius-Zerbini-PowerBI-Financas.pdf',
-        label: { pt: 'Power BI & Finanças', en: 'Power BI & Finance' },
+        id: 'analista-financeiro',
+        path: './assets/cv/vinicius-zerbini-financeiro.pdf',
+        filename: 'Vinicius-Zerbini-Analista-Assistente-Financeiro.pdf',
+        label: { pt: 'Analista / Assistente Financeiro', en: 'Financial Analyst / Assistant' },
         desc: {
-          pt: 'DAX, Star Schema, DRE, Margem Real e ERP',
-          en: 'DAX, Star Schema, P&L, Real Margin, and ERP'
+          pt: 'Conciliação, ERP, Excel e Power BI',
+          en: 'Reconciliation, ERP, Excel & Power BI'
         }
       }
     ],
@@ -617,8 +617,8 @@ window.PORTFOLIO_CONFIG = {
       {
         institution: 'IFTO — Instituto Federal do Tocantins',
         degree: {
-          pt: 'Superior de Tecnologia em Análise e Desenvolvimento de Sistemas',
-          en: 'B.Tech in Systems Analysis and Development'
+          pt: 'Graduação Superior em Análise e Desenvolvimento de Sistemas',
+          en: 'Higher Education Degree in Systems Analysis and Development'
         },
         period: { pt: 'Jan 2023 – Dez 2025 • Concluído', en: 'Jan 2023 – Dec 2025 • Completed' }
       },
@@ -795,7 +795,7 @@ window.PORTFOLIO_CONFIG = {
       heroCtaProjects: 'Ver Projetos',
       heroCtaCv: 'Baixar CV (PDF)',
       heroCtaContact: 'Falar Comigo',
-      cvMenuTitle: 'Escolha o foco do currículo:',
+      cvMenuTitle: 'Escolha o currículo:',
       cvCheckingLabel: 'Verificando arquivo...',
       cvFallbackPrefix: 'O arquivo solicitado ainda não está publicado. Baixei a versão disponível:',
       cvUnavailableTitle: 'PDFs do currículo em atualização no repositório.',
@@ -934,7 +934,7 @@ window.PORTFOLIO_CONFIG = {
       heroCtaProjects: 'View Projects',
       heroCtaCv: 'Download CV (PDF)',
       heroCtaContact: 'Get in Touch',
-      cvMenuTitle: 'Choose your resume focus:',
+      cvMenuTitle: 'Choose resume:',
       cvCheckingLabel: 'Checking file...',
       cvFallbackPrefix: 'The requested file is not published yet. Downloaded the available version instead:',
       cvUnavailableTitle: 'Resume PDFs are currently being updated in the repository.',

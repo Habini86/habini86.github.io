@@ -75,7 +75,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="./assets/js/tailwind.config.js?v=20270105"></script>
   <script defer src="https://unpkg.com/lucide@1.89.0/dist/umd/lucide.min.js"></script>
-  <script defer src="./assets/js/projects-data.js?v=20270105"></script>
+  <script defer src="./assets/js/projects-data.js?v=20270106"></script>
   <script defer src="./assets/js/analytics.js?v=20270105"></script>
   <script defer src="./assets/js/app.js?v=20270105"></script>
   <script defer src="https://unpkg.com/alpinejs@3.17.6/dist/cdn.min.js"></script>
@@ -293,7 +293,7 @@
             </span>
             <span class="inline-flex items-center gap-1.5">
               <i data-lucide="graduation-cap" class="w-4 h-4 text-accent-link shrink-0"></i>
-              <span x-text="profileEducationBadge">Tecnólogo em ADS — IFTO (Concluído)</span>
+              <span x-text="profileEducationBadge">Graduação Superior em ADS — IFTO (Concluído)</span>
             </span>
           </div>
         </div>
@@ -348,7 +348,7 @@
               x-transition:leave-end="opacity-0 -translate-y-1"
               class="absolute left-0 right-0 sm:right-auto sm:w-72 max-w-xs sm:max-w-none mt-2 z-30 rounded-xl border border-subtle bg-elevated shadow-xl p-2 space-y-1"
             >
-              <p class="px-2.5 py-1 type-badge font-mono text-ink-muted" x-text="t.cvMenuTitle">Escolha o foco do currículo:</p>
+              <p class="px-2.5 py-1 type-badge font-mono text-ink-muted" x-text="t.cvMenuTitle">Escolha o currículo:</p>
               <template x-for="opt in cvOptions" :key="opt.id">
                 <button
                   type="button"
